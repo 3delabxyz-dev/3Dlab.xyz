@@ -975,8 +975,136 @@ pickSurf('mid');pickStr('std');matCh();
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',check);else check();
 })();
 </script>
-  <script data-goatcounter="https://sellerfulop1.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
 <script src="excel-ajanlat.js"></script>
+<!-- GoatCounter analitika: oldalmegtekintés + fontos interakciók -->
+<script>
+(function () {
+  'use strict';
+
+  // Az események nevei nem tartalmaznak személyes adatot vagy űrlapmező-tartalmat.
+  // Ha a GoatCounter még nem töltődött be, az eseményeket sorba állítjuk.
+  var eventQueue = [];
+  var sentFormStart = false;
+
+  function sendQueuedEvents() {
+    if (!window.goatcounter || typeof window.goatcounter.count !== 'function') return;
+    while (eventQueue.length) {
+      var eventName = eventQueue.shift();
+      window.goatcounter.count({
+        path: eventName,
+        title: eventName,
+        event: true,
+        no_session: true
+      });
+    }
+  }
+
+  function track(eventName) {
+    if (!eventName) return;
+    eventQueue.push(String(eventName).replace(/[^a-zA-Z0-9._-]/g, '-').slice(0, 100));
+    sendQueuedEvents();
+  }
+
+  // Betöltjük a GoatCountert. Ez automatikusan rögzíti az oldalmegtekintést is.
+  var gc = document.createElement('script');
+  gc.async = true;
+  gc.src = 'https://gc.zgo.at/count.js';
+  gc.setAttribute('data-goatcounter', 'https://sellerfulop1.goatcounter.com/count');
+  gc.onload = sendQueuedEvents;
+  document.head.appendChild(gc);
+
+  // Navigáció és fő CTA-k.
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('a, button, summary, .drop, .fn, .fx');
+    if (!el) return;
+
+    if (el.matches('nav a[href="#arajanlat"]')) track('click-nav-kalkulator-vagy-ajanlat');
+    else if (el.matches('nav a[href="#arak"]')) track('click-nav-arak');
+    else if (el.matches('nav a[href="#menet"]')) track('click-nav-rendeles-menete');
+    else if (el.matches('nav a[href="#gyik"]')) track('click-nav-gyik');
+    else if (el.matches('.hero .cta a.btn:not(.alt)')) track('click-hero-stl-feltoltes');
+    else if (el.matches('.hero .cta a.btn.alt')) track('click-hero-nincs-fajlom-cad');
+    else if (el.matches('.route a')) {
+      var route = el.closest('.route');
+      var heading = route && route.querySelector('h3');
+      var label = heading ? heading.textContent.trim() : 'egyeb';
+      if (label.indexOf('3D') !== -1) track('click-utvonal-van-3d-modellem');
+      else if (label.indexOf('rajzom') !== -1) track('click-utvonal-csak-rajzom-van');
+      else track('click-utvonal-tobb-darab-kell');
+    }
+    else if (el.id === 'tPrint') track('click-kalkulator-3d-nyomtatas-ful');
+    else if (el.id === 'tDesign') track('click-kalkulator-cad-tervezes-ful');
+    else if (el.id === 'drop') track('click-3d-modell-feltolto-mezo');
+    else if (el.id === 'ddrop') track('click-rajz-cad-feltolto-mezo');
+    else if (el.closest('#bSurf') && el.dataset.k) track('valasztas-feluletminoseg-' + el.dataset.k);
+    else if (el.closest('#bStr') && el.dataset.k) track('valasztas-erosseg-' + el.dataset.k);
+    else if (el.classList.contains('fn')) track('click-feltoltott-fajl-kivalasztasa');
+    else if (el.classList.contains('fx')) track('click-feltoltott-fajl-eltavolitasa');
+    else if (el.matches('.guides a')) {
+      var href = (el.getAttribute('href') || '').replace(/\.html$/, '');
+      track('click-utmutato-' + href);
+    }
+    else if (el.matches('summary')) {
+      var details = el.closest('details');
+      var index = details ? Array.prototype.indexOf.call(document.querySelectorAll('#gyik details'), details) + 1 : 0;
+      track('click-gyik-kerdes-' + index);
+    }
+  }, true);
+
+  // Fájlfeltöltés: csak a fájlszámot mérjük, fájlnevet és tartalmat nem.
+  document.addEventListener('change', function (e) {
+    if (e.target && e.target.id === 'file' && e.target.files && e.target.files.length) {
+      track('fajlfeltoltes-3d-modell-' + Math.min(e.target.files.length, 10) + '-fajl');
+    } else if (e.target && e.target.id === 'dfile' && e.target.files && e.target.files.length) {
+      track('fajlfeltoltes-rajz-cad-' + Math.min(e.target.files.length, 10) + '-fajl');
+    } else if (e.target && e.target.id === 'mat') {
+      track('kalkulator-anyag-valtas');
+    } else if (e.target && e.target.id === 'noz') {
+      track('kalkulator-fuvoka-valtas');
+    } else if (e.target && e.target.id === 'lay') {
+      track('kalkulator-retegmagassag-valtas');
+    } else if (e.target && e.target.id === 'wall') {
+      track('kalkulator-falvastagsag-valtas');
+    }
+  });
+
+  // Csúszka: változtatáskor mérünk, nem minden apró egérmozdulatnál.
+  document.addEventListener('change', function (e) {
+    if (e.target && e.target.id === 'inf') track('kalkulator-kitoltottseg-valtoztatas');
+  });
+
+  // Az űrlap elkezdése egyszer számítson, de a begépelt adatokat nem rögzítjük.
+  var form = document.getElementById('quoteForm');
+  if (form) {
+    form.addEventListener('focusin', function () {
+      if (!sentFormStart) {
+        sentFormStart = true;
+        track('ajanlatkeres-urlap-elkezdese');
+      }
+    });
+    form.addEventListener('submit', function () {
+      track('ajanlatkeres-urlap-bekuldese');
+    }, true);
+  }
+
+  // A meglévő Web3Forms-küldés sikerét/hibáját külön is mérjük.
+  var status = document.getElementById('formStatus');
+  if (status && window.MutationObserver) {
+    var lastFormResult = '';
+    new MutationObserver(function () {
+      var result = status.classList.contains('success') ? 'success' :
+                   status.classList.contains('error') ? 'error' : '';
+      if (result && result !== lastFormResult) {
+        lastFormResult = result;
+        track(result === 'success' ? 'ajanlatkeres-sikeres-kuldes' : 'ajanlatkeres-kuldese-hiba');
+      }
+    }).observe(status, { attributes: true, attributeFilter: ['class'], childList: true, characterData: true });
+  }
+
+  // A GoatCounter aszinkron betöltése után is próbáljuk kiüríteni a sort.
+  window.addEventListener('load', sendQueuedEvents);
+})();
+</script>
+
 </body>
 </html>
