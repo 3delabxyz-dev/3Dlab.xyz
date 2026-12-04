@@ -826,7 +826,7 @@ const UPLOAD_URL='https://3dlab-upload.3delab-xyz.workers.dev/upload';
 function uploadFile(f,onProgress){   // egyetlen kérés, folyamatjelzővel (Cloudflare Worker + R2)
   return new Promise((resolve,reject)=>{
     const x=new XMLHttpRequest();
-    x.open('POST',UPLOAD_URL+'?name='+encodeURIComponent(f.name));
+    x.open('POST',UPLOAD_URL+'?name='+encodeURIComponent(window.Rendelesszam?Rendelesszam.fileName(f.name):f.name));
     x.setRequestHeader('Content-Type','application/octet-stream');
     x.upload.onprogress=e=>{if(e.lengthComputable&&onProgress)onProgress(Math.round(e.loaded/e.total*100))};
     x.onload=()=>{
@@ -848,6 +848,8 @@ $('quoteForm').addEventListener('submit',async function(e){
   const btn=$('btnSend'),st=$('formStatus');
   btn.disabled=true;btn.textContent='Küldés folyamatban...';st.className='form-status';
   const fd=new FormData(this);
+  const orderId=(window.Rendelesszam&&Rendelesszam.ready())?Rendelesszam.get():'';
+  if(orderId)fd.set('rendelesszam',orderId);
   const L=!$('sPrint').hidden?S.print:S.design;
   fd.delete('stl_file');fd.delete('terv_skicc_file');
   if(L.length){
@@ -864,7 +866,7 @@ $('quoteForm').addEventListener('submit',async function(e){
   }
   fd.set('replyto',$('em').value);
   fd.set('from_name','3Dlab.xyz');
-  fd.set('subject','Új ajánlatkérés: '+$('nm').value+' ('+fd.get('valasztott_szolgaltatas')+')');
+  fd.set('subject',(orderId?'['+orderId+'] ':'')+'Új ajánlatkérés: '+$('nm').value+' ('+fd.get('valasztott_szolgaltatas')+')');
   try{
     let res=await post(fd);
     if(!res.ok&&fd.has('attachment')){
@@ -872,7 +874,7 @@ $('quoteForm').addEventListener('submit',async function(e){
       res=await post(fd);
     }
     if(res.ok){
-      st.className='form-status success';st.textContent='Köszönjük! Az ajánlatkérést sikeresen elküldtük.';
+      st.className='form-status success';st.textContent='Köszönjük! Az ajánlatkérést sikeresen elküldtük.'+(orderId?' Azonosító: '+orderId:'');if(window.Rendelesszam)Rendelesszam.reset();
       this.reset();S.print=[];S.design=[];S.selP=S.selD=0;renderList('print');renderList('design');pickSurf('mid');pickStr('std');matCh();
       $('fi').textContent='Nincs fájl kiválasztva';$('dfi').textContent='Nincs fájl kiválasztva';
       $('an').style.display='none';$('stlPreviewWrap').style.display='none';
@@ -975,6 +977,7 @@ pickSurf('mid');pickStr('std');matCh();
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',check);else check();
 })();
 </script>
+<script src="rendelesszam.js"></script>
 <script src="excel-ajanlat.js"></script>
 <script src="vekony-falak.js"></script>
 <!-- GoatCounter analitika: oldalmegtekintés + fontos interakciók -->
