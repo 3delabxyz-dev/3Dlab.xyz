@@ -29,7 +29,10 @@
   async function build(isPrint, L, U, fd) {
     await loadX();
     const now = new Date(), z = n => String(n).padStart(2, '0');
-    const ref = '3DL-' + now.getFullYear() + z(now.getMonth() + 1) + z(now.getDate()) + '-' + z(now.getHours()) + z(now.getMinutes()) + z(now.getSeconds());
+    /* Közös rendelésszám: a rendelesszam.js adja (window.ORDER_ID), így a levél tárgyában, a feltöltött
+       fájlok nevében, a köszönő üzenetben és az Excelben ugyanaz az azonosító szerepel.
+       Ha a rendelesszam.js nem töltődött be, itt készül egy azonosító ugyanabban a formában. */
+    const ref = window.ORDER_ID || ('3DL-' + now.getFullYear() + z(now.getMonth() + 1) + z(now.getDate()) + '-' + z(now.getHours()) + z(now.getMinutes()) + z(now.getSeconds()));
     const INK = 'FF0B0B0C', BLU = 'FF1C3BFF', LG = 'FFEDEDEA', AR = 'Arial';
     const fill = c => ({ type: 'pattern', pattern: 'solid', fgColor: { argb: c } });
     const th = { style: 'thin', color: { argb: 'FFB5B5B0' } };
@@ -273,7 +276,9 @@
         x = await build(isPrint, L, U, fd);
         fd.set('ajanlat_azonosito', x.ref);
         const rawSubj = String(fd.get('subject') || 'Új ajánlatkérés');
-        const subj = rawSubj.includes('Új ajánlatkérés')
+        const subj = rawSubj.includes(x.ref)
+          ? rawSubj   /* az index.html már beírta: [3DL-…] Új ajánlatkérés: … */
+          : rawSubj.includes('Új ajánlatkérés')
           ? rawSubj.replace('Új ajánlatkérés', 'Új ajánlatkérés ' + x.ref)
           : (rawSubj + ' – ' + x.ref);
         fd.set('subject', subj);
