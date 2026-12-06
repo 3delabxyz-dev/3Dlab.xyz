@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://3dlab.xyz/sitemap.xml
+Sitemap: https://3delabxyz-dev.github.io/3Dlab.xyz/sitemap.xml
