@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="canonical" href="https://3delabxyz-dev.github.io/3Dlab.xyz/">
 <meta property="og:type" content="website"><meta property="og:locale" content="hu_HU"><meta property="og:site_name" content="3Dlab.xyz">
-<meta property="og:title" content="3D nyomtatás Budapest | 3Dlab.xyz"><meta property="og:description" content="Prototípusok és funkcionális alkatrészek 3D nyomtatása Budapesten. Töltsd fel az STL fájlt, és azonnal látod a becsült árat."><meta property="og:url" content="https://3delabxyz-dev.github.io/3Dlab.xyz/">
+<meta property="og:title" content="3D nyomtatás Budapest | 3Dlab.xyz"><meta property="og:description" content="Prototípusok és funkcionális alkatrészek 3D nyomtatása Budapesten. Töltsd fel az STL fájlt, és azonnal látod a becsült árat."><meta property="og:url" content="https://3delabxyz-dev.github.io/3Dlab.xyz/"><meta property="og:image" content="https://3delabxyz-dev.github.io/3Dlab.xyz/utmutato-kep-nylon.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"3Dlab.xyz","url":"https://3delabxyz-dev.github.io/3Dlab.xyz/","description":"3D nyomtatás Budapesten: prototípusok, funkcionális alkatrészek és kis sorozatok gyártása Bambu Lab nyomtatókkal, CAD tervezéssel rajz alapján.","telephone":"+36304203097","email":"3delab.xyz@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Budapest","addressCountry":"HU"},"areaServed":{"@type":"City","name":"Budapest"},"knowsAbout":["3D nyomtatás","prototípusgyártás","CAD tervezés","PLA","PETG","TPU","nylon","PAHT-CF"],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"3D nyomtatás kész modellből"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"CAD tervezés és 3D nyomtatás rajz alapján"}}]}</script>
 <style>
 @font-face{font-family:"ISOCPEUR";src:local("ISOCPEUR"),local("ISOCPEUR Italic"),local("isocpeur"),url("isocpeur.ttf") format("truetype");font-display:swap}
@@ -37,6 +37,25 @@ nav ul{display:flex;gap:1.6rem;list-style:none;font-size:.82rem;font-weight:700;
 nav ul a{text-decoration:none;color:var(--grey)}
 nav ul a:hover{color:var(--off)}
 nav .btn{padding:.55rem 1rem;box-shadow:none;border-color:var(--blue);font-size:.8rem}
+nav .two{display:flex;gap:.6rem}
+nav .btn.gd{background:none}
+nav .btn.gd:hover{background:var(--blue)}
+@media(max-width:400px){nav .btn{padding:.5rem .65rem}}
+.newbie{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;background:var(--blue);color:#fff;border:var(--bd);padding:1.2rem 1.6rem;margin-bottom:2rem}
+.newbie b{display:block;font-size:1.4rem;line-height:1.15;letter-spacing:-.02em}
+.gs{list-style:none;border:var(--bd);background:var(--off);margin:2rem 0 3rem}
+.gs li{display:grid;grid-template-columns:3.6rem minmax(0,1fr) minmax(0,1.35fr);border-bottom:var(--bd);align-items:stretch}
+.gs li:last-child{border-bottom:0}
+.gs i{display:grid;place-items:center;background:var(--ink);color:#fff;font-style:normal;font-weight:700;font-size:1.5rem}
+.gs li:hover i{background:var(--blue)}
+.gs .m{display:block;padding:1rem 1.2rem;text-decoration:none;font-weight:700;font-size:1.25rem;line-height:1.2}
+.gs .m span{display:block;font-weight:400;font-size:.95rem;line-height:1.4;margin-top:.15rem}
+.gs .m:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.2em}
+.gs div{display:flex;flex-wrap:wrap;gap:.5rem;align-content:center;padding:.9rem 1.2rem}
+.gs div a{border:2px solid var(--ink);padding:.3rem .65rem;text-decoration:none;font-size:.95rem;line-height:1.3}
+.gs div a:hover{background:var(--ink);color:var(--off)}
+.gs a:focus-visible,.newbie a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media(max-width:760px){.gs li{grid-template-columns:3rem minmax(0,1fr)}.gs i{grid-row:1/3}.gs .m{padding:.9rem 1rem .3rem}.gs div{padding:.4rem 1rem 1rem}.gs li>.m:last-child{padding-bottom:.9rem}}
 @media(max-width:760px){nav ul{display:none}}
 
 .hero{display:grid;grid-template-columns:1fr;border-bottom:var(--bd)}
@@ -248,7 +267,7 @@ footer{background:var(--ink);color:var(--grey);padding:2rem 0;font:.85rem var(--
     <li><a href="#menet">Rendelés menete</a></li>
     <li><a href="#gyik">Kérdések</a></li>
   </ul>
-  <a class="btn" href="#arajanlat">Ajánlat</a>
+  <div class="two"><a class="btn gd" href="utmutato.html">Útmutató</a><a class="btn" href="#arajanlat">Ajánlat</a></div>
 </div></nav>
 
 <header>
@@ -287,6 +306,7 @@ footer{background:var(--ink);color:var(--grey);padding:2rem 0;font:.85rem var(--
 <section class="layers"><div class="wrap">
   <h2>Hol tartasz most?</h2>
   <p class="lead">Három út vezet a kész darabhoz. Válaszd azt, ami a helyzetedhez illik.</p>
+  <div class="newbie"><p><b>Még sosem rendeltél 3D nyomtatást?</b>Egy törött fogaskeréken megmutatjuk az egészet, elejétől a végéig.</p><a class="btn inv" href="utmutato.html">Útmutató indítása</a></div>
   <div class="routes">
     <div class="route"><h3>Van 3D modellem</h3><p>Húzd be az STL fájlt, válassz anyagot, és a kalkulátor kiszámolja a becsült árat.</p><a href="#arajanlat" onclick="sel('print')">Fájlt töltök fel</a></div>
     <div class="route"><h3>Csak rajzom van</h3><p>Méretezett rajz, fotó vagy mintadarab alapján CAD modellt készítünk, majd kinyomtatjuk.</p><a href="#arajanlat" onclick="sel('design')">Tervezést kérek</a></div>
@@ -493,9 +513,20 @@ footer{background:var(--ink);color:var(--grey);padding:2rem 0;font:.85rem var(--
   <p class="lead">A 3Dlab.xyz budapesti 3D nyomtatási szolgáltatás: egyedi alkatrészeket, prototípusokat és kis sorozatokat gyártunk Bambu Lab X2D nyomtatókkal, a PLA-tól és PETG-től a szálerősített, rugalmas és mérnöki anyagokig (TPU, nylon, PAHT-CF). STL, 3MF vagy OBJ fájlnál a kalkulátor azonnal becsült árat ad. Ha nincs modelled, rajz, fotó vagy minta alapján megtervezzük, majd kinyomtatjuk.</p>
 </div></section>
 
-<section class="layers"><div class="wrap">
-  <h2>Útmutatók</h2>
-  <p class="lead">Hasznos tudnivalók a 3D nyomtatásról, árakról és anyagokról.</p>
+<section id="utmutatok" class="layers"><div class="wrap">
+  <h2>Útmutató kezdőknek</h2>
+  <p class="lead">Hét lépés, szakszavak nélkül. Nézd végig egyben, vagy kattints arra, ami érdekel: az animáció ott folytatódik.</p>
+  <a class="btn" href="utmutato.html">Végignézem az egészet</a>
+  <ol class="gs">
+    <li><i>1</i><a class="m" href="utmutato.html#mi-ez">Mi az a 3D nyomtatás?<span>Így épül fel egy tárgy rétegről rétegre</span></a></li>
+    <li><i>2</i><a class="m" href="utmutato.html#mit-kuldj">Mit küldj el?<span>Fájl nélkül is megoldjuk</span></a><div><a href="utmutato.html#torott-darab">Törött darabom van</a><a href="utmutato.html#rajz">Rajzom van</a><a href="utmutato.html#modell">3D fájlom van</a></div></li>
+    <li><i>3</i><a class="m" href="utmutato.html#anyag">Milyen anyagból legyen?<span>Attól függ, mit kell kibírnia</span></a><div><a href="utmutato.html#pla">Szép legyen</a><a href="utmutato.html#szalas">Merev legyen</a><a href="utmutato.html#tpu">Hajoljon</a><a href="utmutato.html#paht-cf">Bírja a hőt</a><a href="utmutato.html#nylon">Ne kopjon</a></div></li>
+    <li><i>4</i><a class="m" href="utmutato.html#erosseg">Mennyire legyen erős?<span>Belenézünk a darabba</span></a><div><a href="utmutato.html#disz">Dísz</a><a href="utmutato.html#hetkoznapi">Normál</a><a href="utmutato.html#eros">Erős</a><a href="utmutato.html#extra-eros">Extra erős</a></div></li>
+    <li><i>5</i><a class="m" href="utmutato.html#felulet">Milyen sima legyen?<span>A rétegek közelről</span></a><div><a href="utmutato.html#durva">Gyors, durva</a><a href="utmutato.html#atlagos">Normál</a><a href="utmutato.html#finom">Extra finom</a></div></li>
+    <li><i>6</i><a class="m" href="utmutato.html#ar">Mennyibe kerül?<span>Miből áll össze az ár, érmékkel kirakva</span></a></li>
+    <li><i>7</i><a class="m" href="utmutato.html#rendeles">Mi történik, ha elküldöd?<span>A feltöltéstől az átadásig</span></a><div><a href="utmutato.html#atnezes">Átnézzük</a><a href="utmutato.html#ajanlat">Ajánlatot kapsz</a><a href="utmutato.html#nyomtatas">Kinyomtatjuk</a><a href="utmutato.html#atadas">Átadjuk</a></div></li>
+  </ol>
+  <h3 style="font-size:1.6rem;margin-bottom:1rem">Részletes leírások</h3>
   <ul class="guides"><li><a href="mennyibe-kerul-a-3d-nyomtatas.html">Mennyibe kerül a 3D nyomtatás?<span>Árképlet, számítási példa és tippek az olcsóbb nyomtatáshoz</span></a></li><li><a href="melyik-filamentet-valasszam.html">Melyik filamentet válasszam?<span>PLA, PETG, CF, TPU, nylon és speciális anyagok összehasonlítása</span></a></li><li><a href="tpu-alkatresz-nyomtatas.html">TPU alkatrész nyomtatás<span>Tömítések, harmonikák és ütközővédők rugalmas anyagból</span></a></li><li><a href="nylon-fogaskerek-3d-nyomtatas.html">Nylon fogaskerék 3D nyomtatás<span>Kopásálló PA és hőálló PAHT-CF alkatrészek</span></a></li><li><a href="cad-tervezes-3d-nyomtatas-rajz-alapjan.html">CAD tervezés rajz alapján<span>Nincs 3D modelled? Rajz, fotó vagy minta alapján megtervezzük</span></a></li></ul>
 </div></section>
 
@@ -509,7 +540,7 @@ footer{background:var(--ink);color:var(--grey);padding:2rem 0;font:.85rem var(--
   <details><summary>Melyik anyagot válasszam?</summary><p>Díszhez és prototípushoz a PLA/PETG a jó választás. Terhelt vagy hőnek kitett alkatrészhez PA Nylont vagy PAHT-CF-et ajánlunk. Ha bizonytalan vagy, írd le a felhasználást az űrlapon.</p></details>
 </div></section>
 
-<footer><div class="wrap">© 2026 3Dlab.xyz · 3D nyomtatás Budapest · <a href="mennyibe-kerul-a-3d-nyomtatas.html">Árak</a> · <a href="melyik-filamentet-valasszam.html">Filamentek</a> · 3delab.xyz@gmail.com - +36 30 420 3097</div></footer>
+<footer><div class="wrap">© 2026 3Dlab.xyz · 3D nyomtatás Budapest · <a href="utmutato.html">Útmutató</a> · <a href="mennyibe-kerul-a-3d-nyomtatas.html">Árak</a> · <a href="melyik-filamentet-valasszam.html">Filamentek</a> · 3delab.xyz@gmail.com - +36 30 420 3097</div></footer>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -891,6 +922,9 @@ $('inf').oninput=e=>{$('infV').textContent=e.target.value+'%';syncDim();calc()};
 $('bSurf').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)pickSurf(b.dataset.k)};
 $('bStr').onclick=e=>{const b=e.target.closest('button');if(b)pickStr(b.dataset.k)};
 pickSurf('mid');pickStr('std');matCh();
+/* az útmutatóban választott anyag, erősség és felület átvétele */
+{const q=new URLSearchParams(location.search),m=q.get('anyag'),e=q.get('erosseg'),f=q.get('felulet'),o=m&&[...$('mat').options].find(x=>x.textContent.trim().startsWith(m+':'));
+ if(o)o.selected=true;if(STR[e])pickStr(e);if(SURF[f])pickSurf(f);if(o)matCh()}
 </script>
 <script>
 /* Beépített szerkesztő (#szerkeszt) */
@@ -1021,7 +1055,8 @@ pickSurf('mid');pickStr('std');matCh();
     var el = e.target.closest('a, button, summary, .drop, .fn, .fx');
     if (!el) return;
 
-    if (el.matches('nav a[href="#arajanlat"]')) track('click-nav-kalkulator-vagy-ajanlat');
+    if (el.matches('a[href^="utmutato.html"]')) track('click-utmutato-lepes-' + (el.getAttribute('href').split('#')[1] || 'elejetol'));
+    else if (el.matches('nav a[href="#arajanlat"]')) track('click-nav-kalkulator-vagy-ajanlat');
     else if (el.matches('nav a[href="#arak"]')) track('click-nav-arak');
     else if (el.matches('nav a[href="#menet"]')) track('click-nav-rendeles-menete');
     else if (el.matches('nav a[href="#gyik"]')) track('click-nav-gyik');
