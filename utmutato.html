@@ -356,8 +356,14 @@ function paint(){
 $('picks').onclick=e=>{const b=e.target.closest('button');if(b)choose(b.dataset.k,+b.dataset.i)};
 paint();document.body.classList.add('none');
 
+/* Videokártya nélkül (régi gép, keresők bejárója) az animáció percekig töltene: ilyenkor a szöveges útmutató jelenik meg. */
+function gyors(){
+  const g=document.createElement('canvas').getContext('webgl',{failIfMajorPerformanceCaveat:true});if(!g)return false;
+  const x=g.getExtension('WEBGL_debug_renderer_info'),n=String(x?g.getParameter(x.UNMASKED_RENDERER_WEBGL):''),l=g.getExtension('WEBGL_lose_context');if(l)l.loseContext();
+  return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(n);
+}
 addEventListener('DOMContentLoaded',()=>{
-  try{if(typeof THREE==='undefined')throw new Error('three.js nem töltődött be');stage();document.body.classList.remove('none')}
+  try{if(typeof THREE==='undefined')throw new Error('three.js nem töltődött be');if(!gyors())throw new Error('nincs videokártyás gyorsítás');stage();document.body.classList.remove('none')}
   catch(e){console.warn('Az animáció nem indult el, a szöveges útmutató marad:',e);document.documentElement.classList.remove('d3');document.querySelectorAll('.opts').forEach(u=>u.onclick=e=>{const l=e.target.closest('li'),w={3:'mat',4:'str',5:'surf'}[u.dataset.ch];if(l&&w)choose(w,[...u.children].indexOf(l))})}
 });
 </script>
