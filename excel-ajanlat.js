@@ -93,6 +93,8 @@
     const pp = +($('mat') && $('mat').value) || 0;
     const trayFee = (typeof TRAYFEE !== 'undefined') ? TRAYFEE : 1000;
     const rate = (typeof RATE !== 'undefined') ? RATE : 200;
+    // legkisebb rendelés; ha van kézi árazású tétel, a teljes összeget úgyis kézzel állapítjuk meg
+    const minOrder = (typeof MINORDER !== 'undefined' && L.every(it => it.r)) ? MINORDER : 0;
     const bTText = ($('bT') && $('bT').textContent) || '0';
     const tr = Math.round((parseInt(bTText.replace(/\D/g, ''), 10) || 0) / (trayFee || 1));
     const A = {};
@@ -128,6 +130,7 @@
       A.fee = par('Előkészítés', trayFee, '#,##0 "Ft/tálca"');
       A.tr = par('Tálcák száma', tr, '0');
       A.dis = par('Kedvezmény', 0, '0%');
+      A.min = par('Legkisebb végösszeg', minOrder, '#,##0 "Ft"');
     } else {
       sec('Tervezési igény');
       const d = (($('det') && $('det').value) || '').trim() || '—';
@@ -223,7 +226,9 @@
       const nT = tot('Előkészítés', A.tr + '*' + A.fee, tr * trayFee);
       const nS = tot('Részösszeg', 'J' + nF + '+J' + nM + '+J' + nT, sF + sM + tr * trayFee);
       const nD = tot('Kedvezmény', '-J' + nS + '*' + A.dis, 0);
-      tot('AJÁNLOTT VÉGÖSSZEG', 'J' + nS + '+J' + nD, sF + sM + tr * trayFee, 1);
+      const net = sF + sM + tr * trayFee, up = Math.max(0, minOrder - net);
+      const nU = tot('Kiegészítés a legkisebb rendelésig', 'MAX(0,' + A.min + '-J' + nS + '-J' + nD + ')', up);
+      tot('AJÁNLOTT VÉGÖSSZEG', 'J' + nS + '+J' + nD + '+J' + nU, net + up, 1);
       if (ok < L.length) {
         gap();
         kv('Figyelem', (L.length - ok) + ' tétel kézi árazást igényel, az összeg ezeket nem tartalmazza.');

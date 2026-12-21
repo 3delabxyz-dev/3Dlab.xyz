@@ -3,13 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Útmutató kezdőknek: így lesz a törött alkatrészből új | 3Dlab.xyz</title>
-<meta name="description" content="3D nyomtatás laikusoknak, hét lépésben: mi ez, mit küldj el, miből és milyen erősre készüljön, mennyibe kerül, és mi történik rendelés után.">
+<title>3D nyomtatás kezdőknek: animált útmutató | 3Dlab.xyz</title>
+<meta name="description" content="3D nyomtatás kezdőknek, hét lépésben, animációval: mi ez, mit küldj el, miből és milyen erősre készüljön, mennyibe kerül, mi történik rendelés után.">
+<meta name="robots" content="max-image-preview:large">
 <link rel="icon" href="favicon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="canonical" href="https://3delabxyz-dev.github.io/3Dlab.xyz/utmutato.html">
 <meta property="og:type" content="article"><meta property="og:locale" content="hu_HU"><meta property="og:site_name" content="3Dlab.xyz">
-<meta property="og:title" content="Útmutató kezdőknek: így lesz a törött alkatrészből új | 3Dlab.xyz"><meta property="og:description" content="3D nyomtatás laikusoknak, hét lépésben: mi ez, mit küldj el, miből és milyen erősre készüljön, mennyibe kerül, és mi történik rendelés után."><meta property="og:url" content="https://3delabxyz-dev.github.io/3Dlab.xyz/utmutato.html"><meta property="og:image" content="https://3delabxyz-dev.github.io/3Dlab.xyz/utmutato-kep-nylon.jpg">
+<meta property="og:title" content="3D nyomtatás kezdőknek: animált útmutató | 3Dlab.xyz"><meta property="og:description" content="3D nyomtatás kezdőknek, hét lépésben, animációval: mi ez, mit küldj el, miből és milyen erősre készüljön, mennyibe kerül, mi történik rendelés után."><meta property="og:url" content="https://3delabxyz-dev.github.io/3Dlab.xyz/utmutato.html"><meta property="og:image" content="https://3delabxyz-dev.github.io/3Dlab.xyz/utmutato-kep-nylon.jpg"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="1000"><meta property="og:image:alt" content="Fehér nylon fogaskerék egy fém fogaskerékkel összekapcsolódva forog"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Útmutató kezdőknek: így lesz a törött alkatrészből új","description":"3D nyomtatás laikusoknak, hét lépésben: mi ez, mit küldj el, miből és milyen erősre készüljön, mennyibe kerül, és mi történik rendelés után.","inLanguage":"hu","mainEntityOfPage":"https://3delabxyz-dev.github.io/3Dlab.xyz/utmutato.html","image":"https://3delabxyz-dev.github.io/3Dlab.xyz/utmutato-kep-nylon.jpg","dateModified":"2026-12-21","author":{"@type":"Organization","name":"3Dlab.xyz","url":"https://3delabxyz-dev.github.io/3Dlab.xyz/"},"publisher":{"@type":"Organization","name":"3Dlab.xyz"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"3Dlab.xyz","item":"https://3delabxyz-dev.github.io/3Dlab.xyz/"},{"@type":"ListItem","position":2,"name":"Útmutató kezdőknek","item":"https://3delabxyz-dev.github.io/3Dlab.xyz/utmutato.html"}]}]}</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
@@ -236,7 +237,7 @@ html:not(.d3) .copy{width:min(40rem,100%)}
     <p class="lead">Olyan, mint a taxi: van egy alapdíj, és fizetsz az időért. Itt még az anyag ára jön hozzá.</p>
     <div class="picks" id="picks"></div>
     <div class="sum" id="sum" aria-live="polite"></div>
-    <p class="s">Több darabnál az alapdíj csak egyszer számít, ha elférnek egy tálcán. <a href="mennyibe-kerul-a-3d-nyomtatas.html">Így számolunk</a></p>
+    <p class="s"><span id="minS">Több darabnál az alapdíj csak egyszer számít, ha elférnek egy tálcán.</span> <a href="mennyibe-kerul-a-3d-nyomtatas.html">Így számolunk</a></p>
   </div></div></section>
 
   <section class="ch k" id="rendeles"><div class="pin"><div class="copy">
@@ -260,18 +261,23 @@ html:not(.d3) .copy{width:min(40rem,100%)}
   <h2>Ha mélyebben érdekel</h2>
   <p>Az útmutató a lényeget mutatja. Ezeken az oldalakon ott vannak a részletek, táblázatokkal és számítási példával.</p>
   <ul class="more">
+    <li><a href="torott-alkatresz-potlasa-3d-nyomtatassal.html">Törött alkatrész pótlása<span>Mit fotózz le, miből legyen, mikor nem jó</span></a></li>
+    <li><a href="3d-bernyomtatas-stl-fajlbol.html">Bérnyomtatás STL fájlból<span>Formátumok, export, erősség, letölthető modellek</span></a></li>
     <li><a href="mennyibe-kerul-a-3d-nyomtatas.html">Mennyibe kerül a 3D nyomtatás?<span>Árképlet, számítási példa, spórolási tippek</span></a></li>
     <li><a href="melyik-filamentet-valasszam.html">Melyik filamentet válasszam?<span>Mind a 11 anyag összehasonlítva</span></a></li>
     <li><a href="tpu-alkatresz-nyomtatas.html">Rugalmas alkatrész TPU-ból<span>Tömítések, harmonikák, ütközővédők</span></a></li>
     <li><a href="nylon-fogaskerek-3d-nyomtatas.html">Fogaskerék nylonból<span>Kopásálló és hőálló alkatrészek</span></a></li>
     <li><a href="cad-tervezes-3d-nyomtatas-rajz-alapjan.html">Tervezés rajz vagy minta alapján<span>Ha nincs 3D modelled</span></a></li>
+    <li><a href="prototipus-es-kis-szeria-3d-nyomtatas.html">Prototípus és kis széria<span>Ár darabszám szerint, tippek dobozhoz</span></a></li>
+    <li><a href="dron-rc-makett-alkatresz-3d-nyomtatas.html">Drón, RC, makett<span>Könnyű, merev és rugalmas alkatrészek</span></a></li>
+    <li><a href="egyedi-ajandek-kulcstarto-3d-nyomtatas.html">Egyedi ajándék, kulcstartó<span>Felirat, anyag, ár egy darabtól</span></a></li>
   </ul>
 </section>
 <footer>© 2026 3Dlab.xyz · 3D nyomtatás Budapest · <a href="mennyibe-kerul-a-3d-nyomtatas.html">Árak</a> · <a href="melyik-filamentet-valasszam.html">Filamentek</a> · 3delab.xyz@gmail.com · +36 30 420 3097</footer>
 
 <script>
 /* ===== Adatok. Az áraknak és a képletnek egyeznie kell az index.html és az Arajanlat-keszito.html értékeivel. ===== */
-const RATE=450,TRAYFEE=1000,FLOW=20;
+const RATE=450,TRAYFEE=1000,MINORDER=2500,FLOW=20;
 const MATS=[
   {id:'pla',     need:'Szép legyen',              n:'PLA',     list:'PLA vagy PETG',        ft:1450,pr:'1 450 Ft',      d:1.24,min:.2,use:'dísz, makett, próbadarab',             c:0x2443ff,r:.34},
   {id:'szalas',  need:'Merev legyen, ne hajoljon',n:'PETG-CF', list:'PLA-CF vagy PETG-CF',  ft:1900,pr:'1 650–1 900 Ft',d:1.29,min:.4,use:'váz, tartó, drón- és kameraalkatrész', c:0x3c3f46,r:.72},
@@ -320,7 +326,7 @@ const peri=p=>p.reduce((s,q,i)=>{const n=p[(i+1)%p.length];return s+Math.hypot(n
 const CM=1.2,A2=area2(GEAR)-Math.PI*BORE*BORE,VOL=A2*GH*CM**3,AREA=(2*A2+(peri(GEAR)+2*Math.PI*BORE)*GH)*CM*CM;
 function cost(m,s,f){
   const M=MATS[m],S=STRS[s],F=SURFS[f],shell=Math.min(VOL,AREA*S.w/10),used=shell+(VOL-shell)*S.i/100,h=used/(FLOW*(F.noz*F.l)/(.4*.2)),g=used*M.d;
-  return{h,g,time:h*RATE,mat:g/100*M.ft,fee:TRAYFEE,sum:h*RATE+g/100*M.ft+TRAYFEE};
+  const net=h*RATE+g/100*M.ft+TRAYFEE,up=Math.max(0,MINORDER-net);return{h,g,time:h*RATE,mat:g/100*M.ft,fee:TRAYFEE,up,sum:net+up};
 }
 const huf=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+'\u00a0Ft';
 const dur=h=>{const t=Math.max(1,Math.round(h*60)),o=Math.floor(t/60);return(o?o+'\u00a0ó ':'')+(t%60)+'\u00a0p'};
@@ -342,7 +348,8 @@ function paint(){
   [['oMat','mat'],['oStr','str'],['oSurf','surf']].forEach(([id,k])=>[...$(id).children].forEach((li,i)=>li.classList.toggle('sel',i===pick[k])));
   [...$('oSurf').children].forEach((li,i)=>{const bad=SURFS[i].noz<MATS[pick.mat].min;li.firstChild.setAttribute('aria-disabled',bad);li.querySelector('.v').textContent=bad?'nem választható':'kb. '+dur(cost(pick.mat,pick.str,i).h);li.querySelector('small').textContent=bad?'Ehhez az anyaghoz nem jó: a benne lévő szénszál eltömíti a vékony, 0,2 mm-es fúvókát.':SURFS[i].use});
   $('picks').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.i===pick[b.dataset.k]);if(b.dataset.k==='surf')b.disabled=+b.dataset.i===2&&noFine});
-  $('sum').innerHTML='<div><span>Alapdíj (előkészítés)</span><span>'+huf(c.fee)+'</span></div><div><span>Idő: '+dur(c.h)+', '+RATE+' Ft/óra</span><span>'+huf(c.time)+'</span></div><div><span>Anyag: '+Math.round(c.g)+' g '+MATS[pick.mat].n+'</span><span>'+huf(c.mat)+'</span></div><div><span>Becsült ár</span><span>'+huf(c.sum)+'</span></div>';
+  $('sum').innerHTML='<div><span>Alapdíj (előkészítés)</span><span>'+huf(c.fee)+'</span></div><div><span>Idő: '+dur(c.h)+', '+RATE+' Ft/óra</span><span>'+huf(c.time)+'</span></div><div><span>Anyag: '+Math.round(c.g)+' g '+MATS[pick.mat].n+'</span><span>'+huf(c.mat)+'</span></div>'+(c.up?'<div><span>Kiegészítés a legkisebb rendelésig</span><span>'+huf(c.up)+'</span></div>':'')+'<div><span>Becsült ár</span><span>'+huf(c.sum)+'</span></div>';
+  const db=Math.floor((MINORDER-c.fee)/(c.time+c.mat));$('minS').textContent=c.up?'A legkisebb rendelés '+huf(MINORDER)+'. '+(db>1?'Az alapdíj több darabnál is csak egyszer számít, így ennyiért ebből '+db+' is kijön.':''):'Több darabnál az alapdíj csak egyszer számít, ha elférnek egy tálcán.';
   $('recap').textContent='Az útmutatóban ezt választottad: '+MATS[pick.mat].n+', '+STRS[pick.str].n.toLowerCase()+' kivitel, '+['durva','normál','extra finom'][pick.surf]+' felület. Ezekkel nyitjuk meg a kalkulátort, ott bármikor átírhatod.';
   $('goCalc').href='./?anyag='+encodeURIComponent(MATS[pick.mat].n)+'&erosseg='+STRS[pick.str].k+'&felulet='+SURFS[pick.surf].k+'#arajanlat';
 }
@@ -639,7 +646,7 @@ const T2={rul:tag(2,'Vonalzó mellé téve'),a:tag(2,'A fontos méretek'),dim:ta
 const T3={n:tag(3,'','big'),x:tag(3,'')};
 const T4={w:tag(4,''),i:tag(4,''),g:tag(4,'','big')};
 const T5={l:tag(5,''),t:tag(5,'','big')};
-const T6={f:tag(6,''),t:tag(6,''),m:tag(6,''),s:tag(6,'','big')};
+const T6={f:tag(6,''),t:tag(6,''),m:tag(6,''),u:tag(6,''),s:tag(6,'','big')};
 const T7={a:tag(7,'✓ Elfér a tálcán'),b:tag(7,'✓ Kinyomtatható'),l:tag(7,'','big')};
 const finder=svgEl('path',CH[2].svg);finder.setAttribute('style','fill:none;stroke:#fff;stroke-width:4');
 const flash=D.createElement('div');flash.style.cssText='position:absolute;inset:0;background:#fff;opacity:0';CH[2].ov.insertBefore(flash,CH[2].ov.firstChild);
@@ -747,16 +754,16 @@ const SCENES=[
 },
 /* 6: pénzoszlop */
 (p,c,dt)=>{
-  const o=cost(pick.mat,pick.str,pick.surf),tg=[o.fee,o.time,o.mat],kk=calm?1:1-Math.exp(-dt*6);PV.forEach((v,i)=>PV[i]+=(tg[i]-v)*kk);
-  show(ground,coins,G);const cols=[white,C(0x0b0b0c),mcol(pick.mat,'b')],N=PV.reduce((s,v)=>s+Math.ceil(v/COIN),0),m=new T.Matrix4(),run=clamp(p/.62)*(N+6);
+  const o=cost(pick.mat,pick.str,pick.surf),tg=[o.fee,o.time,o.mat,o.up],kk=calm?1:1-Math.exp(-dt*6);PV.forEach((v,i)=>PV[i]+=(tg[i]-v)*kk);
+  show(ground,coins,G);const cols=[white,C(0x0b0b0c),mcol(pick.mat,'b'),C(0x8f98c9)],N=PV.reduce((s,v)=>s+Math.ceil(v/COIN),0),m=new T.Matrix4(),run=clamp(p/.62)*(N+6);
   let i=0,y=0;const mid=[];
   PV.forEach((v,j)=>{const y0=y,n=Math.ceil(v/COIN-.001);for(let a=0;a<n&&i<NC-1;a++,i++){const th=Math.min(1,v/COIN-a),f=clamp((run-i)/5),e=1-Math.pow(1-f,3),ro=(i*2.4)%6.28;m.makeRotationY(ro);m.scale(V.set(1,Math.max(.05,th)*(f>0?1:0),1));m.setPosition(Math.sin(i*5.3)*.022,y+(1-e)*4.2,Math.cos(i*3.1)*.022);coins.setMatrixAt(i,m);coins.setColorAt(i,cols[j]);y+=th*CTH}mid.push((y0+y)/2)});
   for(;i<NC;i++){m.makeScale(0,0,0);coins.setMatrixAt(i,m)}coins.instanceMatrix.needsUpdate=true;coins.instanceColor.needsUpdate=true;
   const g=sg(p,.6,.8);G.setL(NL);A.whole().set(cols[2],MATS[pick.mat].r);A.u.uB.value=A.u.uM.value=0;G.scale.set(.46,.46,.46);G.position.set(0,y+(1-g)*4.5,0);G.rotation.y=time*.3+p*2;G.visible=p>.55;
-  const th=y+.5,cnt=j=>clamp((run-[0,1,2].slice(0,j).reduce((s,q)=>s+Math.ceil(PV[q]/COIN),0)-3)/4);
-  T6.f.set('Alapdíj<small>'+huf(o.fee)+'</small>');T6.t.set('Idő<small>'+huf(o.time)+'</small>');T6.m.set('Anyag<small>'+huf(o.mat)+'</small>');T6.s.set(huf(o.sum));
+  const th=y+.5,cnt=j=>clamp((run-[0,1,2,3].slice(0,j).reduce((s,q)=>s+Math.ceil(PV[q]/COIN),0)-3)/4);
+  T6.f.set('Alapdíj<small>'+huf(o.fee)+'</small>');T6.t.set('Idő<small>'+huf(o.time)+'</small>');T6.m.set('Anyag<small>'+huf(o.mat)+'</small>');T6.u.set('Kiegészítés<small>'+huf(o.up)+'</small>');T6.s.set(huf(o.sum));
   const e=.9,sa=Math.sin(.5+PI/2),ca=Math.cos(.5+PI/2);
-  return{az:.5,el:.24,r:[2.1,Math.max(1.7,th*.62)],at:[0,th*.5,0],tags:[[T6.f,[sa*e,mid[0],ca*e],70,30,cnt(0)],[T6.t,[-sa*e,mid[1],-ca*e],-60,0,cnt(1)],[T6.m,[sa*e,mid[2],ca*e],70,-20,cnt(2)],[T6.s,[0,y+.46,0],0,-85,g]]};
+  return{az:.5,el:.24,r:[2.1,Math.max(1.7,th*.62)],at:[0,th*.5,0],tags:[[T6.f,[sa*e,mid[0],ca*e],70,30,cnt(0)],[T6.t,[-sa*e,mid[1],-ca*e],-60,0,cnt(1)],[T6.m,[sa*e,mid[2],ca*e],70,-20,cnt(2)],[T6.u,[-sa*e,mid[3],-ca*e],-60,-10,o.up?cnt(3):0],[T6.s,[0,y+.46,0],0,-85,g]]};
 },
 /* 7: átnézés, ajánlat, nyomtatás, átadás */
 (p,c)=>{
@@ -785,7 +792,7 @@ const SCENES=[
   const f=spin*1.6+p*4;G.rotation.y=f;P.position.set(CD,0,0);P.rotation.y=-f*GZ/PZ;ax1.position.y=.75;ax2.position.x=CD;
   return mix({az:.62,el:.86,r:[1.9,1.6],at:[1.1,.5,.1]},{az:.42,el:.74,r:[2.9,2.2],at:[.72,.3,0]},sg(p,0,.7));
 }];
-const PV=[0,0,0];
+const PV=[0,0,0,0];
 
 /* ===== elrendezés ===== */
 let W=1,H=1,small=false,hd=104,endY=1,ratio=clamp(devicePixelRatio||1,1.5,2),dirty=true;
