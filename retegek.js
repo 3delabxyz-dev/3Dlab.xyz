@@ -37,6 +37,8 @@ repulo:{H:.7,n:35,G:120,f:function(x,y,z){var q=(z-.24)/.2,b=q*q<1?M.sqrt(1-q*q)
 kulcstarto:{H:.22,n:9,k:function(z){return z<.12?1:2},G:130,f:function(x,y,z){var o=box(x,y,.62,.84,.22),r=h(x,y+.6),l=.12-r;return z<.12?mx(o,l):mx(o,l,mn(-o-.055,szo(x,y-.16),r-.19))}},
 erme:{H:2.24,n:64,f:function(x,y,z){var i=M.floor(z/.28),m=z-i*.28;return h(x-.045*S(i*2.4),y-.045*C(i*3.1))-(m<.045?.6:.66)}},
 tekercs:{H:.86,n:28,f:function(x,y,z){var R=h(x,y),p=z<.09||z>.77;return mx(p?mx(R-.95,-korok(x,y,5,.56,.15)):R-(.74+.02*hs(z*11)),.2-R)}},
+vhaz:{H:.46,n:15,k:function(z){return z<.07?1:2},f:function(x,y,z){var r=h(x,y),d=mx(box(x,y,.95,.95,.17),.81-r,.075-h(A(x)-.78,A(y)-.78));return z<.07?mn(d,mx(mn(A(x),A(y))-.045,r-.85),r-.27):d}},
+vkerek:{H:.3,n:10,G:110,R:.74,f:function(x,y,z){var r=h(x,y),a=at(y,x)+z*2+r*.7;return mn(r-.26,mx(A(tort(a*3.5/P)-.5)*2*P/7*r-.075,r-.74))}},
 gumilab:{H:.95,n:32,f:function(x,y,z){var R=h(x,y);return mx(R-(.9-.3*z/.95-(z>.4&&z<.56?.1:0)),.17-R)}},
 bak:{H:.95,n:32,f:function(x,y,z){return mx(box(x,y,.95,.62,.1),z<.74?(1-h(x/.62,z/.74))*.5:-1)}},
 suly:{H:.42,n:13,k:egy,f:function(x,y){return mx(box(x,y,.97,.72,.1),.13-h(x,y))}},
@@ -82,11 +84,13 @@ repulo:{w:2.05,h:.62,fi:38,d:32,a:function(s){var e=s.e,z=e*(.3+.08*S(s.t*2.2)),
  g.globalAlpha=.25*e;g.fillStyle=o.kek;g.beginPath();for(var i=0;i<30;i++){var q=v(.3,i/30*2*P);g.lineTo(q[0],q[1])}g.fill();g.globalAlpha=1;vonal(g,[v(.3,a),v(-.3,a)],o.kek,mx(2.5,m*.045));var n=v(0,0);g.fillStyle=FEK;g.beginPath();g.arc(n[0],n[1],m*.045,0,7);g.fill()}}}},
 kulcstarto:{w:1.75,h:.22,dp:2.35,oy:-.13,fi:0,d:66,a:function(s){var f=.12+.42*s.e*S(s.t*3.6)-.12*s.e;function kar(g,V,m,o,a,b){var l=[];for(var i=0;i<=24;i++){var q=a+(b-a)*i/24;l.push(V(.2*S(q),-.8+.2*C(q),.24))}vonal(g,l,o.kek,mx(2.5,m*.05))}
  return{arny:.55,p:[forgat({o:'kulcstarto'},0,-.6,f)],elott:function(g,V,m,o){kar(g,V,m,o,0,P);var q=V(0,-1,.24);g.fillStyle=FEK;g.beginPath();g.arc(q[0],q[1],m*.05,0,7);g.fill()},utan:function(g,V,m,o){kar(g,V,m,o,P,2*P)}}}},
+/* a ház áll, a lapátkerék pörög, és felfelé fújja a levegőt */
+ventilator:{w:2.5,h:.5,dp:2.85,fi:28,d:40,a:function(s){return{p:[{o:'vhaz',k:s.k},{o:'vkerek',z:.1,f:-s.t*7,te:FEK,vo:FEV}],utan:function(g,V,m,o){for(var i=0;i<11;i++){var u=tort(s.t*(.75+.12*(i%3))+i*.377),a=i*2.4,r=.18+.5*tort(i*.618),x=r*C(a),y=r*S(a),z=.5+u*1.15;g.globalAlpha=s.e*mn(1,u*5,(1-u)*3);vonal(g,[V(x,y,z),V(x,y,z+.24)],o.kek,o.w*2)}g.globalAlpha=1}}}},
 gumilab:{w:2,h:1.37,a:function(s){var w=s.e*(.5-.5*C(s.t*4.4)),q=1-.36*w;return{p:[{o:'gumilab',k:s.k,lw:1-.2*w,zf:function(u,H){return u*H*q},rf:function(u){return 1+.2*w*S(P*u)}},{o:'suly',z:.95*q,te:FEK,vo:FEV}]}}},
 /* ugyanaz a súly, mint a gumilábnál, de ez alatt nem mozdul semmi */
 bak:{w:2,h:1.37,c:3.6,a:function(s){var q=s.q,le=si(q,.02,.2)*(1-si(q,.8,.98)),r=q>.2&&q<.8?.05*A(S((q-.2)*42))*M.exp(-(q-.2)*22):0;return{p:[{o:'bak',k:s.k},{o:'suly',z:.95+(q?.75*(1-le):.0)+r,te:FEK,vo:FEV,a:q?mn(1,le*4):1}]}}},
-/* filamentpolc: 2 x 6 tekercs, a kiválasztott kék, és kijjebb áll */
-polc:{w:4.75,h:1.75,dp:.9,fi:17,d:13,a:function(s){return{arny:0,p:[],elott:function(g,V,m,o){polc(g,V,o,s.n||0,s.ki===undefined?1:s.ki)}}}},
+/* filamentpolc: 2 x 7 hely, 13 tekercs, a kiválasztott kék, és kijjebb áll */
+polc:{w:5.49,h:1.75,dp:.9,fi:17,d:13,a:function(s){return{arny:0,p:[],elott:function(g,V,m,o){polc(g,V,o,s.n||0,s.ki===undefined?1:s.ki)}}}},
 konzol:{w:2.35,h:1.42,dp:1.95,fi:24,c:4.6,a:function(s){var q=s.q,b=mx(.012,1-si(q,.02,.24)+si(q,.44,.84));return{arny:.5*b,p:[{o:'konzol',k:b>.98?s.k:undefined,lw:.6+.4*b,vo:b<.1?'#1c3bff':undefined,zf:function(u,H){return u*H*b}}],elott:function(g,V,m,o){var i,x=1.13,y=.93;g.fillStyle='#fff';g.beginPath();[[-x,-y],[x,-y],[x,y],[-x,y]].forEach(function(p){var q=V(p[0],p[1],0);g.lineTo(q[0],q[1])});g.fill();for(i=1;i<12;i++)vonal(g,[V(-x+i*x/6,-y,0),V(-x+i*x/6,y,0)],'#c9d0ff',.7);for(i=1;i<10;i++)vonal(g,[V(-x,-y+i*y/5,0),V(x,-y+i*y/5,0)],'#c9d0ff',.7);vonal(g,[V(-x,-y,0),V(x,-y,0),V(x,y,0),V(-x,y,0),V(-x,-y,0)],FEK,o.w);
  vonal(g,[V(-.88,.78,0),V(.88,.78,0)],o.kek,1.4);vonal(g,[V(-.88,.7,0),V(-.88,.86,0)],o.kek,1.4);vonal(g,[V(.88,.7,0),V(.88,.86,0)],o.kek,1.4)}}}},
 /* a behúzós mező képei: mind áll, egyik sem mozog */
@@ -112,9 +116,9 @@ function lapok(g,V,m,o){var X=.62,H=1.5,c=.32;[['OBJ',-1.18,-.6,'#c4c4bf',FEK],[
   lapk(g,V,[[x-X,y,0],[x+X,y,0],[x+X,y,H-c],[x+X-c,y,H],[x-X,y,H]],l[3],FEK,w);lapk(g,V,[[x+X-c,y,H],[x+X-c,y,H-c],[x+X,y,H-c]],l[4]===FEK?'#0b0b0c':'#fff',FEK,w);
   sikra(g,V,[x-X,y,0],[1,0,0],[0,0,1],function(g){g.fillStyle=l[4];g.textAlign='left';g.textBaseline='alphabetic';g.font='700 44px '+BET;g.fillText(l[0],12,-78);g.strokeStyle=l[4];g.lineWidth=2.2;for(var i=0;i<9;i++){g.beginPath();g.moveTo(12,-12-i*6.2);g.lineTo(112,-12-i*6.2);g.stroke()}})})}
 /* rajzolt polc és álló tekercsek: hátulról előre, balról jobbra, alulról felfelé */
-var TEK=['#fff','#c4c4bf','#0b0b0c','#4b4b51','#fff','#dcdcd7','#fff','#0b0b0c','#a8a8a2','#ececE8','#fff','#c4c4bf'];
+var TEK=['#fff','#c4c4bf','#0b0b0c','#4b4b51','#fff','#dcdcd7','#a8a8a2','#fff','#0b0b0c','#a8a8a2','#ececE8','#fff','#c4c4bf'];
 function polc(g,V,o,n,ki){
- var X=2.25,D=.3,W=.72,ZS=[.06,.93],R=.33;
+ var X=2.617,D=.3,W=.72,ZS=[.06,.93],R=.33;
  function lap(l,sz){g.beginPath();l.forEach(function(p){var q=V(p[0],p[1],p[2]);g.lineTo(q[0],q[1])});g.closePath();g.fillStyle=sz;g.fill();g.strokeStyle=FEK;g.lineWidth=o.w*1.3;g.stroke()}
  function tab(a,b,c,d,e,f){lap([[a,c,f],[b,c,f],[b,d,f],[a,d,f]],'#fff');lap([[b,c,e],[b,d,e],[b,d,f],[b,c,f]],'#c4c4bf');lap([[a,d,e],[b,d,e],[b,d,f],[a,d,f]],'#ecece8')}
  function kor(x,y,z,r,sz,v){g.beginPath();for(var i=0;i<40;i++){var a=i/40*2*P,q=V(x+r*C(a),y,z+r*S(a));g.lineTo(q[0],q[1])}g.closePath();if(sz){g.fillStyle=sz;g.fill()}if(v){g.strokeStyle=v;g.lineWidth=o.w*(v===FEK?1.2:.9);g.stroke()}}
@@ -123,8 +127,8 @@ function polc(g,V,o,n,ki){
   kor(x,y+.17,z,R*.8,sz,FEK);kor(x,y+.17,z,R*.68,0,v);kor(x,y+.17,z,R*.56,0,v);kor(x,y+.17,z,R*.42,'#fff',FEK);kor(x,y+.17,z,R*.17,FEK)}
  tab(-X-.07,-X,-D,D,-.12,1.72);
  ZS.forEach(function(z,r){tab(-X,X,-D,D,z-.06,z);
-  for(var i=0;i<6;i++){var j=r?i:i+6;if(j!==n)tek(-X+.42+i*W*1.02,0,z,TEK[j])}
-  var k=r?n:n-6;if(k>=0&&k<6)tek(-X+.42+k*W*1.02,.3*ki,z,o.kek)});
+  for(var i=0;i<7;i++){var j=r?i:i+7;if(j!==n&&TEK[j])tek(-X+.42+i*W*1.02,0,z,TEK[j])}
+  var k=r?n:n-7;if(k>=0&&k<7)tek(-X+.42+k*W*1.02,.3*ki,z,o.kek)});
  tab(X,X+.07,-D,D,-.12,1.72)}
 /* gyári, nem nyomtatott darab: egybefüggő test rétegek nélkül. Az oldalfalak hátulról előre, a fogak szerint árnyékolva, végül a fedő */
 function tomb(g,V,p,o,sf){

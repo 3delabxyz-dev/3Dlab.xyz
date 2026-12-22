@@ -107,8 +107,7 @@ html.ed .lap .route a::after{display:none}
 /* anyagok képei */
 .lap .studio figcaption{min-height:7.4rem;font-size:1rem;letter-spacing:.02em}
 .lap .studio figcaption em{font-size:1rem;line-height:1.35;color:var(--lt);text-transform:none;letter-spacing:0}
-@media(min-width:600px) and (max-width:999px){.lap .studio{grid-template-columns:repeat(6,1fr)}.lap .studio figure,.lap .studio figure:last-child{grid-column:span 2}.lap .studio figure:nth-child(n+4){grid-column:span 3}.lap .studio figure:nth-child(n+4) svg{aspect-ratio:6/5;height:auto}}
-@media(max-width:599px){.lap .studio{grid-template-columns:1fr 1fr}.lap .studio figure:last-child{grid-column:1/-1}.lap .studio figure:last-child svg{aspect-ratio:16/11}.lap .studio figcaption{padding:.6rem .7rem .8rem}.lap .studio figure:last-child figcaption{min-height:0}}
+@media(max-width:599px){.lap .studio{grid-template-columns:1fr 1fr}.lap .studio figcaption{padding:.6rem .7rem .8rem}.lap .studio figure:last-child figcaption{min-height:0}}
 
 /* kalkulátor */
 .lap .drop{padding:1.6rem 1rem;background:repeating-linear-gradient(180deg,rgba(255,255,255,.2) 0,rgba(255,255,255,.08) 1.3px,transparent 2.8px,transparent 3.1px,rgba(0,0,0,.05) 4.6px,rgba(0,0,0,.11) 6px)}
@@ -265,8 +264,8 @@ canvas.rt{display:block;width:100%;--rt:#fff|#f4f4f2|#cdcdc9;--rv:#0b0b0c;--ra:r
 .lap .studio figure{background:none}.lap .studio figure canvas{aspect-ratio:4/5;background:var(--pan)}
 .lap .studio figcaption{background:none;color:var(--ink);font-weight:400;font-size:1.05rem;letter-spacing:0;text-transform:none;padding:.8rem 0 1.6rem;min-height:0;display:block}
 .lap .studio figcaption span{display:block}.lap .studio figcaption span+span,.lap .studio figcaption em{color:var(--mid);display:block;font-size:1rem}
-@media(min-width:600px) and (max-width:999px){.lap .studio figure:nth-child(n+4) canvas{aspect-ratio:6/5}}
-@media(max-width:599px){.lap .studio figure:last-child canvas{aspect-ratio:16/11}.lap .studio figcaption,.lap .studio figure:last-child figcaption{padding:.6rem .1rem 1.2rem}}
+@media(min-width:600px) and (max-width:1099px){.lap .studio figure canvas{aspect-ratio:1}}
+@media(max-width:599px){.lap .studio figcaption,.lap .studio figure:last-child figcaption{padding:.6rem .1rem 1.2rem}}
 .lap .uses{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4rem var(--res);background:none;border:0;margin-top:0}
 .lap .uses a{display:block;box-shadow:none;color:var(--ink);background:none}
 .lap .uses canvas{aspect-ratio:4/3;background:var(--pan)}
