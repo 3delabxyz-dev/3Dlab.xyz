@@ -358,6 +358,16 @@ html:not(.d3) .ch+.ch{border-top:1px solid #0b0b0c}html:not(.d3) .pin{padding-le
 </style>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="kozos.css">
+<script>
+/* Segítség ablakban (segito.js) csak egy fejezet látszik: ?ablak=anyag, erosseg, felulet… Önállóan megnyitva ez a rész nem csinál semmit. */
+(function(){var f=new URLSearchParams(location.search).get('ablak');if(parent===self||!/^(mi-ez|mit-kuldj|anyag|erosseg|felulet|ar|rendeles)$/.test(f))return;
+  document.documentElement.classList.add('abl');var s=document.createElement('style');s.textContent='html.abl{--hd:0px;overscroll-behavior:contain}.abl :is(header,.after,footer,#wipe,.ch:not(#'+f+')){display:none!important}.abl.sem .opts .sel b::after{content:none}'
+    /* kevés hely: előbb a bevezető sor marad el, fektetett telefonon a lista és a kép egymás mellé kerül */
+    +'@media(max-width:820px) and (max-height:500px),(max-height:470px){.abl .copy p.lead{display:none!important}}@media(max-width:820px) and (max-height:430px){.abl .copy h2{font-size:1.6rem!important}}'
+    +'@media(min-width:480px) and (max-height:400px){.abl :is(#backs,.copy h2,.copy p.s){display:none!important}.abl .pin{padding:0!important}.abl .copy>.opts{width:47%!important;margin:0!important;border-top:0!important;border-right:1px solid var(--ln)}}'
+    +'@media(min-width:480px) and (max-width:720px) and (max-height:400px){.abl .opts b{font-size:1.02rem!important}.abl .opts button>:not(b,small){font-size:.86rem!important}.abl .opts small{font-size:.92rem!important}}@media(min-width:480px) and (max-width:600px) and (max-height:400px){.abl #anyag .opts li:not(.on) button>:not(b,small){display:none}}'
+    +'@media(min-width:480px) and (max-height:240px){.abl .opts button{min-height:0!important;padding:.1rem .9rem!important}.abl .opts .on button{padding:.25rem .9rem .35rem!important}}';document.head.appendChild(s)})();
+</script>
 </head>
 <body>
 <header>
@@ -498,6 +508,17 @@ const SURFS=[
   {id:'finom',  k:'fine', n:'Extra finom',  noz:.2,l:.06,use:'0,06 mm-es réteg: nagyjából egy hajszál. Alig látni a csíkokat.'}
 ];
 const pick={mat:4,str:2,surf:1};
+/* segítség ablak: melyik fejezet, és mi van most beállítva a kalkulátorban. A pipa azt jelöli, a kattintás itt csak odagörget */
+const ABL=document.documentElement.classList.contains('abl')?(q=>{const f=q.get('ablak'),b={};[['anyag','mat',MATS],['erosseg','str',STRS],['felulet','surf',SURFS]].forEach(([k,p,l])=>{const v=parseInt(q.get(k),10);b[k]=v>=0&&v<l.length;if(b[k])pick[p]=v});
+  if(!b[f])document.documentElement.classList.add('sem');return{f,nev:q.get('nev')||'',nf:q.get('finom')==='nem',kalk:q.has('nev')}})(new URLSearchParams(location.search)):null;
+const nemJo=i=>ABL?ABL.nf&&i===2:SURFS[i].noz<MATS[pick.mat].min;
+const uzen=o=>{if(ABL)parent.postMessage(o,location.origin==='null'?'*':location.origin)};
+const sor=(f,k)=>uzen({segito:'all',i:k,nev:(f==='anyag'?MATS:f==='erosseg'?STRS:SURFS)[k].n,jo:f!=='felulet'||!nemJo(k)});
+if(ABL){
+  addEventListener('keydown',e=>{if(e.key==='Escape')uzen({segito:'bezar'})});
+  ['dragenter','dragover','drop'].forEach(v=>addEventListener(v,e=>{e.preventDefault();if(v==='dragenter')uzen({segito:'bezar'})}));
+  document.querySelectorAll('main a:not([href^="#"])').forEach(a=>{a.target='_blank';a.rel='noopener'});
+}
 
 /* ===== A fogaskerék alakja (1 egység = 12 mm). Szabályos evolvens fogazás, hogy tényleg összekapcsolódjon a párjával. ===== */
 const MM=1/12,GH=1,GZ=16,GM=.2,BORE=5*MM,LH=.2*MM,BW=.4*MM,NL=60,PZ=9,SECT=2*Math.PI/GZ,CD=(GZ+PZ)*GM/2;
@@ -547,7 +568,7 @@ function choose(k,i){
 function paint(){
   const c=cost(pick.mat,pick.str,pick.surf),noFine=MATS[pick.mat].min>.2;
   [['oMat','mat'],['oStr','str'],['oSurf','surf']].forEach(([id,k])=>[...$(id).children].forEach((li,i)=>li.classList.toggle('sel',i===pick[k])));
-  [...$('oSurf').children].forEach((li,i)=>{const bad=SURFS[i].noz<MATS[pick.mat].min;li.firstChild.setAttribute('aria-disabled',bad);li.querySelector('.v').textContent=bad?'nem választható':'kb. '+dur(cost(pick.mat,pick.str,i).h);li.querySelector('small').textContent=bad?'Ehhez az anyaghoz nem jó: a benne lévő szénszál eltömíti a vékony, 0,2 mm-es fúvókát.':SURFS[i].use});
+  [...$('oSurf').children].forEach((li,i)=>{const bad=nemJo(i);li.firstChild.setAttribute('aria-disabled',bad);li.querySelector('.v').textContent=bad?'nem választható':'kb. '+dur(cost(pick.mat,pick.str,i).h);li.querySelector('small').textContent=bad?(ABL?'A választott anyaghoz ('+ABL.nev+') vastagabb fúvóka kell, az extra finom viszont 0,2 mm-essel készül.':'Ehhez az anyaghoz nem jó: a benne lévő szénszál eltömíti a vékony, 0,2 mm-es fúvókát.'):SURFS[i].use});
   $('picks').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.i===pick[b.dataset.k]);if(b.dataset.k==='surf')b.disabled=+b.dataset.i===2&&noFine});
   $('sum').innerHTML='<div><span>Alapdíj (előkészítés)</span><span>'+huf(c.fee)+'</span></div><div><span>Idő: '+dur(c.h)+', '+RATE+' Ft/óra</span><span>'+huf(c.time)+'</span></div><div><span>Anyag: '+Math.round(c.g)+' g '+MATS[pick.mat].n+'</span><span>'+huf(c.mat)+'</span></div>'+(c.up?'<div><span>Kiegészítés a legkisebb rendelésig</span><span>'+huf(c.up)+'</span></div>':'')+'<div><span>Becsült ár</span><span>'+huf(c.sum)+'</span></div>';
   const db=Math.floor((MINORDER-c.fee)/(c.time+c.mat));$('minS').textContent=c.up?'A legkisebb rendelés '+huf(MINORDER)+'. '+(db>1?'Az alapdíj több darabnál is csak egyszer számít, így ennyiért ebből '+db+' is kijön.':''):'Több darabnál az alapdíj csak egyszer számít, ha elférnek egy tálcán.';
@@ -565,7 +586,7 @@ function gyors(){
 }
 addEventListener('DOMContentLoaded',()=>{
   try{if(typeof THREE==='undefined')throw new Error('three.js nem töltődött be');if(!gyors())throw new Error('nincs videokártyás gyorsítás');stage();document.body.classList.remove('none')}
-  catch(e){console.warn('Az animáció nem indult el, a szöveges útmutató marad:',e);document.documentElement.classList.remove('d3');document.querySelectorAll('.opts').forEach(u=>u.onclick=e=>{const l=e.target.closest('li'),w={3:'mat',4:'str',5:'surf'}[u.dataset.ch];if(l&&w)choose(w,[...u.children].indexOf(l))})}
+  catch(e){console.warn('Az animáció nem indult el, a szöveges útmutató marad:',e);document.documentElement.classList.remove('d3');document.querySelectorAll('.opts').forEach(u=>u.onclick=e=>{const l=e.target.closest('li'),w={3:'mat',4:'str',5:'surf'}[u.dataset.ch];if(!l||!w)return;const i=[...u.children].indexOf(l);if(ABL){[...u.children].forEach(x=>x.classList.toggle('on',x===l));sor(ABL.f,i)}else choose(w,i)});uzen({segito:'kesz'})}
 });
 </script>
 <script>
@@ -1040,19 +1061,21 @@ const PV=[0,0,0,0],ERME=['#ffffff','#0b0b0c','#8fa2ff','#c4c4bf'].map(nyers);
 if(!calm)addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mou.on=true;mou.tx=e.clientX/innerWidth*2-1;mou.ty=e.clientY/innerHeight*2-1}},{passive:true});
 
 /* ===== elrendezés ===== */
+const LATSZ=ABL?CH.filter(c=>c.id===ABL.f):CH;if(ABL)CH.forEach(c=>{if(c.id!==ABL.f)c.ov.style.visibility=c.bk.style.visibility='hidden'});
 let W=1,H=1,small=false,hd=104,endY=1,ratio=clamp(devicePixelRatio||1,1.5,2),dirty=true;
 function layout(){
   W=root.clientWidth;H=cv.clientHeight;small=W<=820;hd=D.querySelector('header').offsetHeight;
   rn.setPixelRatio(ratio);rn.setSize(W,H,false);cam.aspect=W/H;PX.value.set(2.3/W,2.3/H);
-  for(const c of CH){
+  for(const c of LATSZ){
     const ul=c.opts.length?c.opts[0].parentNode:null;
     if(ul){ul.style.minHeight='';let m=0;const on=c.opts.findIndex(l=>l.classList.contains('on'));c.opts.forEach((l,i)=>{c.opts.forEach((q,j)=>q.classList.toggle('on',i===j));m=Math.max(m,ul.offsetHeight)});c.opts.forEach((q,j)=>q.classList.toggle('on',j===on));ul.style.minHeight=m+'px'}
-    const b=c.el.getBoundingClientRect(),ph=c.pin.offsetHeight,p=c.pin.getBoundingClientRect(),h=c.hd.getBoundingClientRect(),rest=[...c.copy.children].filter(e=>e!==c.hd),dt=Math.min(...rest.map(e=>e.getBoundingClientRect().top))-p.top,kv=h.height+(small?10:innerWidth*.011),dr=c.vk.children[0].offsetLeft;c.vk.children[0].style.top=c.vk.children[1].style.top=kv+'px';c.vk.children[2].style.top=dt-(h.top-p.top)-(small?12:0)+'px';
-    c.top=b.top+scrollY;c.h=b.height;c.len=Math.max(1,c.h-ph);c.bt.style.width=h.width+'px';c.bt.style.fontSize=getComputedStyle(c.hd).fontSize;
+    const b=c.el.getBoundingClientRect(),ph=c.pin.offsetHeight,p=c.pin.getBoundingClientRect(),h=c.hd.getBoundingClientRect(),rest=[...c.copy.children].filter(e=>e!==c.hd&&e.getClientRects().length),dt=Math.min(...rest.map(e=>e.getBoundingClientRect().top))-p.top,kv=h.height+(small?10:innerWidth*.011),dr=c.vk.children[0].offsetLeft;c.vk.children[0].style.top=c.vk.children[1].style.top=kv+'px';c.vk.children[2].style.top=dt-(h.top-p.top)-(small?12:0)+'px';
+    c.top=b.top+scrollY;c.h=b.height;c.len=Math.max(1,c.h-ph)/(ABL?c.opts.length?1-.2/c.opts.length:(REST[c.id]||[1])[0]:1);c.bt.style.width=h.width+'px';c.bt.style.fontSize=getComputedStyle(c.hd).fontSize;
     const y=h.top-p.top+h.height*(c.el.id==='ar'?1.02:small?.85:{'mi-ez':.55,felulet:.55}[c.el.id]||(h.height>parseFloat(getComputedStyle(c.hd).fontSize)*2.6?.55:.92));
     c.rect=small?{x:0,y,w:W,h:Math.max(120,dt-y-4)}:{x:dr+10,y,w:W-dr-30,h:H-y-14};
   }
-  const l=CH[CH.length-1];endY=l.top+l.h;CH.forEach(c=>c.tags.forEach(t=>{t.w=t.el.offsetWidth;t.h=t.el.offsetHeight}));dirty=true;
+  if(ABL&&W>=480&&H<=400)LATSZ[0].rect={x:W*.47+8,y:8,w:W*.53-16,h:H-16};
+  const l=LATSZ[LATSZ.length-1];endY=l.top+l.h;CH.forEach(c=>c.tags.forEach(t=>{t.w=t.el.offsetWidth;t.h=t.el.offsetHeight}));dirty=true;
 }
 function shoot(c,s){
   const R=c.rect,px=Math.min(R.w/2/s.r[0],R.h/2/s.r[1])*.94,d=H/2/px/Math.tan(cam.fov*PI/360),ce=Math.cos(s.el);
@@ -1062,7 +1085,7 @@ function shoot(c,s){
 }
 
 /* ===== rajzolás ===== */
-let sm=scrollY,last=performance.now(),cur=-1,slow=0,cnt=0,lastY=-1;
+let jk=-1,kk=false,helyen=false,sm=scrollY,last=performance.now(),cur=-1,slow=0,cnt=0,lastY=-1;
 const tabs=[...$('tabs').querySelectorAll('a')];
 function frame(now){
   requestAnimationFrame(frame);
@@ -1074,7 +1097,7 @@ function frame(now){
   /* ha lassú a gép, kevesebb képponttal dolgozunk */
   if(raw<.2){slow+=raw;if(++cnt===50){if(slow/50>.026&&ratio>1){ratio=Math.max(1,ratio-.35);rn.setPixelRatio(ratio);rn.setSize(W,H,false)}slow=cnt=0}}
   edgeLine.style.display='none';let now_=0;
-  for(const c of CH){
+  for(const c of LATSZ){
     const a=c.top-y,b=a+c.h,vis=b>0&&a<H;c.p=clamp((sm-c.top)/c.len);c.ov.style.visibility=c.bk.style.visibility=vis?'visible':'hidden';if(a<=H*.45)now_=c.i;if(!vis)continue;
     const t=Math.max(0,a),e=Math.min(H,b);c.ov.style.clipPath=c.bk.style.clipPath='inset('+t+'px 0 '+(H-e)+'px 0)';{const q=c.hd.getBoundingClientRect();c.bt.style.transform='translate('+q.left+'px,'+q.top+'px)';c.vk.style.transform='translateY('+q.top+'px)'}if(a>0&&a<H){edgeLine.style.display='block';edgeLine.style.transform='translateY('+a+'px)'}
     ALL.forEach(o=>o.visible=false);heater.position.y=0;ax1.scale.y=1;
@@ -1083,6 +1106,7 @@ function frame(now){
     if(s.tags)s.tags.forEach(q=>place(c,...q));
     if(c.opts.length){const k=Math.min(c.opts.length-1,Math.floor(c.p*c.opts.length));if(k!==c.k){c.k=k;c.opts.forEach((l,i)=>{l.classList.toggle('on',i===k);l.firstChild.setAttribute('aria-current',i===k?'step':'false')})}}
   }
+  if(ABL){const c=LATSZ[0],k=!helyen||auto&&auto.nyito?-1:c.k;if(k!==jk){jk=k;if(k>=0&&ABL.kalk)sor(ABL.f,k)}if(!kk){kk=true;uzen({segito:'kesz'})}return}
   tabs.forEach((t,i)=>t.style.setProperty('--p',i+1<now_?1:i+1===now_?CH[i+1].p.toFixed(3):0));
   if(now_!==cur){cur=now_;tabs.forEach((t,i)=>{if(i+1===cur){t.setAttribute('aria-current','step');const b=$('tabs');b.scrollTo({left:t.offsetLeft-b.clientWidth/2+t.offsetWidth/2,behavior:calm?'auto':'smooth'})}else t.removeAttribute('aria-current')})}
 }
@@ -1114,7 +1138,7 @@ function go(id,first){
 }
 D.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"]');if(a){const id=a.getAttribute('href').slice(1);if(GO[id]){e.preventDefault();try{history.pushState(null,'','#'+id)}catch(_){}go(id)}return}
-  const l=e.target.closest('.opts li');if(l&&GO[l.id]){const {c,k}=GO[l.id],w={3:'mat',4:'str',5:'surf'}[c.i];if(w)choose(w,k);try{history.replaceState(null,'','#'+l.id)}catch(_){}go(l.id);dirty=true}
+  const l=e.target.closest('.opts li');if(l&&GO[l.id]){const {c,k}=GO[l.id],w={3:'mat',4:'str',5:'surf'}[c.i];if(w&&!ABL)choose(w,k);try{history.replaceState(null,'','#'+l.id)}catch(_){}go(l.id);dirty=true}
 });
 addEventListener('popstate',()=>go(location.hash.slice(1)||'kezdes'));
 const start=()=>{if(auto&&auto.play){stop();return}const l=CH[8],end=l.top+l.len*.7,from=scrollY>end-20?0:scrollY;if(from===0){scrollTo(0,0);sm=0}setPlay(true);slide(from,end,Math.max(4,120*(end-from)/end),true);if(calm)setPlay(false)};
@@ -1125,10 +1149,15 @@ addEventListener('keydown',e=>{if(/^(Arrow|Page|Home|End)/.test(e.key)||(e.key==
 addEventListener('pointerdown',e=>{if(auto&&!e.target.closest('#play,#play2'))stop()});
 
 /* ===== indulás ===== */
+if(!ABL)try{localStorage.setItem('3dlab-kezdes','utmutato')}catch(e){}
 layout();addEventListener('resize',()=>{const w=W,h=H;if(root.clientWidth===w&&cv.clientHeight===h)return;layout()});
 if(D.fonts&&D.fonts.ready)D.fonts.ready.then(()=>{paintAll();layout()});
 $('picks').addEventListener('click',()=>{dirty=true});
-const deep=()=>{layout();const id=location.hash.slice(1);if(GO[id]&&id!=='kezdes')go(id,true)};
+/* az ablakban a fejezet elejéről siklunk a most beállított sorra, így látszik, hogy a görgetés mozgatja a képet */
+if(ABL)addEventListener('message',e=>{if(e.source===parent&&e.data&&e.data.segito==='gorget'){stop();scrollBy(0,+e.data.d||0)}});
+const deep=()=>{layout();helyen=true;const id=location.hash.slice(1);
+  if(ABL&&(ABL.kalk||!GO[id]||GO[id].c.id!==ABL.f||id===ABL.f)){const g=GO[id]&&GO[id].c.id===ABL.f?GO[id]:{c:LATSZ[0],k:0},c=g.c,n=c.opts.length,r=REST[c.id]||[.9,4];scrollTo(0,c.top);sm=c.top;slide(c.top,c.top+c.len*(n?(g.k+.8)/n:r[0]),n?1.5+g.k*.4:r[1]);if(auto)auto.nyito=true;return}
+  if(GO[id]&&id!=='kezdes')go(id,true)};
 if(D.readyState==='complete')deep();else addEventListener('load',()=>requestAnimationFrame(deep));
 requestAnimationFrame(frame);
 }

@@ -89,12 +89,12 @@ ventilator:{w:2.5,h:.5,dp:2.85,fi:28,d:40,a:function(s){return{p:[{o:'vhaz',k:s.
 gumilab:{w:2,h:1.37,a:function(s){var w=s.e*(.5-.5*C(s.t*4.4)),q=1-.36*w;return{p:[{o:'gumilab',k:s.k,lw:1-.2*w,zf:function(u,H){return u*H*q},rf:function(u){return 1+.2*w*S(P*u)}},{o:'suly',z:.95*q,te:FEK,vo:FEV}]}}},
 /* ugyanaz a súly, mint a gumilábnál, de ez alatt nem mozdul semmi */
 bak:{w:2,h:1.37,c:3.6,a:function(s){var q=s.q,le=si(q,.02,.2)*(1-si(q,.8,.98)),r=q>.2&&q<.8?.05*A(S((q-.2)*42))*M.exp(-(q-.2)*22):0;return{p:[{o:'bak',k:s.k},{o:'suly',z:.95+(q?.75*(1-le):.0)+r,te:FEK,vo:FEV,a:q?mn(1,le*4):1}]}}},
-/* filamentpolc: 2 x 7 hely, 13 tekercs, a kiválasztott kék, és kijjebb áll */
-polc:{w:5.49,h:1.75,dp:.9,fi:17,d:13,a:function(s){return{arny:0,p:[],elott:function(g,V,m,o){polc(g,V,o,s.n||0,s.ki===undefined?1:s.ki)}}}},
+/* filamentpolc: 2 x 7 hely, 13 tekercs. A kiválasztott kék, és kijjebb áll, amelyikre rámutatsz, az előrejön a nevével */
+polc:{w:5.49,h:1.75,dp:.9,fi:17,d:13,a:function(s){return{arny:0,p:[],elott:function(g,V,m,o){polc(g,V,m,o,s)}}}},
 konzol:{w:2.35,h:1.42,dp:1.95,fi:24,c:4.6,a:function(s){var q=s.q,b=mx(.012,1-si(q,.02,.24)+si(q,.44,.84));return{arny:.5*b,p:[{o:'konzol',k:b>.98?s.k:undefined,lw:.6+.4*b,vo:b<.1?'#1c3bff':undefined,zf:function(u,H){return u*H*b}}],elott:function(g,V,m,o){var i,x=1.13,y=.93;g.fillStyle='#fff';g.beginPath();[[-x,-y],[x,-y],[x,y],[-x,y]].forEach(function(p){var q=V(p[0],p[1],0);g.lineTo(q[0],q[1])});g.fill();for(i=1;i<12;i++)vonal(g,[V(-x+i*x/6,-y,0),V(-x+i*x/6,y,0)],'#c9d0ff',.7);for(i=1;i<10;i++)vonal(g,[V(-x,-y+i*y/5,0),V(x,-y+i*y/5,0)],'#c9d0ff',.7);vonal(g,[V(-x,-y,0),V(x,-y,0),V(x,y,0),V(-x,y,0),V(-x,-y,0)],FEK,o.w);
  vonal(g,[V(-.88,.78,0),V(.88,.78,0)],o.kek,1.4);vonal(g,[V(-.88,.7,0),V(-.88,.86,0)],o.kek,1.4);vonal(g,[V(.88,.7,0),V(.88,.86,0)],o.kek,1.4)}}}},
-/* a behúzós mező képei: mind áll, egyik sem mozog */
-fajlok:{w:3.7,h:1.8,d:18,dp:2.3,fi:24,a:function(s){return{arny:0,p:[],elott:lapok}}},
+/* a behúzós mező képe: ott áll (data-all), a fogadó ablakban rámutatásra hullámzik */
+fajlok:{w:3.7,h:1.8,d:18,dp:2.3,fi:24,a:function(s){return{arny:0,p:[],elott:function(g,V,m,o){lapok(g,V,m,o,s)}}}},
 bedob:{w:4.1,h:1.9,dp:3.7,d:30,c:6,a:function(s){var q=s.q,le=si(q,.14,.34)*(1-si(q,.93,1)),z=1.35*(1-le)+.06*S(q*40)*(1-le),x=-.5*(1-si(q,0,.13)*1)*(q>0?1:0),sc=si(q,.38,.66),ar=si(q,.66,.71)*(1-si(q,.9,.94)),B=1.5;
  return{arny:0,p:[{o:'kerek',x:x,z:z,k:q>.38&&q<.93?sc*.99:.6}],elott:function(g,V,m,o){var i,k;g.fillStyle='#fff';g.beginPath();[[-B,-B],[B,-B],[B,B],[-B,B]].forEach(function(p){var c=V(p[0],p[1],0);g.lineTo(c[0],c[1])});g.fill();for(i=1;i<12;i++){k=-B+i*B/6;vonal(g,[V(k,-B,0),V(k,B,0)],'#d6d6d1',.8);vonal(g,[V(-B,k,0),V(B,k,0)],'#d6d6d1',.8)}vonal(g,[V(-B,-B,0),V(B,-B,0),V(B,B,0),V(-B,B,0),V(-B,-B,0)],FEK,o.w*1.2);
   var l=[];for(i=0;i<=48;i++)l.push(V(.98*C(i/24*P),.98*S(i/24*P),0));g.setLineDash([m*.07,m*.05]);vonal(g,l,o.kek,mx(1.5,m*.022));if(le<.98)[[.95,0],[-.95,0],[0,-.95],[0,.95]].forEach(function(p){vonal(g,[V(p[0]+x,p[1],z),V(p[0],p[1],0)],o.kek,mx(1,m*.014))});g.setLineDash([])},
@@ -111,25 +111,33 @@ function lapk(g,V,l,sz,vo,w){g.beginPath();l.forEach(function(p){var q=V(p[0],p[
 /* rajzolás egy térbeli síkra: O a kezdőpont, A és B a sík két egységnyi iránya, a rajz egysége a század */
 function sikra(g,V,O,A,B,fn){var o=V(O[0],O[1],O[2]),a=V(O[0]+A[0],O[1]+A[1],O[2]+A[2]),b=V(O[0]+B[0],O[1]+B[1],O[2]+B[2]);g.save();g.transform((a[0]-o[0])/100,(a[1]-o[1])/100,(o[0]-b[0])/100,(o[1]-b[1])/100,o[0],o[1]);fn(g);g.restore()}
 var BET='ISOCPEUR,"Iso web",Arial';
-function lapok(g,V,m,o){var X=.62,H=1.5,c=.32;[['OBJ',-1.18,-.6,'#c4c4bf',FEK],['3MF',0,0,'#fff',FEK],['STL',1.18,.6,o.kek,'#fff']].forEach(function(l){var x=l[1],y=l[2],w=o.w*1.5,v=.05;
+function lapok(g,W,m,o,s){var X=.62,H=1.5,c=.32,n=0;[['OBJ',-1.18,-.6,'#c4c4bf',FEK],['3MF',0,0,'#fff',FEK],['STL',1.18,.6,o.kek,'#fff']].forEach(function(l){var x=l[1],y=l[2],w=o.w*1.5,v=.05,e=s.e*.2*mx(0,S(s.t*3-n++*.8));function V(x,y,z){return W(x,y,z+e)}
   lapk(g,V,[[x+X,y,0],[x+X,y-v,0],[x+X,y-v,H-c],[x+X,y,H-c]],FEK);lapk(g,V,[[x+X,y,H-c],[x+X,y-v,H-c],[x+X-c,y-v,H],[x+X-c,y,H]],FEK);lapk(g,V,[[x-X,y,H],[x-X,y-v,H],[x+X-c,y-v,H],[x+X-c,y,H]],FEK);
   lapk(g,V,[[x-X,y,0],[x+X,y,0],[x+X,y,H-c],[x+X-c,y,H],[x-X,y,H]],l[3],FEK,w);lapk(g,V,[[x+X-c,y,H],[x+X-c,y,H-c],[x+X,y,H-c]],l[4]===FEK?'#0b0b0c':'#fff',FEK,w);
   sikra(g,V,[x-X,y,0],[1,0,0],[0,0,1],function(g){g.fillStyle=l[4];g.textAlign='left';g.textBaseline='alphabetic';g.font='700 44px '+BET;g.fillText(l[0],12,-78);g.strokeStyle=l[4];g.lineWidth=2.2;for(var i=0;i<9;i++){g.beginPath();g.moveTo(12,-12-i*6.2);g.lineTo(112,-12-i*6.2);g.stroke()}})})}
-/* rajzolt polc és álló tekercsek: hátulról előre, balról jobbra, alulról felfelé */
+/* rajzolt polc és álló tekercsek: hátulról előre, balról jobbra, alulról felfelé. s.em[i]: mennyire áll kijjebb, és mennyire emeli ki az egér, s.hely: hol vannak a képen */
 var TEK=['#fff','#c4c4bf','#0b0b0c','#4b4b51','#fff','#dcdcd7','#a8a8a2','#fff','#0b0b0c','#a8a8a2','#ececE8','#fff','#c4c4bf'];
-function polc(g,V,o,n,ki){
- var X=2.617,D=.3,W=.72,ZS=[.06,.93],R=.33;
+function polc(g,V,m,o,s){
+ var X=2.617,D=.3,W=.72*1.02,ZS=[.06,.93],R=.33,n=s.n||0,E=s.em,hv=s.hv===undefined?-1:s.hv,ci=null;s.hely=[];
  function lap(l,sz){g.beginPath();l.forEach(function(p){var q=V(p[0],p[1],p[2]);g.lineTo(q[0],q[1])});g.closePath();g.fillStyle=sz;g.fill();g.strokeStyle=FEK;g.lineWidth=o.w*1.3;g.stroke()}
  function tab(a,b,c,d,e,f){lap([[a,c,f],[b,c,f],[b,d,f],[a,d,f]],'#fff');lap([[b,c,e],[b,d,e],[b,d,f],[b,c,f]],'#c4c4bf');lap([[a,d,e],[b,d,e],[b,d,f],[a,d,f]],'#ecece8')}
  function kor(x,y,z,r,sz,v){g.beginPath();for(var i=0;i<40;i++){var a=i/40*2*P,q=V(x+r*C(a),y,z+r*S(a));g.lineTo(q[0],q[1])}g.closePath();if(sz){g.fillStyle=sz;g.fill()}if(v){g.strokeStyle=v;g.lineWidth=o.w*(v===FEK?1.2:.9);g.stroke()}}
- function tek(x,y,z,sz){var s=sz==='#0b0b0c'||sz==='#4b4b51'||sz===o.kek,v=s?(sz===o.kek?'#0c1f9c':FEV):FEK,i;z+=R;
-  kor(x,y-.17,z,R,'#fff',FEK);for(i=0;i<7;i++)kor(x,y-.14+i*.045,z,R*.82,sz,v);kor(x,y+.14,z,R,'#c4c4bf',FEK);kor(x,y+.17,z,R,'#fff',FEK);
-  kor(x,y+.17,z,R*.8,sz,FEK);kor(x,y+.17,z,R*.68,0,v);kor(x,y+.17,z,R*.56,0,v);kor(x,y+.17,z,R*.42,'#fff',FEK);kor(x,y+.17,z,R*.17,FEK)}
+ function tek(x,y,z,sz,k){var r=R*k,s=sz==='#0b0b0c'||sz==='#4b4b51'||sz===o.kek,v=s?(sz===o.kek?'#0c1f9c':FEV):FEK,i;z+=r;
+  kor(x,y-.17*k,z,r,'#fff',FEK);for(i=0;i<7;i++)kor(x,y+(-.14+i*.045)*k,z,r*.82,sz,v);kor(x,y+.14*k,z,r,'#c4c4bf',FEK);y+=.17*k;kor(x,y,z,r,'#fff',FEK);
+  kor(x,y,z,r*.8,sz,FEK);kor(x,y,z,r*.68,0,v);kor(x,y,z,r*.56,0,v);kor(x,y,z,r*.42,'#fff',FEK);kor(x,y,z,r*.17,FEK)}
+ function ero(j){return E?E[j]:[j===n?1:0,0]}
  tab(-X-.07,-X,-D,D,-.12,1.72);
- ZS.forEach(function(z,r){tab(-X,X,-D,D,z-.06,z);
-  for(var i=0;i<7;i++){var j=r?i:i+7;if(j!==n&&TEK[j])tek(-X+.42+i*W*1.02,0,z,TEK[j])}
-  var k=r?n:n-7;if(k>=0&&k<7)tek(-X+.42+k*W*1.02,.3*ki,z,o.kek)});
- tab(X,X+.07,-D,D,-.12,1.72)}
+ ZS.forEach(function(z,r){tab(-X,X,-D,D,z-.06,z);var l=[],i;
+  for(i=0;i<7;i++)if(TEK[i+(r?0:7)])l.push(i+(r?0:7));
+  /* aki kijjebb van, az takarja a szomszédját */
+  l.sort(function(a,b){a=ero(a);b=ero(b);return a[0]+a[1]-b[0]-b[1]});
+  l.forEach(function(j){var e=ero(j),x=-X+.42+j%7*W,k=1+.2*e[1],y=.3*e[0]+.2*e[1],u=z+.03*e[1],c=V(x,.17,z+R);
+   s.hely[j]=[c[0]-W/2*m,c[1]-.43*m,c[0]+W/2*m,c[1]+.43*m];tek(x,y,u,j===n?o.kek:TEK[j],k);
+   if(j===(hv<0?n:hv))ci={p:V(x,y+.17*k,u+2*R*k),j:j,a:hv<0?e[0]:e[1]}})});
+ tab(X,X+.07,-D,D,-.12,1.72);
+ var nv=s.nev&&ci&&s.nev[ci.j];if(!nv||ci.a<.05)return;
+ var f=mx(14,mn(18,m*.21)),b=f*1.55,w,x,y;g.font='400 '+f+'px '+BET;w=g.measureText(nv).width+f;x=mx(1,mn(g.canvas.clientWidth-w-1,ci.p[0]-w/2));y=mx(1,ci.p[1]-b-5);
+ g.globalAlpha=mn(1,ci.a*1.5);g.fillStyle=ci.j===n?o.kek:FEK;g.fillRect(x,y,w,b);g.fillRect(ci.p[0]-1,y+b,2,5);g.fillStyle='#fff';g.textAlign='left';g.textBaseline='middle';g.fillText(nv,x+f/2,y+b*.54);g.globalAlpha=1}
 /* gyári, nem nyomtatott darab: egybefüggő test rétegek nélkül. Az oldalfalak hátulról előre, a fogak szerint árnyékolva, végül a fedő */
 function tomb(g,V,p,o,sf){
  var L=p.t.r[0],a=(p.lo||0)*p.t.H,b=p.t.H,c=C(p.f||0),n=S(p.f||0),q=[],ter=0,e=0;
@@ -170,11 +178,18 @@ function indit(cv){
  function meret(){o.m=+K('--rm','1');o.x=+K('--rx','.5');o.y=+K('--ry','.52');o.sz=+K('--rsz','.74');o.sm=+K('--rsm','.78')}
  meret();new ResizeObserver(function(){requestAnimationFrame(function(){meret();rajz(cv,j,o,s)})}).observe(cv);
  /* a képet menet közben is le lehet cserélni: a data-o új neve után cv.reteg() felépíti rétegenként, egyszer eljátssza, amit tud, aztán áll */
- var epul=0,kih=0;
- cv.reteg=function(){var regi=j;j=J[q.o]||j;s.n=+(q.n||0);o.f=(j.fi===undefined?25:j.fi)*fok;o.d=(j.d||27)*fok;s.t=s.e=s.q=0;s.k=j===J.konyok?.4:k0;o.be=1;s.ki=1;
+ var epul=0;
+ cv.reteg=function(){j=J[q.o]||j;s.n=+(q.n||0);if(j===J.polc)return polcM();o.f=(j.fi===undefined?25:j.fi)*fok;o.d=(j.d||27)*fok;s.t=s.e=s.q=0;s.k=j===J.konyok?.4:k0;o.be=1;
   if(nyug||q.all!==undefined){rajz(cv,j,o,s);return}
-  if(j===J.polc){s.ki=0;kih=1;demo=0}else{epul=.0001;o.be=.02;demo=j.c||3.2}kell()};
+  epul=.0001;o.be=.02;demo=j.c||3.2;kell()};
  if(q.n!==undefined)s.n=+q.n;
+ /* a polc: rámutatásra előrejön a tekercs, kattintásra vagy koppintásra 'polc' eseményt küld a sorszámával. A lista marad a fő vezérlő, ez csak rövidebb út */
+ function polcM(){if(nyug){s.em.forEach(function(e,i){e[0]=i===s.n||i===s.hv?1:0;e[1]=i===s.hv?1:0});rajz(cv,j,o,s)}else kell()}
+ if(j===J.polc){s.hv=-1;s.em=TEK.map(function(_,i){return[i===s.n?1:0,0]});if(q.nevek!==undefined){s.nev=q.nevek.split('|');
+  var hol=function(e){var r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,k=-1;(s.hely||[]).forEach(function(c,i){if(x>=c[0]&&x<c[2]&&y>=c[1]&&y<c[3])k=i});return k},
+   mut=function(k){if(k===s.hv)return;s.hv=k;cv.style.cursor=k<0?'':'pointer';polcM()};
+  cv.addEventListener('pointermove',function(e){if(e.pointerType==='mouse')mut(hol(e))});cv.addEventListener('pointerleave',function(){mut(-1)});
+  cv.addEventListener('click',function(e){var k=hol(e);if(k>=0)cv.dispatchEvent(new CustomEvent('polc',{detail:k,bubbles:true}))})}}
  if(nyug||q.all!==undefined){rajz(cv,j,o,s);return}
  var f0=o.f,rajta=false,lat=!nagy,fut=false,tp=0,ido=0,demo=0,mo=0,mc=0,go=0;
  function mozdul(dt){ /* igaz, amíg van mit rajzolni */
@@ -183,8 +198,8 @@ function indit(cv){
   s.e+=((r?1:0)-s.e)*(1-M.exp(-dt*(r?5:4)));if(!r&&s.e<.004){if(!s.e)return false;s.e=0}s.t+=dt*s.e;return true}
  function lep(n){var dt=tp?mn(.05,(n-tp)/1000):.016;tp=n;
   if(epul){epul+=dt/.7;o.be=epul>=1?1:mx(.02,1-M.pow(1-epul,2));if(epul>=1)epul=0;rajz(cv,j,o,s);requestAnimationFrame(lep);return}
-  if(kih){s.ki=mn(1,s.ki+dt/.35);if(s.ki>=1)kih=0;var u=s.ki;s.ki=si(u,0,1);rajz(cv,j,o,s);s.ki=u;requestAnimationFrame(lep);return}
-  var el=j===J.polc?false:mozdul(dt);
+  if(j===J.polc){var moz=false;s.em.forEach(function(e,i){[i===s.n||i===s.hv,i===s.hv].forEach(function(v,x){var c=v?1:0,u=c-e[x];if(A(u)<.004)e[x]=c;else{e[x]+=u*(1-M.exp(-dt*(c?15:10)));moz=true}})});rajz(cv,j,o,s);if(moz)requestAnimationFrame(lep);else fut=false;return}
+  var el=mozdul(dt);
   if(nagy){ido+=dt;var be=mn(1,ido/2.6);o.be=be<1?mx(.02,1-M.pow(1-be,2.2)):1;if(be==1&&!demo&&!j.forog)demo=j.c||3.4;s.k=k0+(.94-k0)*(.5+.5*S(ido*.55-1.2));mo+=(mc-mo)*.05;o.f=f0+(j.forog?ido*.16:.22*S(ido*.4))+mo*(j.forog?1:.4);
    var r=cv.getBoundingClientRect(),p=mx(0,mn(1,-r.top/(r.height*.8)));go+=(p-go)*.14;o.g=1+go*(j.forog?2.4:1.2)}
   rajz(cv,j,o,s);if(nagy?lat:el)requestAnimationFrame(lep);else fut=false}

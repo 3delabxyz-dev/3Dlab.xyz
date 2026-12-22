@@ -289,7 +289,7 @@ footer{background:var(--ink);color:var(--grey);padding:2rem 0;font:.85rem var(--
   <div class="routes">
     <div class="route"><h3>Van 3D modellem</h3><p>Húzd be az STL fájlt, válassz anyagot, és a kalkulátor kiszámolja a becsült árat.</p><a href="#arajanlat" onclick="sel('print')">Fájlt töltök fel</a></div>
     <div class="route"><h3>Csak rajzom van</h3><p>Méretezett rajz, fotó vagy mintadarab alapján CAD modellt készítünk, majd kinyomtatjuk.</p><a href="#arajanlat" onclick="sel('design')">Tervezést kérek</a></div>
-    <div class="route"><h3>Több darab kell</h3><p>Ismétlődő vagy nagyobb sorozatnál egyedi ajánlatot adunk darabszámra és határidőre.</p><a href="#arajanlat" onclick="sel('design')">Ajánlatot kérek</a></div>
+    <div class="route"><h3>Több darab kell</h3><p>Töltsd fel a fájlt, és írd be a darabszámot. Nagyobb sorozatnál egyedi ajánlatot adunk darabszámra és határidőre.</p><a href="#arajanlat" onclick="sel('print')">Ajánlatot kérek</a></div>
   </div>
   <div class="studio" role="group" aria-label="Anyagok felhasználási területei">
     <figure><canvas class="rt" data-o="vaza" role="img" aria-label="Csavart váza" data-k=".62" data-f="40"></canvas><figcaption><span>PLA / PETG</span><span>1 450 Ft/100g</span><em>Díszek, makettek, prototípusok</em></figcaption></figure>
@@ -356,13 +356,12 @@ footer{background:var(--ink);color:var(--grey);padding:2rem 0;font:.85rem var(--
         <div class="stl-preview-wrap" id="stlPreviewWrap">
           <div class="stl-preview-tag" id="pTag">3D előnézet</div>
           <div id="stlCanvasContainer"></div>
-          <div class="ret-tag" id="pRet"></div>
         </div>
       </div>
 
       <h3 class="lepc" id="lep2">Beállítások</h3>
       <div class="s2">
-<div class="pre-g" id="gSurf"><div class="pre-t">Felület minősége</div>
+<div class="pre-g" id="gSurf"><div class="pre-t">Felület minősége</div><a class="mi" href="utmutato.html#felulet" data-ablak="felulet" aria-label="Mit jelent a felület minősége?">Mit jelent?</a>
       <div class="pre" id="bSurf">
         <button type="button" data-k="fine"><b>Extra finom</b><small>0,2 mm fúvóka · 0,06 mm réteg</small></button>
         <button type="button" data-k="mid"><b>Normál</b><small>0,4 mm fúvóka · 0,2 mm réteg</small></button>
@@ -370,7 +369,7 @@ footer{background:var(--ink);color:var(--grey);padding:2rem 0;font:.85rem var(--
       </div>
       <p class="pre-h">Minél jobb a felület, annál hosszabb a nyomtatási idő, ezért az ár is nő. Egyes anyagoknál (szálerősített, fa, világító) az extra finom nem választható.</p>
       <p class="pre-n">Kézzel módosítottál egy beállítást, ezért az alapbeállítás minősége már nem biztos. Kattints egy opcióra a visszaállításhoz.</p></div>
-<div class="pre-g" id="gStr"><div class="pre-t">Erősség</div>
+<div class="pre-g" id="gStr"><div class="pre-t">Erősség</div><a class="mi" href="utmutato.html#erosseg" data-ablak="erosseg" aria-label="Mit jelent az erősség?">Mit jelent?</a>
       <div class="pre" id="bStr">
         <button type="button" data-k="deco"><b>Dísz</b><small>1,2 mm fal · 10% kitöltés</small></button>
         <button type="button" data-k="std"><b>Normál</b><small>1,2 mm fal · 15% kitöltés</small></button>
@@ -378,7 +377,7 @@ footer{background:var(--ink);color:var(--grey);padding:2rem 0;font:.85rem var(--
         <button type="button" data-k="max"><b>Extra erős</b><small>2,0 mm fal · 50% kitöltés</small></button>
       </div>
       <p class="pre-n">Kézzel módosítottál egy beállítást, ezért az alapbeállítás szilárdsága már nem biztos. Kattints egy opcióra a visszaállításhoz.</p></div>
-      <div class="any"><div class="fg"><label for="mat">Anyag</label>
+      <div class="any"><a class="mi" href="utmutato.html#anyag" data-ablak="anyag" aria-label="Melyik anyag mire jó?">Melyik mire jó?</a><div class="fg"><label for="mat">Anyag</label>
         <select id="mat" name="alapanyag">
           <optgroup label="Alapanyagok (Dísz / Prototípus)">
             <option value="1450" data-d="1.24">PLA: 1 450 Ft/100g</option>
@@ -404,8 +403,9 @@ footer{background:var(--ink);color:var(--grey);padding:2rem 0;font:.85rem var(--
             <option value="4600" data-d="1.23">Vízben oldódó (PVA): 4 600 Ft/100g</option>
           </optgroup>
         </select></div>
-      <p class="pre-h" id="matNote" hidden></p>
-      <p class="kot">Nem tudod, melyik kell? <a href="melyik-filamentet-valasszam.html" target="_blank" rel="noopener">Anyagválasztó új lapon</a></p><figure id="anyF"><canvas class="rt" id="anyK" data-o="polc" data-n="0" aria-hidden="true"></canvas><figcaption id="anyT"></figcaption></figure></div>
+      <p class="kot">Válassz a polcról is, vagy nézd meg <a href="melyik-filamentet-valasszam.html" target="_blank" rel="noopener">mind a 13 anyagot táblázatban</a>.</p>
+      <div class="polc"><canvas class="rt" id="anyK" data-o="polc" data-n="0" aria-hidden="true"></canvas></div>
+      <figure id="anyF"><canvas class="rt" id="anyM" data-o="vaza" aria-hidden="true"></canvas><figcaption aria-live="polite"><b id="anyN">PLA</b><span id="anyT">Dísz, makett, prototípus</span><small id="matNote" hidden></small></figcaption></figure></div>
       </div>
       <div class="s2 ket">
 <details class="adv" id="adv"><summary><span>Finomhangolás, ha értesz hozzá<small id="advV"></small></span></summary><div class="bel"><div class="adv2">
@@ -564,6 +564,16 @@ footer{background:var(--ink);color:var(--grey);padding:2rem 0;font:.85rem var(--
 </main>
 <footer class="lab"><div class="wrap ft"><div class="kap"><h2>3Dlab.xyz</h2><p>3D nyomtatás Budapesten. Átvétel hétfőn és pénteken.</p><ul><li><a class="fo" href="mailto:3delab.xyz@gmail.com" data-goatcounter-click="lablec-email">3delab.xyz@gmail.com</a></li><li><a class="fo" href="tel:+36304203097" data-goatcounter-click="lablec-telefon">+36 30 420 3097</a></li></ul></div><div><h2>Rendelés</h2><ul><li><a href="#arajanlat">Árkalkulátor</a></li><li><a href="#tervezes">Tervezés rajz alapján</a></li><li><a href="mennyibe-kerul-a-3d-nyomtatas.html">Így számolunk árat</a></li><li><a href="melyik-filamentet-valasszam.html">Anyagok</a></li><li><a href="utmutato.html">Útmutató kezdőknek</a></li></ul></div><div><h2>Mire jó?</h2><ul class="ket"><li><a href="torott-alkatresz-potlasa-3d-nyomtatassal.html">Törött alkatrész pótlása</a></li><li><a href="3d-bernyomtatas-stl-fajlbol.html">Bérnyomtatás</a></li><li><a href="prototipus-es-kis-szeria-3d-nyomtatas.html">Prototípus, kis széria</a></li><li><a href="dron-rc-makett-alkatresz-3d-nyomtatas.html">Drón, RC, makett</a></li><li><a href="egyedi-ajandek-kulcstarto-3d-nyomtatas.html">Egyedi ajándék</a></li><li><a href="cad-tervezes-3d-nyomtatas-rajz-alapjan.html">CAD tervezés</a></li><li><a href="nylon-fogaskerek-3d-nyomtatas.html">Nylon fogaskerék</a></li><li><a href="tpu-alkatresz-nyomtatas.html">TPU alkatrész</a></li></ul></div><p class="jog">© 2026 3Dlab.xyz</p></div></footer>
 
+<!-- Fogadó ablak: csak az első látogatáskor jön fel, lásd a script "fogadó ablak" részét. Újra megnézni: ?kezdes a cím végén -->
+<dialog class="belep" id="belep" aria-labelledby="bT" aria-describedby="bL">
+  <div class="bf"><h2 id="bT" tabindex="-1" autofocus>Mennyire új neked a 3D nyomtatás?</h2><p id="bL">Válassz, és oda viszünk, ahol neked érdemes kezdeni.</p></div>
+  <div class="bk">
+    <a href="utmutato.html" data-ut="utmutato"><canvas class="rt" data-o="torott" data-k=".55" data-d="38" aria-hidden="true"></canvas><strong>Most ismerkedem vele</strong><span>Hét rövid lépés, animációval: mit küldj, miből legyen, és mennyibe kerül.</span><b class="btn">Megnézem az útmutatót</b></a>
+    <a href="#arajanlat" data-ut="fajl"><canvas class="rt" data-o="fajlok" aria-hidden="true"></canvas><strong>Van modellem, vagy tudom, mi kell</strong><span>Húzd be az STL fájlt, és azonnal látod a becsült árat. Rajzból is dolgozunk.</span><b class="btn">Feltöltöm a fájlt</b></a>
+  </div>
+  <button type="button" class="bx" aria-label="Bezárás, csak körülnézek" title="Csak körülnézek"></button>
+</dialog>
+
 <script>
 const $=id=>document.getElementById(id);
 const FLOW=20; // cm3/ora
@@ -583,7 +593,7 @@ const S={print:[],design:[],selP:0,selD:0};
 const SURF={fine:{n:.2,l:.06},mid:{n:.4,l:.2},rough:{n:.8,l:.56}};
 const STR={deco:{w:1.2,i:10},std:{w:1.2,i:15},strong:{w:1.6,i:30},max:{w:2.0,i:50}};
 const ST={ok:'Belefér',big:'Túl nagy',manual:'Kézi árazás'};
-let surf='mid',stre='std',chain=Promise.resolve();
+let surf='mid',stre='std',volt=null,chain=Promise.resolve();
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fhr=h=>{const t=Math.round(h*60),o=Math.floor(t/60);return(o?o+' ó ':'')+(t%60||!o?(t%60)+' p':'')};   // kijelzéshez, fölösleges nullák nélkül
 const tv=(n,k)=>n.toFixed(k).replace('.',',');
@@ -668,28 +678,24 @@ function measure(tris){
   return{vol:Math.abs(vol)/1000,area:area/100,dim:[0,1,2].map(j=>mx[j]-mn[j])};
 }
 
-/* ---- 3D előnézet: a modell ugyanolyan rétegvonalas rajz, mint a többi kép az oldalon (Three.js) ---- */
+/* ---- 3D előnézet (Three.js): sima test, fekete élekkel. Rétegvonal szándékosan nincs rajta: hogy melyik oldalán áll majd a tálcán, azt itt még nem tudjuk ---- */
 let currentMesh,k3,pvN=0;
-const N3={vx:0,vy:0,magam:true,lat:true,piszkos:true,calm:matchMedia('(prefers-reduced-motion:reduce)').matches,
-  L:{value:1},B:{value:0},Z:{value:1e9},K:{value:-9},S:{value:1},J:{value:0},P:{value:null}};
+const N3={vx:0,vy:0,magam:true,lat:true,piszkos:true,calm:matchMedia('(prefers-reduced-motion:reduce)').matches,P:{value:null}};
 /* a 3D könyvtár csak akkor töltődik le, amikor tényleg van mit mutatni */
 function need3D(){
   const s=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>no(new Error('nem töltődött be: '+u));document.head.appendChild(e)});
   if(!k3)k3=(window.THREE?Promise.resolve():s('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js')).catch(e=>{k3=null;throw e});
   return k3;
 }
-/* felület: fehér test, fekete rétegvonal. Színe csak a túl vékony falnak van (J: 0 piros, 1 sárga), minden más fekete-fehér, épülés közben is. */
-const N3V='varying vec3 vP,vN;varying float vO;\n#ifdef USE_COLOR\nvarying vec3 vC;\n#endif\nvoid main(){vP=position;vO=normal.z;vN=normalize(normalMatrix*normal);\n#ifdef USE_COLOR\nvC=color;\n#endif\ngl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
-const N3F='uniform float L,B,Z,K,S,J;varying vec3 vP,vN;varying float vO;\n#ifdef USE_COLOR\nvarying vec3 vC;\n#endif\nvoid main(){if(vP.z>Z)discard;float ki=(gl_FrontFacing?1.:-1.)*S;if(ki<0.&&Z<1e8){gl_FragColor=vec4(.77,.77,.75,1.);return;}'
-  +'vec3 n=vN*(gl_FrontFacing?1.:-1.);float z=(vP.z-B)/L,w=fwidth(z),d=.5-abs(fract(z)-.5),lap=smoothstep(.97,.995,abs(vO));'
-  +'float v=(1.-smoothstep(.45,1.25,d/max(w,1e-5)))*(1.-lap);v=mix(v,.42*(1.-lap),smoothstep(.28,.5,w));'
-  +'vec3 c=mix(vec3(.79,.79,.775),vec3(1.),clamp(.68-n.x*.62+n.y*.3,0.,1.)),t=vec3(.043,.043,.047);\n#ifdef USE_COLOR\nif(vC.r>.8){if(J<.5){c=mix(c,vec3(1.,.42,.46),.34);t=vec3(.95,.12,.2);v=max(v,(1.-smoothstep(1.1,2.,d/max(w,1e-5)))*(1.-lap)*step(w,.28));v=max(v,.75*(1.-lap)*smoothstep(.28,.5,w));}else{c=mix(c,vec3(1.),.35)*vec3(1.,.82,.1);v=mix(v,.1*(1.-lap),smoothstep(.28,.5,w));}}\n#endif\n'
-  +'if(abs(floor(z+1e-4)-K)<.5)v=1.;gl_FragColor=vec4(mix(c,t,v),1.);}';
-function n3sik(szin,kod,o){   // egyszínű másolat a modellről: körvonal és vetett árnyék
-  return new THREE.ShaderMaterial(Object.assign({uniforms:{c:{value:new THREE.Color(szin)},o:{value:new THREE.Vector2()},Z:N3.Z,B:N3.B,P:N3.P},side:THREE.DoubleSide,depthTest:false,depthWrite:false,
-    vertexShader:'uniform vec2 o,P;uniform float B;varying float vZ;void main(){vec3 p=position;vZ=p.z;'+kod+'}',fragmentShader:'uniform vec3 c;uniform float Z;varying float vZ;void main(){if(vZ>Z)discard;gl_FragColor=vec4(c,1.);}'},o||{}));
+/* felület: világosszürke test, balról fentről érkező fénnyel. Színe csak a túl vékony falnak van: az piros. */
+const N3V='varying vec3 vN;\n#ifdef USE_COLOR\nvarying vec3 vC;\n#endif\nvoid main(){vN=normalize(normalMatrix*normal);\n#ifdef USE_COLOR\nvC=color;\n#endif\ngl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
+const N3F='varying vec3 vN;\n#ifdef USE_COLOR\nvarying vec3 vC;\n#endif\nvoid main(){vec3 n=vN*(gl_FrontFacing?1.:-1.);float f=clamp(.6-n.x*.56+n.y*.42,0.,1.);vec3 c=mix(vec3(.6,.6,.585),vec3(1.),f);'
+  +'\n#ifdef USE_COLOR\nif(vC.r>.8)c=mix(vec3(.84,.1,.17),vec3(1.,.42,.47),f);\n#endif\ngl_FragColor=vec4(c,1.);}';
+function n3sik(szin,o){   // egyszínű másolat a modellről: körvonal és élek
+  return new THREE.ShaderMaterial(Object.assign({uniforms:{c:{value:new THREE.Color(szin)},o:{value:new THREE.Vector2()},P:N3.P},side:THREE.DoubleSide,depthTest:false,depthWrite:false,
+    vertexShader:'uniform vec2 o,P;void main(){'+N3G+'}',fragmentShader:'uniform vec3 c;void main(){gl_FragColor=vec4(c,1.);}'},o||{}));
 }
-const N3G='gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);';
+const N3G='gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position.xy+=o*P*gl_Position.w;';
 function sizeViewer(){
   const n=N3;if(!n.r||!n.host)return;const w=n.host.clientWidth,h=n.host.clientHeight;if(!w||!h)return;
   n.r.setSize(w,h,false);N3.P.value.set(2/w,2/h);n.piszkos=true;
@@ -710,8 +716,7 @@ function initViewer(c){
     d.addEventListener('pointermove',e=>{if(!fog)return;const dx=e.clientX-x,dy=e.clientY-y;x=e.clientX;y=e.clientY;n.vx=dx*.009;n.vy=dy*.009;ford(n.vx,n.vy);n.tv=performance.now()});
     ['pointerup','pointercancel'].forEach(k=>d.addEventListener(k,()=>{fog=false;if(performance.now()-n.tv>90||n.calm)n.vx=n.vy=0}));
     new ResizeObserver(()=>requestAnimationFrame(sizeViewer)).observe(d);n.io=new IntersectionObserver(e=>{n.lat=e[e.length-1].isIntersecting});n.io.observe(d);
-    let t0=0;(function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-t0)/1000||0);t0=t;if(!n.lat||!n.host||!n.host.clientWidth||!currentMesh)return;
-      if(n.kezd){const q=Math.min(1,(n.kezd<0?(n.kezd=t,0):(t-n.kezd))/1900),e=q*q*(3-2*q);if(q<1){n.Z.value=n.B.value+n.mag*Math.max(.004,e);n.K.value=Math.floor((n.Z.value-n.B.value)/n.L.value)}else{n.Z.value=1e9;n.kezd=0;nezoRet()}n.piszkos=true}
+    let t0=0;(function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-t0)/1000||0);t0=t;if(!n.lat||!n.host||!n.host.clientWidth||!currentMesh||document.documentElement.classList.contains('segito-be'))return;
       if(n.magam&&!n.calm){n.g.quaternion.multiply(n.qs.setFromAxisAngle(n.TZ,-dt*.22));n.piszkos=true}else if(!fog&&Math.abs(n.vx)+Math.abs(n.vy)>.0006){ford(n.vx,n.vy);n.vx*=.93;n.vy*=.93}
       if(n.piszkos){n.piszkos=false;n3rajz()}})(0);
   }
@@ -731,34 +736,28 @@ function n3rajz(){
   n.cam.left=-f*a;n.cam.right=f*a;n.cam.top=f*(1+2*pt/h);n.cam.bottom=-f*(1+2*pb/h);n.cam.updateProjectionMatrix();n.r.render(n.scene,n.cam);
   n.m.forEach((e,i)=>{p.copy(n.mp[i]).applyMatrix4(n.g.matrixWorld);const fw=e.offsetWidth/2+3,fh=e.offsetHeight/2+3,x=Math.max(fw,Math.min(w-fw,(p.x/f/a*.5+.5)*w)),y=pt+Math.max(fh,Math.min(h-fh,(.5-p.y/f*.5)*h));e.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px) translate(-50%,-50%)'});
 }
-/* a rétegvonalak a választott rétegmagasságot követik, a modell méretéhez illő nagyításban */
-function nezoRet(){
-  const n=N3;if(!n.mag||!n.r)return;const ly=+$('lay').value||.2,k=[1,2,3,4,5,6,8,10,12,15,20,25,30,40,50,60,80,100,150,200].find(k=>n.mag/(.2*k)<=(n.host.clientWidth<480?15:n.host.clientWidth<760?28:46))||300;
-  n.L.value=ly*k;if(!n.kezd)n.K.value=-9;n.piszkos=true;
-  $('pRet').textContent=tv(ly,2)+' mm-es rétegek'+(k>1?', '+k+'-szoros nagyításban':'');
-}
 function showPreview(tris,c,wrap){
   try{
     wrap.style.display='block';savF();
     initViewer(c);const n=N3;
     n.g.children.slice().forEach(o=>{n.g.remove(o);if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});
-    const pos=new Float32Array(tris.length*9);let vol=0;tris.forEach((t,i)=>{pos.set(t,i*9);vol+=t[0]*(t[4]*t[8]-t[5]*t[7])-t[1]*(t[3]*t[8]-t[5]*t[6])+t[2]*(t[3]*t[7]-t[4]*t[6])});
+    const pos=new Float32Array(tris.length*9);tris.forEach((t,i)=>pos.set(t,i*9));
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
     g.center();g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();
     const b=g.boundingBox.max,X=b.x,Y=b.y,H=b.z,dm=Math.max(X,Y,H)*2,m=dm*.13;
-    n.rk=n.rm=0;const gp=g.attributes.position.array;for(let i=0;i<gp.length;i+=3){const q=gp[i]*gp[i]+gp[i+1]*gp[i+1],z=gp[i+2];n.rk=Math.max(n.rk,q);n.rm=Math.max(n.rm,q+z*z)}n.rk=Math.sqrt(n.rk);n.rm=Math.sqrt(n.rm);n.H=H;n.f=0;n.mag=H*2;n.S.value=vol<0?-1:1;n.B.value=-H;n.Z.value=1e9;
+    n.rk=n.rm=0;const gp=g.attributes.position.array;for(let i=0;i<gp.length;i+=3){const q=gp[i]*gp[i]+gp[i+1]*gp[i+1],z=gp[i+2];n.rk=Math.max(n.rk,q);n.rm=Math.max(n.rm,q+z*z)}n.rk=Math.sqrt(n.rk);n.rm=Math.sqrt(n.rm);n.H=H;n.f=0;
     const add=(o,r)=>{o.renderOrder=r;n.g.add(o);return o};
     const vonal=(p,szin,r,mel)=>{const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.Float32BufferAttribute(p,3));return add(new THREE.LineSegments(q,new THREE.LineBasicMaterial({color:szin,depthTest:!!mel,depthWrite:false})),r)};
-    if(tris.length<250000)[[1,1],[-1,1],[1,-1],[-1,-1]].forEach(q=>{const k=n3sik(0x0b0b0c,N3G+'gl_Position.xy+=o*P*gl_Position.w;');k.uniforms.o.value.set(q[0],q[1]);add(new THREE.Mesh(g,k),3)});
-    const mat=new THREE.ShaderMaterial({uniforms:{L:n.L,B:n.B,Z:n.Z,K:n.K,S:n.S,J:n.J},vertexShader:N3V,fragmentShader:N3F,side:THREE.DoubleSide,extensions:{derivatives:true},polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+    if(tris.length<250000)[[1,1],[-1,1],[1,-1],[-1,-1]].forEach(q=>{const k=n3sik(0x0b0b0c);k.uniforms.o.value.set(q[0],q[1]);add(new THREE.Mesh(g,k),3)});
+    const mat=new THREE.ShaderMaterial({vertexShader:N3V,fragmentShader:N3F,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
     mat.color=new THREE.Color();   // a vekony-falak.js ezt állítja, a jelölés a pontok színéből jön
     currentMesh=add(new THREE.Mesh(g,mat),4);
-    if(tris.length<40000)add(new THREE.LineSegments(new THREE.EdgesGeometry(g,32),n3sik(0x0b0b0c,N3G,{depthTest:true})),5);
+    if(tris.length<40000)add(new THREE.LineSegments(new THREE.EdgesGeometry(g,32),n3sik(0x0b0b0c,{depthTest:true})),5);
     /* méretvonalak */
     const f=m*.22,mv=[-X,-Y-m,-H,X,-Y-m,-H,-X,-Y-m-f,-H,-X,-Y-m+f,-H,X,-Y-m-f,-H,X,-Y-m+f,-H, X+m,-Y,-H,X+m,Y,-H,X+m-f,-Y,-H,X+m+f,-Y,-H,X+m-f,Y,-H,X+m+f,Y,-H, -X-m*.6,-Y-m*.6,-H,-X-m*.6,-Y-m*.6,H,-X-m*.6-f,-Y-m*.6,-H,-X-m*.6+f,-Y-m*.6,-H,-X-m*.6-f,-Y-m*.6,H,-X-m*.6+f,-Y-m*.6,H];
     vonal(mv,0x1c3bff,6,true);n.mv=[];for(let i=0;i<mv.length;i+=3)n.mv.push(new THREE.Vector3(mv[i],mv[i+1],mv[i+2]));
     n.mp=[new THREE.Vector3(0,-Y-m,-H),new THREE.Vector3(X+m,0,-H),new THREE.Vector3(-X-m*.6,-Y-m*.6,0)];n.m.forEach((e,i)=>{e.textContent=tv([X,Y,H][i]*2,1)+' mm'});
-    n.vx=n.vy=0;n.magam=true;n.g.quaternion.setFromAxisAngle(n.TX,EL0).multiply(n.qs.setFromAxisAngle(n.TY,-AZ0)).multiply(n.qs.setFromAxisAngle(n.TX,-Math.PI/2));n.kezd=n.calm?0:-1;nezoRet();sizeViewer();
+    n.vx=n.vy=0;n.magam=true;n.g.quaternion.setFromAxisAngle(n.TX,EL0).multiply(n.qs.setFromAxisAngle(n.TY,-AZ0)).multiply(n.qs.setFromAxisAngle(n.TX,-Math.PI/2));sizeViewer();
   }catch(err){console.warn('3D előnézet nem elérhető:',err);wrap.style.display='none';savF()}
 }
 function preview(kind){
@@ -792,11 +791,63 @@ function savF(){
  window.addEventListener('drop',e=>{if(!van(e))return;e.preventDefault();le();if(e.target.closest&&e.target.closest('.drop'))return;const f=[...e.dataTransfer.files];if(!f.length)return;
    if(f.every(x=>/\.(jpe?g|png|webp|gif|bmp|pdf|dwg|dxf)$/i.test(x.name)))sel('design');enqueue($('sPrint').hidden?'design':'print',f);$('gep').scrollIntoView()})}
 
-/* ---- anyag: amíg nem választottál, egy polc a 13 filamenttel. Választás után az, amire az anyag való ---- */
-const ANYK=[['vaza','Dísz, makett, prototípus'],['doboz','Dísz, prototípus, terhelt darabhoz is'],['bak','Merev, esztétikus: váz, tartó'],['dron','Merev, esztétikus: drón- és kameraalkatrész'],['harmonika','Rugalmas: tömítés, harmonika, ütközővédő'],['gumilab','Extra rugalmas: puha tömítés, gumiláb'],['ventilator','Ütésálló, a meleget is jobban bírja: gépház, burkolat'],['kerekpar','Kopásálló: fogaskerék, csukló, persely'],['konyok','Hőálló, extra erős: cső, motortéri alkatrész'],['polc','Fa hatású'],['polc','Sötétben világító'],['repulo','Habkönnyű: modellrepülő szárnya'],['polc','Vízben oldódó']];
-function anyKep(ind){const m=$('mat'),i=m.selectedIndex,k=$('anyK'),a=ANYK[i];if(!a)return;k.dataset.n=i;k.dataset.o=ind?a[0]:'polc';$('anyT').textContent=ind?a[1]:'13 filament közül választhatsz';if(k.reteg)k.reteg()}
-$('mat').addEventListener('change',()=>anyKep(true));
-addEventListener('DOMContentLoaded',()=>anyKep(/[?&]anyag=/.test(location.search)));
+/* ---- fogadó ablak: mennyire új neked a 3D nyomtatás? ----
+   Egyszer jön fel, az első látogatáskor. Nem jön fel annak, aki egy adott részre mutató linkkel, az útmutatóból vagy a többi oldalunkról érkezik. */
+{const d=$('belep'),K='3dlab-kezdes',q=new URLSearchParams(location.search),kell=q.has('kezdes'),
+  jel=v=>document.dispatchEvent(new CustomEvent('belep',{detail:v})),
+  latta=()=>{try{return localStorage.getItem(K)}catch(e){return null}},
+  ment=v=>{try{localStorage.setItem(K,v)}catch(e){}},
+  zar=(ut,most)=>{if(!d.open||d.classList.contains('ki'))return;ment(ut);jel(ut);
+    const v=()=>{d.classList.remove('ki');d.close()};
+    if(most||matchMedia('(prefers-reduced-motion:reduce)').matches)return v();
+    d.classList.add('ki');setTimeout(v,190)},
+  nyit=()=>{if(document.hidden){document.addEventListener('visibilitychange',nyit,{once:true});return}
+    if(d.open||!$('modal').hidden||!$('huzo').hidden||(!kell&&(location.hash||scrollY>innerHeight*.5)))return;
+    kesz=Infinity;d.showModal();jel('megjelent');
+    Promise.all([...d.getAnimations().map(a=>a.finished),new Promise(r=>setTimeout(r,400))]).then(()=>kesz=performance.now(),()=>{});
+    d.querySelectorAll('canvas').forEach((c,i)=>{let n=0;const f=()=>c.reteg?c.reteg():n++<50&&setTimeout(f,100);setTimeout(f,260+i*180)})};
+ let kesz=0;
+ if(d.showModal){
+  d.addEventListener('cancel',e=>{e.preventDefault();zar('bezarva')});
+  d.addEventListener('click',e=>{
+    /* amíg felépül, a kattintás még az oldalnak szólt, nem az ablaknak */
+    if(e.timeStamp<kesz){e.preventDefault();return}
+    const r=d.getBoundingClientRect();
+    if(e.target.closest('.bx')||(e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)))return zar('bezarva');
+    const a=e.target.closest('a');if(!a)return;
+    if(a.dataset.ut==='utmutato'){ment('utmutato');jel('utmutato');return}
+    e.preventDefault();zar('fajl');sel('print');
+    /* a kalkulátorhoz görgetünk, és amikor odaért, a feltöltő mező kerete egyszer felvillan */
+    setTimeout(()=>{$('arajanlat').scrollIntoView();$('drop').focus({preventScroll:true});
+      const io=new IntersectionObserver(l=>{if(l[l.length-1].isIntersecting){io.disconnect();$('drop').classList.add('ide');setTimeout(()=>$('drop').classList.remove('ide'),1500)}},{threshold:.7});io.observe($('drop'))},200)});
+  /* fájllal a kézben ne legyen útban */
+  addEventListener('dragenter',e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files'))zar('fajl',true)},true);
+  /* a Vissza gombbal ne a nyitott ablakhoz érj vissza */
+  addEventListener('pagehide',()=>{if(d.open)d.close()});
+  const sajat=document.referrer.startsWith(new URL('./',location.href).href.split('?')[0]);
+  if(kell||(!latta()&&!location.hash&&!sajat&&!['anyag','erosseg','felulet'].some(k=>q.has(k))))
+    addEventListener('load',()=>(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(nyit,700)));
+ }}
+
+/* ---- anyag: a polcon mind a 13 filament ott van, a legördülő lista sorrendjében. Kattintásra a lista áll át, minden más abból következik. Alatta az, amire az anyag való ---- */
+const ANYK=[['vaza','Dísz, makett, prototípus'],['doboz','Dísz, prototípus, terhelt darabhoz is'],['bak','Merev, esztétikus: váz, tartó'],['dron','Merev, esztétikus: drón- és kameraalkatrész'],['harmonika','Rugalmas: tömítés, harmonika, ütközővédő'],['gumilab','Extra rugalmas: puha tömítés, gumiláb'],['ventilator','Ütésálló, a meleget is jobban bírja: gépház, burkolat'],['kerekpar','Kopásálló: fogaskerék, csukló, persely'],['konyok','Hőálló, extra erős: cső, motortéri alkatrész'],['kulcstarto','Fa hatású: dísz, ajándék'],['tekercs','Sötétben világító'],['repulo','Habkönnyű: modellrepülő szárnya'],['tekercs','Vízben oldódó']];
+const anyNevek=[...$('mat').options].map(o=>{const t=o.textContent.split(':')[0].trim(),m=t.match(/\((.+)\)/);return m?m[1]:t});
+$('anyK').dataset.nevek=anyNevek.join('|');
+function anyKep(){
+  const i=$('mat').selectedIndex,a=ANYK[i],k=$('anyK'),m=$('anyM');if(!a||k.dataset.n===String(i)&&$('anyN').textContent===anyNevek[i])return;
+  k.dataset.n=i;if(k.reteg)k.reteg();$('anyN').textContent=anyNevek[i];$('anyT').textContent=a[1];m.dataset.o=a[0];if(m.reteg)m.reteg();
+}
+function anyValaszt(i){const m=$('mat');if(i<0||m.selectedIndex===i)return;m.selectedIndex=i;m.dispatchEvent(new Event('change',{bubbles:true}))}
+$('anyK').addEventListener('polc',e=>anyValaszt(e.detail));
+/* ---- segítség ablak (segito.js): mi van most beállítva, és az ott választott lehetőség átvétele. A sorrend az útmutató soraival egyezik ---- */
+const SEG={anyag:[['PLA','PETG'],['PETG-CF','PLA-CF'],['TPU 96A','TPU 85A'],['PAHT-CF'],['PA Nylon']],erosseg:['deco','std','strong','max'],felulet:['rough','mid','fine']};
+window.SEGITO={
+  allas(){
+    const a=anyNevek[$('mat').selectedIndex],be=(id,g,l,k)=>$(g).classList.contains('dim')?-1:l.indexOf(k),b=id=>$(id).querySelector('[aria-pressed=true] b').textContent;
+    return{anyag:SEG.anyag.findIndex(l=>l.includes(a)),erosseg:be('bStr','gStr',SEG.erosseg,stre),felulet:be('bSurf','gSurf',SEG.felulet,surf),finomNem:$('bSurf').querySelector('[data-k=fine]').disabled,nev:{anyag:a,erosseg:b('bStr'),felulet:b('bSurf')}};
+  },
+  valaszt(f,i){if(f==='erosseg')pickStr(SEG.erosseg[i]);else if(f==='felulet'){if(!$('bSurf').querySelector('[data-k='+SEG.felulet[i]+']').disabled)pickSurf(SEG.felulet[i])}else if(f==='anyag')anyValaszt(anyNevek.indexOf(SEG.anyag[i][0]))}
+};
 /* ---- fájlok kezelése ---- */
 async function loadTris(f,ext){
   const buf=await f.arrayBuffer();
@@ -886,19 +937,21 @@ function syncDim(){
   $('gSurf').classList.toggle('dim',!(s.n===+$('noz').value&&s.l===+$('lay').value));
   $('gStr').classList.toggle('dim',!(t.w===+$('wall').value&&t.i===+$('inf').value));
 }
-function pickSurf(k){surf=k;const s=SURF[k];$('noz').value=s.n;layOpts();$('lay').value=s.l;mark('bSurf',k);syncDim();calc()}
+function pickSurf(k){volt=null;surf=k;const s=SURF[k];$('noz').value=s.n;layOpts();$('lay').value=s.l;mark('bSurf',k);syncDim();calc()}
 function pickStr(k){stre=k;const t=STR[k];$('wall').value=t.w.toFixed(1);$('inf').value=t.i;$('infV').textContent=t.i+'%';mark('bStr',k);syncDim();calc()}
 function matCh(){
   const o=$('mat').selectedOptions[0],mn=+o.dataset.min||0,nt=$('matNote'),f=String(mn).replace('.',',');
   [...$('noz').options].forEach(x=>x.disabled=+x.value<mn);
   $('bSurf').querySelector('[data-k=fine]').disabled=mn>.2;
-  let sw='';
+  let sw='',v=volt;   // volt: a felület, amit az anyag miatt kellett átállítani. Ha az új anyaghoz már jó, visszaáll
+  if(v&&SURF[v].n>=mn){pickSurf(v);v=null}
   if(+$('noz').value<mn){
+    v=v||($('gSurf').classList.contains('dim')?null:surf);
     if(mn<=.4)pickSurf('mid');else{$('noz').value=mn;layOpts();syncDim()}
     sw='A fúvókát átállítottuk '+f+' mm-re. ';
   }
-  nt.hidden=!mn;nt.textContent=mn?sw+'Ehhez az anyaghoz legalább '+f+' mm-es fúvóka kell ('+o.dataset.why+').':'';
-  calc();
+  volt=v;nt.hidden=!mn;nt.textContent=mn?sw+'Ehhez az anyaghoz legalább '+f+' mm-es fúvóka kell ('+o.dataset.why+').':'';
+  anyKep();calc();
 }
 
 /* ---- árszámítás ---- */
@@ -958,7 +1011,7 @@ function calc(){
   $('hP').value=!n?none:!ok?'egyedi':ft(tot)+(odd?' + egyedi (kézi árazású vagy túl nagy fájl)':up?' (legkisebb rendelés, számolt ár: '+ft(sum)+')':'');
   $('hQ').value=S.print.map(i=>i.name+' x'+i.qty+' ['+ST[i.state]+']').join('; ')||'-';
   $('hPre').value='Fúvóka '+nz+' mm, réteg '+ly+' mm, fal '+$('wall').value+' mm, kitöltés '+$('inf').value+'% | Felület: '+($('gSurf').classList.contains('dim')?'kézzel módosítva':surf)+' | Erősség: '+($('gStr').classList.contains('dim')?'kézzel módosítva':stre);
-  renderInfo();nezoRet();savF();
+  renderInfo();savF();
 }
 
 /* ---- beküldés (Web3Forms) ---- */
@@ -1036,8 +1089,8 @@ document.addEventListener('DOMContentLoaded',()=>{$('an').dataset.t=$('an').inne
 window.addEventListener('hashchange',()=>{if(location.hash==='#tervezes'){sel('design');$('arajanlat').scrollIntoView()}});
 {const m=document.querySelector('.menu');m.addEventListener('click',e=>{if(e.target.closest('a'))m.open=false});document.addEventListener('click',e=>{if(m.open&&!m.contains(e.target))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.firstElementChild.focus()}})}
 $('mat').onchange=matCh;
-$('noz').onchange=()=>{layOpts();syncDim();calc()};
-$('lay').onchange=$('wall').onchange=()=>{syncDim();calc()};
+$('noz').onchange=()=>{volt=null;layOpts();syncDim();calc()};
+$('lay').onchange=$('wall').onchange=()=>{volt=null;syncDim();calc()};
 $('inf').oninput=e=>{$('infV').textContent=e.target.value+'%';syncDim();calc()};
 $('bSurf').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)pickSurf(b.dataset.k)};
 $('bStr').onclick=e=>{const b=e.target.closest('button');if(b)pickStr(b.dataset.k)};
@@ -1173,7 +1226,7 @@ pickSurf('mid');pickStr('std');matCh();
   // Navigáció és fő CTA-k.
   document.addEventListener('click', function (e) {
     var el = e.target.closest('a, button, summary, .drop, .fn, .fx');
-    if (!el) return;
+    if (!el || el.closest('#belep, .segito, .mi')) return;
 
     if (el.matches('a[href^="utmutato.html"]')) track('click-utmutato-lepes-' + (el.getAttribute('href').split('#')[1] || 'elejetol'));
     else if (el.matches('nav a[href="#arajanlat"]')) track('click-nav-kalkulator-vagy-ajanlat');
@@ -1210,6 +1263,9 @@ pickSurf('mid');pickStr('std');matCh();
       track('click-gyik-kerdes-' + index);
     }
   }, true);
+
+  // Fogadó ablak: megjelent, utmutato, fajl vagy bezarva.
+  document.addEventListener('belep', function (e) { track('fogado-ablak-' + e.detail); });
 
   // Fájlfeltöltés: csak a fájlszámot mérjük, fájlnevet és tartalmat nem.
   document.addEventListener('change', function (e) {
@@ -1267,6 +1323,7 @@ pickSurf('mid');pickStr('std');matCh();
 </script>
 
 <div class="sav"><span class="n">3D nyomtatás Budapesten</span><span class="s">Filament 1 450 Ft/100g-tól</span><a class="btn" href="#arajanlat" onclick="sel('print')">STL feltöltése</a></div>
+<script src="segito.js" defer></script>
 <script src="retegek.js" defer></script>
 </body>
 </html>
