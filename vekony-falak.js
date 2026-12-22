@@ -17,7 +17,7 @@ if (typeof showPreview !== 'function' || typeof renderInfo !== 'function' || typ
 const MAX_RAY = 120000;   // ennyi háromszögből indítunk sugarat (felette ritkítunk)
 const MAX_TRI = 600000;   // ennél részletesebb hálót nem vizsgálunk (a böngésző lefagyna)
 const EPS = .005;         // mm, a sugár ennyivel a felszín alatt indul
-const CELL = 2;           // mm, az egymás melletti vékony pontokat ekkora rácsban vonjuk össze egy "helynek"
+const CELL = 2;           // mm, az ennél közelebbi vékony részek akkor is egy "hely", ha a hálóban nem érnek össze
 const MARGIN = .01;       // mm, a pontosan fúvóka-vastag fal még nem számít vékonynak
 /* A küszöb: fúvókaátmérő. Szigorúbb figyelmeztetéshez pl.: +$('noz').value*1.2-MARGIN */
 const threshold = () => +$('noz').value - MARGIN;
@@ -89,6 +89,7 @@ function bvh(V, n) {
 }
 /* Falvastagság egy háromszögnél: sugár befelé; a találatnak "kilépő" oldalnak kell lennie (det<0). */
 function cast(V, i, hit) {
+  cast.sz = -1;   // a szemközti háromszög sorszáma: ez a fal másik oldala
   const k = i * 9, ax = V[k], ay = V[k + 1], az = V[k + 2],
         e1x = V[k + 3] - ax, e1y = V[k + 4] - ay, e1z = V[k + 5] - az,
         e2x = V[k + 6] - ax, e2y = V[k + 7] - ay, e2z = V[k + 8] - az;
@@ -96,7 +97,8 @@ function cast(V, i, hit) {
   const l = Math.hypot(nx, ny, nz); if (l < 1e-4) return Infinity;   // elfajult / apró háromszög
   nx /= l; ny /= l; nz /= l;
   const r = hit(ax + (e1x + e2x) / 3 - nx * EPS, ay + (e1y + e2y) / 3 - ny * EPS, az + (e1z + e2z) / 3 - nz * EPS, -nx, -ny, -nz);
-  return r.i < 0 || r.det > 0 ? Infinity : r.t + EPS;
+  if (r.i < 0 || r.det > 0) return Infinity;
+  cast.sz = r.i; return r.t + EPS;
 }
 //</core>
 
@@ -105,14 +107,14 @@ const nap = () => new Promise(r => setTimeout(r, 0));
 async function run(it) {
   const T = it.tris, n = T.length; it.thinOn = true;
   if (n > MAX_TRI) { it.thin = { skip: true }; return; }
-  const th = new Float32Array(n).fill(Infinity), t = it.thin = { th, done: false, pct: 0 };
+  const th = new Float32Array(n).fill(Infinity), sz = new Int32Array(n).fill(-1), t = it.thin = { th, sz, done: false, pct: 0 };
   await nap(); if (!S.print.includes(it)) return;
   const V = new Float32Array(n * 9); for (let i = 0; i < n; i++) V.set(T[i], i * 9);
   const hit = bvh(V, n), step = Math.max(1, Math.ceil(n / MAX_RAY));
   for (let i = 0; i < n;) {
     const t0 = performance.now();
     while (i < n && performance.now() - t0 < 14)
-      for (let c = 0; c < 200 && i < n; c++, i++) if (i % step === 0) th[i] = cast(V, i, hit);
+      for (let c = 0; c < 200 && i < n; c++, i++) if (i % step === 0) { th[i] = cast(V, i, hit); sz[i] = cast.sz; }
     t.pct = Math.floor(i / n * 100);
     if (!S.print.includes(it)) return;
     if (S.print[S.selP] === it) ui();
@@ -121,32 +123,35 @@ async function run(it) {
   t.done = true; ui();
 }
 
-/* ---- értékelés a fúvóka alapján: jelölt háromszögek, "helyek" száma, legvékonyabb pont ---- */
+/* ---- értékelés a fúvóka alapján: jelölt háromszögek, "helyek" száma, legvékonyabb pont ----
+   Ami összefügg, az egy hely: közös csúcsuk van, egymás túloldalai (ugyanannak a falnak a két fele), vagy CELL távolságon belül vannak. */
 function calc(it) {
   const thr = threshold(), c = it.thinC;
   if (c && c.thr === thr) return c;
-  const th = it.thin.th, T = it.tris, flags = new Uint8Array(th.length), cells = new Map(); let min = Infinity;
-  for (let i = 0; i < th.length; i++) {
-    if (!(th[i] < thr)) continue;
-    flags[i] = 1; if (th[i] < min) min = th[i];
-    const t = T[i], x = Math.floor((t[0] + t[3] + t[6]) / 3 / CELL), y = Math.floor((t[1] + t[4] + t[7]) / 3 / CELL), z = Math.floor((t[2] + t[5] + t[8]) / 3 / CELL);
-    cells.set(x + ',' + y + ',' + z, [x, y, z]);
-  }
-  const seen = new Set(); let count = 0;
-  for (const [key, c0] of cells) {
-    if (seen.has(key)) continue; count++; seen.add(key);
-    const st = [c0];
-    while (st.length) {
-      const [x, y, z] = st.pop();
-      for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) for (let d = -1; d < 2; d++) {
-        const k2 = (x + a) + ',' + (y + b) + ',' + (z + d);
-        if (cells.has(k2) && !seen.has(k2)) { seen.add(k2); st.push(cells.get(k2)); }
-      }
+  const { th, sz } = it.thin, T = it.tris, flags = new Uint8Array(th.length), L = []; let min = Infinity;
+  for (let i = 0; i < th.length; i++) if (th[i] < thr) { flags[i] = 1; L.push(i); if (th[i] < min) min = th[i]; }
+  const ap = new Int32Array(th.length); let count = L.length;
+  const gyok = i => { while (ap[i] !== i) i = ap[i] = ap[ap[i]]; return i; };
+  const egy = (a, b) => { a = gyok(a); b = gyok(b); if (a !== b) { ap[a] = b; count--; } };
+  for (const i of L) ap[i] = i;
+  const csucs = new Map(), cells = new Map(), cel = (x, y, z) => x + ',' + y + ',' + z;
+  for (const i of L) {
+    const t = T[i], m = [0, 0, 0];
+    for (let k = 0; k < 9; k += 3) {
+      const p = cel(Math.round(t[k] * 500), Math.round(t[k + 1] * 500), Math.round(t[k + 2] * 500)), j = csucs.get(p);
+      if (j === undefined) csucs.set(p, i); else egy(i, j);
+      m[0] += t[k]; m[1] += t[k + 1]; m[2] += t[k + 2];
     }
+    if (sz[i] >= 0 && flags[sz[i]]) egy(i, sz[i]);
+    const q = m.map(v => Math.floor(v / 3 / CELL)), p = cel(q[0], q[1], q[2]), e = cells.get(p);
+    if (e) egy(i, e.i); else cells.set(p, { i, q });
   }
+  for (const { i, q } of cells.values())
+    for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) for (let d = -1; d < 2; d++) {
+      const e = cells.get(cel(q[0] + a, q[1] + b, q[2] + d)); if (e) egy(i, e.i);
+    }
   return it.thinC = { thr, flags, min, count };
 }
-
 /* ---- pirosra festés a 3D modellen ---- */
 const GREY = [.612, .612, .596], RED = [.95, .12, .2];
 function paint() {
