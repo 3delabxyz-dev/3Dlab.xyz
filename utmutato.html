@@ -14,8 +14,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Útmutató kezdőknek: így lesz a törött alkatrészből új","description":"3D nyomtatás laikusoknak, hét lépésben: mi ez, mit küldj el, miből és milyen erősre készüljön, mennyibe kerül, és mi történik rendelés után.","inLanguage":"hu","mainEntityOfPage":"https://3delabxyz-dev.github.io/3Dlab.xyz/utmutato.html","image":"https://3delabxyz-dev.github.io/3Dlab.xyz/utmutato-kep-nylon.jpg","dateModified":"2026-12-21","author":{"@type":"Organization","name":"3Dlab.xyz","url":"https://3delabxyz-dev.github.io/3Dlab.xyz/"},"publisher":{"@type":"Organization","name":"3Dlab.xyz"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"3Dlab.xyz","item":"https://3delabxyz-dev.github.io/3Dlab.xyz/"},{"@type":"ListItem","position":2,"name":"Útmutató kezdőknek","item":"https://3delabxyz-dev.github.io/3Dlab.xyz/utmutato.html"}]}]}</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
-@font-face{font-family:"ISOCPEUR";src:local("ISOCPEUR"),local("ISOCPEUR Italic"),local("isocpeur"),url("isocpeur.ttf") format("truetype");font-display:swap}
-:root{--f:"ISOCPEUR","ISOCP","Osifont","GOST Type B","Arial Narrow",Arial,sans-serif;--ink:#0b0b0c;--off:#adadaa;--grey:#939390;--mid:#3a3a37;--blue:#1c3bff;--hd:104px}
+:root{--f:"osifont","ISOCPEUR","Arial Narrow",Arial,sans-serif;--ink:#0b0b0c;--off:#adadaa;--grey:#939390;--mid:#3a3a37;--blue:#1c3bff;--hd:104px}
 *{box-sizing:border-box;margin:0;padding:0;border-radius:0}
 html{background:var(--off);-webkit-text-size-adjust:100%}
 body{color:var(--ink);font:19px/1.5 var(--f);overflow-x:hidden}
@@ -157,7 +156,33 @@ html:not(.d3) .copy{width:min(40rem,100%)}
 }
 @media(max-width:820px) and (max-height:780px){.d3 .copy p.s{display:none}}
 @media(prefers-reduced-motion:reduce){.btn,.opts button{transition:none}}
+/* ergonómia: nagyobb gombok, alacsony laptop-képernyőn tömörebb szövegdoboz */
+nav .cta{display:inline-flex;align-items:center;min-height:44px}
+nav ul a{color:var(--lt)}.tabs a{color:#c4c4bf}
+.picks button{min-height:38px;padding:.3rem .65rem}
+.opts button{min-height:44px;align-content:center}
+.copy p a{display:inline-block;padding:.2rem 0}
+footer.lab{position:relative;z-index:4}
+@media(max-width:820px){nav{gap:.7rem}nav ul{margin-left:auto}.picks button{min-height:36px;padding:.2rem .45rem;font-size:.92rem}.picks em{width:3.9rem}.sum div{padding:.24rem .7rem}.sum div:last-child{font-size:1.2rem}.copy p.lead{font-size:1.02rem}}
+@media(max-width:380px){nav ul li.gd{display:none}}
+@media(min-width:821px) and (max-height:840px){
+  .pin{padding-top:calc(var(--hd) + .6rem);padding-bottom:.6rem}
+  .copy{width:min(30rem,44vw)}.copy p{margin-top:.6rem;line-height:1.4}.opts,.sum{margin-top:.8rem}.opts button{padding:.35rem .8rem}
+  h1{font-size:clamp(2.3rem,4.4vw,3.6rem)}h2{font-size:clamp(1.9rem,3vw,2.6rem)}
+  .picks{margin-top:.7rem;gap:.35rem}.picks button{min-height:34px;padding:.15rem .5rem}.sum div{padding:.28rem .8rem}.sum div:last-child{font-size:1.2rem}
+}
+/* az útmutató saját stílusa: egymásra rakott, vastag rétegek (tömb a tárgy alatt, lapok a szöveg alatt, lépcsős fejezethatár) */
+.g{--lap:#bdbdb9;--el:#0b0b0c}.k{--lap:#161618;--el:#55555b}.b{--lap:#1530e2;--el:#8698ff}
+.szam{display:none}
+.d3 .szam{display:block;float:right;margin:0 0 .1em .8rem;padding-right:.5rem;font-size:4.6rem;line-height:.85;letter-spacing:-.05em;color:var(--fg);text-shadow:2px 2px 0 var(--lap),3.5px 3.5px 0 var(--el),6px 6px 0 var(--lap),7.5px 7.5px 0 var(--el)}
+.d3 .copy{background:var(--lap);border:2px solid var(--el);padding:1.5rem 1.6rem 1.6rem;width:min(31rem,45vw);box-shadow:4px 4px 0 var(--lap),6px 6px 0 var(--el),10px 10px 0 var(--lap),12px 12px 0 var(--el),16px 16px 0 var(--lap),18px 18px 0 var(--el)}
+.tabs a::before{background:repeating-linear-gradient(0deg,#2c3680 0 5px,#252e70 5px 7px)}
+.tabs a[aria-current]::before{background:repeating-linear-gradient(0deg,#1c3bff 0 5px,#1833e0 5px 7px)}
+@media(min-width:821px) and (max-height:840px){.d3 .copy{padding:1.15rem 1.2rem .9rem;width:min(31rem,46vw)}.d3 .szam{font-size:3.7rem}.d3 #ar .copy{padding:.8rem 1.2rem .6rem}#ar .sum div{padding:.2rem .8rem}}
+@media(max-width:820px){.d3 .copy{width:100%;border:0;border-top:2px solid var(--el);padding:.8rem 1.2rem 1.1rem;box-shadow:0 -5px 0 var(--lap),0 -7px 0 var(--el),0 -12px 0 var(--lap),0 -14px 0 var(--el),0 100px 0 var(--lap)}.d3 .szam{font-size:2.9rem}}
 </style>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="kozos.css">
 </head>
 <body>
 <header>
@@ -170,7 +195,7 @@ html:not(.d3) .copy{width:min(40rem,100%)}
       <li><a href="./#menet">Rendelés menete</a></li>
       <li><a href="./#gyik">Kérdések</a></li>
     </ul>
-    <a class="cta" href="./#arajanlat">Ajánlat</a>
+    <a class="cta" href="./#arajanlat">Ajánlat</a><details class="menu"><summary><span class="vh">Menü</span></summary><ul><li><a href="#kezdes">Útmutató kezdőknek</a></li><li><a href="./#arajanlat">Kalkulátor</a></li><li><a href="./#arak">Árak</a></li><li><a href="./#menet">Rendelés menete</a></li><li><a href="./#gyik">Kérdések</a></li><li class="kp"><a href="mailto:3delab.xyz@gmail.com">3delab.xyz@gmail.com</a></li><li class="kp"><a href="tel:+36304203097">+36 30 420 3097</a></li></ul></details>
   </nav>
   <div class="tabs" id="tabs" role="navigation" aria-label="Az útmutató lépései">
     <a href="#mi-ez"><b>1</b><span>Mi ez?</span></a>
@@ -196,13 +221,13 @@ html:not(.d3) .copy{width:min(40rem,100%)}
   </div></div></section>
 
   <section class="ch k" id="mi-ez"><div class="pin"><div class="copy">
-    <h2>Mi az a 3D nyomtatás?</h2>
+    <b class="szam" aria-hidden="true">1</b><h2>Mi az a 3D nyomtatás?</h2>
     <p class="lead">Képzelj el egy ragasztópisztolyt, amit számítógép vezet. Megolvaszt egy vékony műanyagszálat, és vonalakat húz belőle.</p>
     <p>Ha kész egy réteg, jön rá a következő. Így épül fel a tárgy alulról felfelé, és ezért látszanak rajta finom vízszintes csíkok.</p>
   </div></div></section>
 
   <section class="ch b" id="mit-kuldj"><div class="pin"><div class="copy">
-    <h2>Mit küldj el?</h2>
+    <b class="szam" aria-hidden="true">2</b><h2>Mit küldj el?</h2>
     <p class="lead">A nyomtató egy digitális 3D modellt követ. Ha nincs ilyened, megrajzoljuk abból, amid van.</p>
     <ul class="opts" data-ch="2">
       <li id="torott-darab"><button type="button"><b>Csak a törött darab van meg</b><small>Fotózd le több oldalról, mellette egy vonalzóval. Írd meg a fontos méreteket: átmérő, furat, vastagság.</small></button></li>
@@ -213,27 +238,27 @@ html:not(.d3) .copy{width:min(40rem,100%)}
   </div></div></section>
 
   <section class="ch g" id="anyag"><div class="pin"><div class="copy">
-    <h2>Miből legyen?</h2>
+    <b class="szam" aria-hidden="true">3</b><h2>Miből legyen?</h2>
     <p class="lead">Ne a nevekkel kezdd. Azt döntsd el, mit kell kibírnia.</p>
     <ul class="opts" data-ch="3" id="oMat"></ul>
     <p class="s">Nem tudod eldönteni? Írd le, mire használod, és javaslunk anyagot. <a href="melyik-filamentet-valasszam.html">Az összes anyag</a></p>
   </div></div></section>
 
   <section class="ch k" id="erosseg"><div class="pin"><div class="copy">
-    <h2>Mennyire legyen erős?</h2>
+    <b class="szam" aria-hidden="true">4</b><h2>Mennyire legyen erős?</h2>
     <p class="lead">Belül ritkán tömör: kívül fal van, belül rács. Vastagabb fallal és sűrűbb ráccsal többet bír, de több anyag és idő kell hozzá.</p>
     <ul class="opts" data-ch="4" id="oStr"></ul>
   </div></div></section>
 
   <section class="ch g" id="felulet"><div class="pin"><div class="copy">
-    <h2>Milyen sima legyen?</h2>
+    <b class="szam" aria-hidden="true">5</b><h2>Milyen sima legyen?</h2>
     <p class="lead">Vékonyabb rétegekkel simább a felület. Cserébe többször kell körbejárni, ezért tovább tart.</p>
     <ul class="opts" data-ch="5" id="oSurf"></ul>
     <p class="s">Az idő erre a 43 mm-es fogaskerékre vonatkozik.</p>
   </div></div></section>
 
   <section class="ch b" id="ar"><div class="pin"><div class="copy">
-    <h2>Mennyibe kerül?</h2>
+    <b class="szam" aria-hidden="true">6</b><h2>Mennyibe kerül?</h2>
     <p class="lead">Olyan, mint a taxi: van egy alapdíj, és fizetsz az időért. Itt még az anyag ára jön hozzá.</p>
     <div class="picks" id="picks"></div>
     <div class="sum" id="sum" aria-live="polite"></div>
@@ -241,7 +266,7 @@ html:not(.d3) .copy{width:min(40rem,100%)}
   </div></div></section>
 
   <section class="ch k" id="rendeles"><div class="pin"><div class="copy">
-    <h2>Mi történik, ha elküldöd?</h2>
+    <b class="szam" aria-hidden="true">7</b><h2>Mi történik, ha elküldöd?</h2>
     <ul class="opts" data-ch="7">
       <li id="atnezes"><button type="button"><b>Átnézzük</b><small>Megnézzük, hogy elfér-e és kinyomtatható-e. Szólunk, ha valamin módosítani kell.</small></button></li>
       <li id="ajanlat"><button type="button"><b>Ajánlatot kapsz</b><small>E-mailben jön a végleges ár és a határidő. Akkor kezdünk, ha jóváhagytad.</small></button></li>
@@ -273,7 +298,7 @@ html:not(.d3) .copy{width:min(40rem,100%)}
     <li><a href="egyedi-ajandek-kulcstarto-3d-nyomtatas.html">Egyedi ajándék, kulcstartó<span>Felirat, anyag, ár egy darabtól</span></a></li>
   </ul>
 </section>
-<footer>© 2026 3Dlab.xyz · 3D nyomtatás Budapest · <a href="mennyibe-kerul-a-3d-nyomtatas.html">Árak</a> · <a href="melyik-filamentet-valasszam.html">Filamentek</a> · 3delab.xyz@gmail.com · +36 30 420 3097</footer>
+<footer class="lab"><div class="wrap ft"><div class="kap"><h2>3Dlab.xyz</h2><p>3D nyomtatás Budapesten. Átvétel hétfőn és pénteken.</p><ul><li><a class="fo" href="mailto:3delab.xyz@gmail.com" data-goatcounter-click="lablec-email">3delab.xyz@gmail.com</a></li><li><a class="fo" href="tel:+36304203097" data-goatcounter-click="lablec-telefon">+36 30 420 3097</a></li></ul></div><div><h2>Rendelés</h2><ul><li><a href="./#arajanlat">Árkalkulátor</a></li><li><a href="./#tervezes">Tervezés rajz alapján</a></li><li><a href="mennyibe-kerul-a-3d-nyomtatas.html">Így számolunk árat</a></li><li><a href="melyik-filamentet-valasszam.html">Anyagok</a></li><li><a href="utmutato.html">Útmutató kezdőknek</a></li></ul></div><div><h2>Mire jó?</h2><ul class="ket"><li><a href="torott-alkatresz-potlasa-3d-nyomtatassal.html">Törött alkatrész pótlása</a></li><li><a href="3d-bernyomtatas-stl-fajlbol.html">Bérnyomtatás</a></li><li><a href="prototipus-es-kis-szeria-3d-nyomtatas.html">Prototípus, kis széria</a></li><li><a href="dron-rc-makett-alkatresz-3d-nyomtatas.html">Drón, RC, makett</a></li><li><a href="egyedi-ajandek-kulcstarto-3d-nyomtatas.html">Egyedi ajándék</a></li><li><a href="cad-tervezes-3d-nyomtatas-rajz-alapjan.html">CAD tervezés</a></li><li><a href="nylon-fogaskerek-3d-nyomtatas.html">Nylon fogaskerék</a></li><li><a href="tpu-alkatresz-nyomtatas.html">TPU alkatrész</a></li></ul></div><p class="jog">© 2026 3Dlab.xyz</p></div></footer>
 
 <script>
 /* ===== Adatok. Az áraknak és a képletnek egyeznie kell az index.html és az Arajanlat-keszito.html értékeivel. ===== */
@@ -484,6 +509,17 @@ const bed=mk(sh(new T.Mesh(new T.PlaneGeometry(8,8),new T.MeshStandardMaterial({
   bed.material.map=tex(c);bed.material.alphaMap=tex(m,false);
 }
 
+/* réteges tömb a tárgy alatt */
+const ST=.72,slab=mk(new T.Group()),slabS=std({color:0xffffff,roughness:.78,envMapIntensity:.75}),slabT=std({color:0xffffff,roughness:.85,envMapIntensity:.7});
+{
+  const e=.985,m=.93,sq=[[1,-m],[1,0],[1,m],[1,e],[e,1],[m,1],[0,1],[-m,1],[-e,1],[-1,e],[-1,m],[-1,0],[-1,-m],[-1,-e],[-e,-1],[-m,-1],[0,-1],[m,-1],[e,-1],[1,-e]],g=mk(sh(new T.Mesh(sideGeo([sq],1/9,5,.016,1),slabS)),slab);g.position.y=-ST;g.scale.y=ST;
+  const N=1024,c=canvas(N,N),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,N,N);x.save();x.translate(N/2,N/2);x.rotate(PI/4);x.fillStyle='rgba(0,0,0,.075)';for(let q=-N;q<N;q+=17)x.fillRect(-N,q,2*N,3);x.restore();
+  for(let i=0;i<3;i++){const d=8+i*17;x.strokeStyle='#fff';x.lineWidth=17;x.strokeRect(d,d,N-2*d,N-2*d);x.strokeStyle='rgba(0,0,0,.13)';x.lineWidth=3;x.strokeRect(d+8,d+8,N-2*d-16,N-2*d-16)}
+  slabT.map=tex(c);const p=mk(sh(new T.Mesh(new T.PlaneGeometry(1.985,1.985),slabT),false),slab);p.rotation.x=-PI/2;p.position.y=-.004;
+}
+const SLC={g:C(0xc3c3be),k:C(0x46474d),b:C(0x2a48ff)};
+function base(mode,sx,sz,cx=0,cz=0,dy=0){slab.visible=ground.visible=true;slab.scale.set(sx,1,sz);slab.position.set(cx,dy,cz);ground.position.y=dy-ST;slabS.color.copy(SLC[mode]);slabT.color.copy(SLC[mode])}
+
 /* nyomtatófej: az origó a fúvóka hegye */
 const head=mk(new T.Group()),filMat=std({color:0xffffff,roughness:.4});
 {
@@ -530,7 +566,7 @@ const bead=(()=>{
 function onPath(len){let a=0,b=path.length-1;while(a<b){const m=(a+b)>>1;if(path[m][5]<len)a=m+1;else b=m}const q=path[a],l=a?path[a-1][5]:0,f=clamp((len-l)/(q[5]-l||1));return{i:a+1,x:lerp(q[0],q[2],f),z:-lerp(q[1],q[3],f)}}
 
 /* vonalzó, rajzlap, élek */
-const FONT='ISOCPEUR,"Arial Narrow",Arial,sans-serif',redraw=[];
+const FONT='osifont,ISOCPEUR,"Arial Narrow",Arial,sans-serif',redraw=[];
 const ruler=mk(new T.Group());
 {
   const c=canvas(1536,256),t=tex(c);redraw.push(()=>{const x=c.getContext('2d');x.fillStyle='#ffd21f';x.fillRect(0,0,1536,256);x.fillStyle='#0b0b0c';x.font='bold 74px '+FONT;x.textAlign='center';for(let i=0;i<=60;i++){const q=48+i*24;x.fillRect(q-1.5,0,3,i%10?i%5?46:70:96);if(i%10===0)x.fillText(i/10,q,176)}t.needsUpdate=true});
@@ -620,7 +656,7 @@ const CH=[...D.querySelectorAll('.ch')].map((el,i)=>{
   const mode=el.classList[1],ov=D.createElement('div'),svg=svgEl('svg',ov);ov.className='ov';ov.style.setProperty('--c',INKS[mode][0]);ov.style.setProperty('--b',INKS[mode][1]);ovs.appendChild(ov);
   return{el,i,id:el.id,mode,ov,svg,pin:el.firstElementChild,copy:el.querySelector('.copy'),opts:[...el.querySelectorAll('.opts li')],bg:INKS[mode][2],tags:[],k:-1};
 });
-const edgeLine=D.createElement('div');edgeLine.style.cssText='position:absolute;left:0;right:0;top:0;height:3px;background:#0b0b0c;display:none';ovs.appendChild(edgeLine);
+const edgeLine=D.createElement('div');edgeLine.style.cssText='position:absolute;left:0;right:0;top:0;height:46px;display:none';ovs.appendChild(edgeLine);
 function tag(ci,html,cls=''){
   const c=CH[ci],el=D.createElement('div'),o={el,ln:svgEl('line',c.svg),pt:svgEl('rect',c.svg),t:null};el.className='tag '+cls;c.ov.appendChild(el);
   o.pt.setAttribute('width',7);o.pt.setAttribute('height',7);o.pt.style.fill='var(--c)';
@@ -645,7 +681,7 @@ let time=0,spin=0;
 
 /* ===== jelenetek: mindegyik beállítja a tárgyakat, és megmondja, honnan nézzük ===== */
 const mix=(a,b,t)=>({az:lerp(a.az,b.az,t),el:lerp(a.el,b.el,t),r:[lerp(a.r[0],b.r[0],t),lerp(a.r[1],b.r[1],t)],at:[0,1,2].map(i=>lerp(a.at[i],b.at[i],t))});
-const HOME={az:.5,el:.62,r:[2.05,1.75],at:[0,.42,0]};
+const HOME={az:.5,el:.6,r:[2.4,2.1],at:[0,.18,0]};
 const T0={gap:tag(0,'Itt letört egy fog')};
 const T1={fil:tag(1,'Műanyagszál<small>1,75 mm vastag</small>'),noz:tag(1,'Fúvóka<small>itt olvad meg</small>'),lay:tag(1,'','big')};
 const T2={rul:tag(2,'Vonalzó mellé téve'),a:tag(2,'A fontos méretek'),dim:tag(2,'3D modell<small>43 × 43 × 12 mm</small>'),file:tag(2,'fogaskerek.stl','big')};
@@ -662,7 +698,7 @@ const RIM=pol(-PI/8*2.5,1.62);
 const SCENES=[
 /* 0: a törött fogaskerék, a kis kerék átpörög a hiányzó fognál */
 (p,c)=>{
-  show(ground,Gb,P,ax1,ax2,tooth);oldSk.whole();pinSk.whole();
+  show(Gb,P,ax1,ax2,tooth);base('g',3,2.95,.85,.75);oldSk.whole();pinSk.whole();
   const f=-3*SECT+(calm?0:Math.sin(time*1.7)*.045*Math.exp(-((time*.27)%1)*3));
   Gb.position.set(0,0,0);Gb.scale.set(1,1,1);Gb.rotation.y=f;P.position.set(CD,0,0);P.rotation.y=-f*GZ/PZ;
   tooth.position.set(.95,.19,2.62);tooth.rotation.set(PI/2-.06,.05,.35);
@@ -671,7 +707,7 @@ const SCENES=[
 },
 /* 1: rétegről rétegre */
 (p,c)=>{
-  show(bed,head);A.whole().set(inkBlue,.36);filMat.color.copy(inkBlue);bead.material.color.copy(inkBlue);
+  show(head);base('k',2.15,2.15);A.whole().set(inkBlue,.36);filMat.color.copy(inkBlue);bead.material.color.copy(inkBlue);
   const a=clamp(p/.3),b=clamp((p-.42)/.5),fin=sg(p,.93,1);let x,z,y,n=0;
   G.position.set(0,0,0);G.scale.set(1,1,1);G.rotation.y=0;
   if(p<.42){
@@ -706,7 +742,7 @@ const SCENES=[
 /* 3: ugyanaz a kerék öt anyagból, mindegyik a saját próbáján */
 (p,c)=>{
   const x=p*5,k=Math.min(4,Math.floor(x)),q=x-k,dr=k?clamp(q/.24):1,prev=Math.max(0,k-1);
-  show(ground,G2);
+  show(G2);{const i=k===4?sg(q,.12,.34):0,h=k===3?bump(q,0,.12,.9,1):0;base('g',lerp(2.15,2.95,i),2.15,lerp(0,.65,i),0,-1.9*h);heater.position.y=-1.4*(1-h)}
   const M=(s,i)=>s.set(COL[i],MATS[i].r);
   M(B,k).below(dr>=1?99:dr);G2.setL(NL);G2.c.visible=dr>=1;G2.rotation.y=0;G2.position.set(0,0,0);G2.scale.set(1,1,1);B.u.uB.value=B.u.uM.value=0;A.u.uB.value=A.u.uM.value=0;
   let shot={...HOME,az:.5+x*.05},sq=0,txt='',txa=0,tp=[0,1.1,0],td=[60,-110];
@@ -720,7 +756,7 @@ const SCENES=[
     txt=k===1?'Nyomjuk, de nem hajlik':'Összenyomódik, majd visszaugrik';txa=sg(q,.5,.6)*(1-sg(q,.86,.95));tp=[1.95,k===1?.5:.5*(1-sq),.5];td=[10,150];
   }
   if(k===3){
-    const h=bump(q,.1,.42,.93,1),mlt=sg(q,.38,.78);show(heater,G);ground.visible=false;heatM.emissiveIntensity=h*3.2;hot.intensity=h*5;hot.position.set(-1,.5,2.2);
+    const h=bump(q,.1,.42,.93,1),mlt=sg(q,.38,.78);show(heater,G);ground.visible=q<.02||q>.99;heatM.emissiveIntensity=h*3.2;hot.intensity=h*5;hot.position.set(-1,.5,2.2);
     const o=sg(q,.1,.3);if(dr>=1||q>.24){M(A,0).whole()}else show(G);
     if(q>.24){G.position.set(-4+.0,0,0);G.setL(NL);G.c.visible=true;G.scale.set(1,1-.62*mlt,1);A.u.uM.value=mlt*.34;A.set(COL[0],lerp(.34,.12,mlt))}
     heater.position.x=-2;heater.scale.x=1;
@@ -738,7 +774,7 @@ const SCENES=[
 /* 4: belenézünk */
 (p,c)=>{
   const x=p*4,k=Math.min(3,Math.floor(x)),q=x-k,op=sg(x,.02,.36)*(1-sg(x,3.86,4)),col=mcol(pick.mat,'k');
-  show(bed,G,shells);G.position.set(0,0,0);G.scale.set(1,1,1);G.rotation.y=0;G.setL(33);G.c.visible=false;A.whole().set(col,MATS[pick.mat].r);A.u.uB.value=A.u.uM.value=0;
+  show(G,shells);base('k',2.15,2.15);G.position.set(0,0,0);G.scale.set(1,1,1);G.rotation.y=0;G.setL(33);G.c.visible=false;A.whole().set(col,MATS[pick.mat].r);A.u.uB.value=A.u.uM.value=0;
   if(op<.995){show(lid);B.whole().set(col,MATS[pick.mat].r);B.u.uB.value=B.u.uM.value=0;const d=lid.s.geometry.userData;lid.s.geometry.setDrawRange(33*d.per,(d.L-33)*d.per);lid.position.set(0,op*4.6,-op*1.5);lid.rotation.set(-op*.5,op*.9,0);lid.c.position.y=0}
   shellU.tB.value=secTex[k];shellU.tA.value=secTex[Math.max(0,k-1)];shellU.sw.value=k?lerp(-.12,1.2,sg(q,.02,.42)):2;shellU.wall.value.copy(col).lerp(white,.25);shellU.fil.value.set(0x000000).copy(C(0x5f78ff));
   const S=STRS[k];T4.w.set('Fal<small>'+String(S.w.toFixed(1)).replace('.',',')+' mm</small>');T4.i.set('Belső rács<small>'+S.i+'%-ban kitöltve</small>');T4.g.set(Math.round(cost(pick.mat,k,1).g)+' g<small>a kész darab</small>');
@@ -749,7 +785,7 @@ const SCENES=[
 /* 5: a rétegek nagyítóval */
 (p,c)=>{
   const x=p*3,k=Math.min(2,Math.floor(x)),q=x-k,z=sg(x,.02,.36)*(1-sg(x,2.88,3)),h=k?sg(q,.02,.46):1,col=mcol(pick.mat,'g'),r=Math.max(.45,MATS[pick.mat].r);
-  show(ground,Sb);Sb.s.geometry=surfS[k];B.set(col,r).below(h>=1?99:h);B.u.uB.value=B.u.uM.value=0;Sb.c.position.y=0;Sb.c.visible=h>=1;Sb.position.set(0,0,0);Sb.scale.set(1,1,1);
+  show(Sb);base('g',2.15,2.15);Sb.s.geometry=surfS[k];B.set(col,r).below(h>=1?99:h);B.u.uB.value=B.u.uM.value=0;Sb.c.position.y=0;Sb.c.visible=h>=1;Sb.position.set(0,0,0);Sb.scale.set(1,1,1);
   surfS[k].setDrawRange(0,Infinity);
   const az=.55,at=(r,f,y)=>[-Math.cos(az)*r+Math.sin(az)*f,y,Math.sin(az)*r+Math.cos(az)*f],rot=-PI/8*.12;Sb.rotation.y=rot;
   if(h<1){show(Sa,head);Sa.s.geometry=surfS[k-1];A.set(col,r).above(h);A.u.uB.value=A.u.uM.value=0;Sa.rotation.y=rot;filMat.color.copy(col);const f=q*26;const w=at(.62+Math.sin(f)*.3,1.5,h+.012);head.position.set(...w)}
@@ -761,19 +797,19 @@ const SCENES=[
 /* 6: pénzoszlop */
 (p,c,dt)=>{
   const o=cost(pick.mat,pick.str,pick.surf),tg=[o.fee,o.time,o.mat,o.up],kk=calm?1:1-Math.exp(-dt*6);PV.forEach((v,i)=>PV[i]+=(tg[i]-v)*kk);
-  show(ground,coins,G);const cols=[white,C(0x0b0b0c),mcol(pick.mat,'b'),C(0x8f98c9)],N=PV.reduce((s,v)=>s+Math.ceil(v/COIN),0),m=new T.Matrix4(),run=clamp(p/.62)*(N+6);
+  show(coins,G);base('b',1.45,1.45);const cols=[white,C(0x0b0b0c),mcol(pick.mat,'b'),C(0x8f98c9)],N=PV.reduce((s,v)=>s+Math.ceil(v/COIN),0),m=new T.Matrix4(),run=clamp(p/.62)*(N+6);
   let i=0,y=0;const mid=[];
-  PV.forEach((v,j)=>{const y0=y,n=Math.ceil(v/COIN-.001);for(let a=0;a<n&&i<NC-1;a++,i++){const th=Math.min(1,v/COIN-a),f=clamp((run-i)/5),e=1-Math.pow(1-f,3),ro=(i*2.4)%6.28;m.makeRotationY(ro);m.scale(V.set(1,Math.max(.05,th)*(f>0?1:0),1));m.setPosition(Math.sin(i*5.3)*.022,y+(1-e)*4.2,Math.cos(i*3.1)*.022);coins.setMatrixAt(i,m);coins.setColorAt(i,cols[j]);y+=th*CTH}mid.push((y0+y)/2)});
+  PV.forEach((v,j)=>{const y0=y,n=Math.ceil(v/COIN-.001);for(let a=0;a<n&&i<NC-1;a++,i++){const th=Math.min(1,v/COIN-a),f=clamp((run-i)/5),e=1-Math.pow(1-f,3),ro=(i*2.4)%6.28;m.makeRotationY(ro);m.scale(V.set(f>0?1:0,f>0?Math.max(.05,th):0,f>0?1:0));m.setPosition(Math.sin(i*5.3)*.022,y+(1-e)*4.2,Math.cos(i*3.1)*.022);coins.setMatrixAt(i,m);coins.setColorAt(i,cols[j]);y+=th*CTH}mid.push((y0+y)/2)});
   for(;i<NC;i++){m.makeScale(0,0,0);coins.setMatrixAt(i,m)}coins.instanceMatrix.needsUpdate=true;coins.instanceColor.needsUpdate=true;
   const g=sg(p,.6,.8);G.setL(NL);A.whole().set(cols[2],MATS[pick.mat].r);A.u.uB.value=A.u.uM.value=0;G.scale.set(.46,.46,.46);G.position.set(0,y+(1-g)*4.5,0);G.rotation.y=time*.3+p*2;G.visible=p>.55;
   const th=y+.5,cnt=j=>clamp((run-[0,1,2,3].slice(0,j).reduce((s,q)=>s+Math.ceil(PV[q]/COIN),0)-3)/4);
   T6.f.set('Alapdíj<small>'+huf(o.fee)+'</small>');T6.t.set('Idő<small>'+huf(o.time)+'</small>');T6.m.set('Anyag<small>'+huf(o.mat)+'</small>');T6.u.set('Kiegészítés<small>'+huf(o.up)+'</small>');T6.s.set(huf(o.sum));
   const e=.9,sa=Math.sin(.5+PI/2),ca=Math.cos(.5+PI/2);
-  return{az:.5,el:.24,r:[2.1,Math.max(1.7,th*.62)],at:[0,th*.5,0],tags:[[T6.f,[sa*e,mid[0],ca*e],70,30,cnt(0)],[T6.t,[-sa*e,mid[1],-ca*e],-60,0,cnt(1)],[T6.m,[sa*e,mid[2],ca*e],70,-20,cnt(2)],[T6.u,[-sa*e,mid[3],-ca*e],-60,-10,o.up?cnt(3):0],[T6.s,[0,y+.46,0],0,-85,g]]};
+  return{az:.5,el:.24,r:[2.1,Math.max(1.8,th*.62+.25)],at:[0,th*.5-.2,0],tags:[[T6.f,[sa*e,mid[0],ca*e],70,30,cnt(0)],[T6.t,[-sa*e,mid[1],-ca*e],-60,0,cnt(1)],[T6.m,[sa*e,mid[2],ca*e],70,-20,cnt(2)],[T6.u,[-sa*e,mid[3],-ca*e],-60,-10,o.up?cnt(3):0],[T6.s,[0,y+.46,0],0,-85,g]]};
 },
 /* 7: átnézés, ajánlat, nyomtatás, átadás */
 (p,c)=>{
-  const x=p*4,col=mcol(pick.mat,'k'),pr=clamp((x-2.12)/.7);show(bed);
+  const x=p*4,col=mcol(pick.mat,'k'),pr=clamp((x-2.12)/.7);base('k',2.15,2.15);
   A.whole().set(col,MATS[pick.mat].r);A.u.uB.value=A.u.uM.value=0;G.scale.set(1,1,1);G.rotation.y=0;G.position.set(0,0,0);let n=NL,shot={...HOME,az:.5};
   if(x<2.12){
     const s=x<1?bump(x,.06,.42,.42,.8):0;show(G);G.setL(NL);if(x>.04&&x<.85){show(scan,scanL,edges);scan.position.y=scanL.position.y=lerp(-.02,1.25,s);const o=bump(x,.04,.12,.74,.85);scan.material.opacity=.32*o;edges.scale.y=1;edges.material.opacity=o*.8}
@@ -782,7 +818,7 @@ const SCENES=[
   }else if(x<3.06||pr<1){show(head,G);filMat.color.copy(col);n=Math.max(1,Math.round(pr*NL));const y=G.setL(n),q=onPath((x*8%1)*perimEnd*.46),f=sg(x,2.84,2.98);head.position.set(lerp(q.x,2.3,f),y+.012+f*2.5,lerp(q.z,-1.4,f));shot=mix(shot,{az:.62,el:.5,r:[2.35,2.1],at:[0,.78,0]},bump(x,2.1,2.3,2.9,3.04))}
   else{G.setL(NL);show(G)}
   if(x>2.98){
-    const s=sg(x,3.02,3.24),up=sg(x,3,3.2),dn=sg(x,3.28,3.46),cl=sg(x,3.5,3.7);show(box);box.position.set((1-s)*9,0,0);G.position.y=up*3.2-dn*3.12;G.visible=cl<1;
+    const s=sg(x,3.02,3.24),up=sg(x,3,3.2),dn=sg(x,3.28,3.46),cl=sg(x,3.5,3.7);show(box);box.position.set((1-s)*9,(1-s)*2.2,0);G.position.y=up*3.2-dn*3.12;G.visible=cl<1;
     flaps[0](2.25*(1-sg(x,3.48,3.6)));flaps[1](2.25*(1-sg(x,3.5,3.62)));flaps[2](2.3*(1-sg(x,3.58,3.72)));flaps[3](2.3*(1-sg(x,3.6,3.74)));
     shot=mix(shot,{az:.46,el:.52,r:[3.95,3.2],at:[0,1.2,0]},sg(x,2.98,3.24));
   }
@@ -794,7 +830,7 @@ const SCENES=[
 },
 /* 8: újra forog */
 (p,c)=>{
-  show(ground,G,P,ax1,ax2);A.whole().set(mcol(pick.mat,'g'),MATS[pick.mat].r);A.u.uB.value=A.u.uM.value=0;G.setL(NL);G.position.set(0,0,0);G.scale.set(1,1,1);pinSk.whole();
+  show(G,P,ax1,ax2);base('g',2.95,2.15,.65,0);A.whole().set(mcol(pick.mat,'g'),MATS[pick.mat].r);A.u.uB.value=A.u.uM.value=0;G.setL(NL);G.position.set(0,0,0);G.scale.set(1,1,1);pinSk.whole();
   const f=spin*1.6+p*4;G.rotation.y=f;P.position.set(CD,0,0);P.rotation.y=-f*GZ/PZ;ax1.position.y=.75;ax2.position.x=CD;
   return mix({az:.62,el:.86,r:[1.9,1.6],at:[1.1,.5,.1]},{az:.42,el:.74,r:[2.9,2.2],at:[.72,.3,0]},sg(p,0,.7));
 }];
@@ -809,7 +845,7 @@ function layout(){
     c.copy.style.minHeight='';
     if(c.opts.length){let m=0;const on=c.opts.findIndex(l=>l.classList.contains('on'));c.opts.forEach((l,i)=>{c.opts.forEach((q,j)=>q.classList.toggle('on',i===j));m=Math.max(m,c.copy.offsetHeight)});c.opts.forEach((q,j)=>q.classList.toggle('on',j===on));c.copy.style.minHeight=m+'px'}
     const b=c.el.getBoundingClientRect(),ph=c.pin.offsetHeight,q=c.copy.getBoundingClientRect();c.top=b.top+scrollY;c.h=b.height;c.len=Math.max(1,c.h-ph);
-    c.rect=small?{x:0,y:hd,w:W,h:Math.max(120,ph-q.height-hd)}:{x:q.right+20,y:hd,w:W-q.right-44,h:H-hd-10};
+    c.rect=small?{x:0,y:hd,w:W,h:Math.max(120,ph-q.height-hd-14)}:{x:q.right+38,y:hd,w:W-q.right-62,h:H-hd-10};
   }
   const l=CH[CH.length-1];endY=l.top+l.h;CH.forEach(c=>c.tags.forEach(t=>{t.w=t.el.offsetWidth;t.h=t.el.offsetHeight}));dirty=true;
 }
@@ -835,8 +871,8 @@ function frame(now){
   edgeLine.style.display='none';let now_=0;
   for(const c of CH){
     const a=c.top-y,b=a+c.h,vis=b>0&&a<H;c.p=clamp((sm-c.top)/c.len);c.ov.style.visibility=vis?'visible':'hidden';if(a<=H*.45)now_=c.i;if(!vis)continue;
-    const t=Math.max(0,a),e=Math.min(H,b);c.ov.style.clipPath='inset('+t+'px 0 '+(H-e)+'px 0)';if(a>0&&a<H){edgeLine.style.display='block';edgeLine.style.transform='translateY('+a+'px)'}
-    ALL.forEach(o=>o.visible=false);hot.intensity=0;ax1.scale.y=1;
+    const t=Math.max(0,a),e=Math.min(H,b);c.ov.style.clipPath='inset('+t+'px 0 '+(H-e)+'px 0)';if(a>0&&a<H){edgeLine.style.display='block';edgeLine.style.transform='translateY('+(a-45)+'px)';const k='#'+c.bg.toString(16).padStart(6,'0');if(edgeLine.k!==k){edgeLine.k=k;let y=46,s='';[[11,3],[8,5],[5,6],[3,5]].forEach(([h,g])=>{s+=(s?',':'')+'linear-gradient('+k+','+k+') 0 '+(y-h)+'px/100% '+h+'px no-repeat';y-=h+g});edgeLine.style.background=s}}
+    ALL.forEach(o=>o.visible=false);hot.intensity=0;ground.position.y=0;heater.position.y=0;ax1.scale.y=1;
     const s=SCENES[c.i](c.p,c,dt);shoot(c,s);
     rn.setScissor(0,Math.floor(H-e),W,Math.ceil(e-t)+1);rn.setClearColor(c.bg,1);rn.render(sc,cam);
     if(s.tags)s.tags.forEach(q=>place(c,...q));

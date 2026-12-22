@@ -13,8 +13,7 @@
 <meta property="og:title" content="3D nyomtatás Budapest: azonnali ár STL fájlból | 3Dlab.xyz"><meta property="og:description" content="3D nyomtatás Budapesten: törött alkatrész pótlása, prototípus, egyedi tárgy. Húzd be az STL fájlt, és azonnal látod az árát. Nincs fájlod? Megtervezzük."><meta property="og:url" content="https://3delabxyz-dev.github.io/3Dlab.xyz/"><meta property="og:image" content="https://3delabxyz-dev.github.io/3Dlab.xyz/utmutato-kep-nylon.jpg"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="1000"><meta property="og:image:alt" content="Fehér nylon fogaskerék egy fém fogaskerékkel összekapcsolódva forog"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://3delabxyz-dev.github.io/3Dlab.xyz/#ceg","name":"3Dlab.xyz","url":"https://3delabxyz-dev.github.io/3Dlab.xyz/","logo":"https://3delabxyz-dev.github.io/3Dlab.xyz/favicon.png","image":["https://3delabxyz-dev.github.io/3Dlab.xyz/utmutato-kep-nylon.jpg","https://3delabxyz-dev.github.io/3Dlab.xyz/utmutato-kep-nyomtatas.jpg","https://3delabxyz-dev.github.io/3Dlab.xyz/utmutato-kep-torott.jpg"],"description":"3D nyomtatás Budapesten: törött alkatrészek pótlása, bérnyomtatás STL fájlból, prototípusok, kis sorozatok és egyedi tárgyak, CAD tervezéssel rajz vagy fotó alapján.","telephone":"+36304203097","email":"3delab.xyz@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Budapest","addressCountry":"HU"},"areaServed":{"@type":"City","name":"Budapest"},"priceRange":"2 500 Ft-tól","currenciesAccepted":"HUF","knowsLanguage":"hu","knowsAbout":["3D nyomtatás","3D bérnyomtatás","műanyag alkatrész pótlása","prototípusgyártás","CAD tervezés","PLA","PETG","TPU","nylon","PAHT-CF"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"3D nyomtatási szolgáltatások","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"3D bérnyomtatás STL fájlból","url":"https://3delabxyz-dev.github.io/3Dlab.xyz/3d-bernyomtatas-stl-fajlbol.html"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Törött műanyag alkatrész pótlása","url":"https://3delabxyz-dev.github.io/3Dlab.xyz/torott-alkatresz-potlasa-3d-nyomtatassal.html"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"CAD tervezés és 3D nyomtatás rajz alapján","url":"https://3delabxyz-dev.github.io/3Dlab.xyz/cad-tervezes-3d-nyomtatas-rajz-alapjan.html"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Prototípus és kis széria","url":"https://3delabxyz-dev.github.io/3Dlab.xyz/prototipus-es-kis-szeria-3d-nyomtatas.html"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Drón-, RC- és makettalkatrészek","url":"https://3delabxyz-dev.github.io/3Dlab.xyz/dron-rc-makett-alkatresz-3d-nyomtatas.html"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Egyedi ajándék és kulcstartó","url":"https://3delabxyz-dev.github.io/3Dlab.xyz/egyedi-ajandek-kulcstarto-3d-nyomtatas.html"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Nylon és PAHT-CF alkatrészek","url":"https://3delabxyz-dev.github.io/3Dlab.xyz/nylon-fogaskerek-3d-nyomtatas.html"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Rugalmas TPU alkatrészek","url":"https://3delabxyz-dev.github.io/3Dlab.xyz/tpu-alkatresz-nyomtatas.html"}}]}},{"@type":"WebSite","@id":"https://3delabxyz-dev.github.io/3Dlab.xyz/#web","name":"3Dlab.xyz","url":"https://3delabxyz-dev.github.io/3Dlab.xyz/","inLanguage":"hu","publisher":{"@id":"https://3delabxyz-dev.github.io/3Dlab.xyz/#ceg"}}]}</script>
 <style>
-@font-face{font-family:"ISOCPEUR";src:local("ISOCPEUR"),local("ISOCPEUR Italic"),local("isocpeur"),url("isocpeur.ttf") format("truetype");font-display:swap}
-:root{--f:"ISOCPEUR","ISOCP","Osifont","GOST Type B","Arial Narrow",Arial,sans-serif;--ink:#0b0b0c;--off:#adadaa;--grey:#939390;--mid:#3a3a37;--blue:#1c3bff;--bd:3px solid var(--ink);color-scheme:light}
+:root{--f:"osifont","ISOCPEUR","Arial Narrow",Arial,sans-serif;--ink:#0b0b0c;--off:#adadaa;--grey:#939390;--mid:#3a3a37;--blue:#1c3bff;--bd:3px solid var(--ink);color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0;border-radius:0}
 html{scroll-behavior:smooth}
 body{background:var(--off);color:var(--ink);font:17px/1.55 var(--f)}
@@ -243,10 +242,11 @@ footer{background:var(--ink);color:var(--grey);padding:2rem 0;font:.85rem var(--
 .card p{margin-bottom:1rem}.card h3{font-size:1.4rem;margin-bottom:.8rem}.card .btn{margin-top:.4rem}
 .card .bd2{margin-top:.6rem}
 </style>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="kozos.css">
 </head>
-<body>
+<body class="lap">
+<a class="skip" href="#tartalom">Ugrás a tartalomra</a>
 
 <!-- Közös stúdiófotó-elemek -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -259,13 +259,32 @@ footer{background:var(--ink);color:var(--grey);padding:2rem 0;font:.85rem var(--
   <radialGradient id="glowB" cx=".5" cy=".55" r=".62"><stop offset="0" stop-color="#c9d2ff"/><stop offset=".3" stop-color="#4a66ff"/><stop offset="1" stop-color="#050816"/></radialGradient>
   <radialGradient id="glowG" cx=".5" cy=".55" r=".62"><stop offset="0" stop-color="#a5a5a1"/><stop offset=".4" stop-color="#6c6c68"/><stop offset="1" stop-color="#0b0b0c"/></radialGradient>
   <linearGradient id="floor" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000"/></linearGradient>
-  <g id="vase"><path id="pv" d="M-42 0C-42-60-78-110-62-190-56-230-30-250-30-285H30C30-250 56-230 62-190 78-110 42-60 42 0Z" fill="url(#rim)"/><path d="M-42 0C-42-60-78-110-62-190-56-230-30-250-30-285H30C30-250 56-230 62-190 78-110 42-60 42 0Z" fill="url(#ln)"/></g>
-  <g id="tower"><path d="M-58 0V-60H-44V-150H-32V-215H32V-150H44V-60H58V0Z" fill="url(#rim)"/><path d="M-58 0V-60H-44V-150H-32V-215H32V-150H44V-60H58V0Z" fill="url(#ln)"/></g>
-  <g id="bowl"><path d="M-105-90H105C100-30 58 0 0 0S-100-30-105-90Z" fill="url(#rim)"/><path d="M-105-90H105C100-30 58 0 0 0S-100-30-105-90Z" fill="url(#ln)"/></g>
-  <g id="gear"><path d="M82 -100L99.8 -93.7L97.9 -79.5L79 -78.2L73.9 -64.4L87.2 -51L79.3 -39.1L61.8 -46L51.1 -35.9L57.3 -18.1L45 -10.7L32.2 -24.6L18.2 -20.1L16.1 -1.3L1.8 -0L-3.7 -18.1L-18.2 -20.1L-28.3 -4.1L-41.8 -9.1L-38.9 -27.8L-51.1 -35.9L-67.1 -25.9L-77.1 -36.3L-66.3 -51.8L-73.9 -64.4L-92.6 -62.4L-97.1 -76L-80.7 -85.4L-82 -100L-99.8 -106.3L-97.9 -120.5L-79 -121.8L-73.9 -135.6L-87.2 -149L-79.3 -160.9L-61.8 -154L-51.1 -164.1L-57.3 -181.9L-45 -189.3L-32.2 -175.4L-18.2 -179.9L-16.1 -198.7L-1.8 -200L3.7 -181.9L18.2 -179.9L28.3 -195.9L41.8 -190.9L38.9 -172.2L51.1 -164.1L67.1 -174.1L77.1 -163.7L66.3 -148.2L73.9 -135.6L92.6 -137.6L97.1 -124L80.7 -114.6ZM-30 -100a30 30 0 1 0 60 0a30 30 0 1 0 -60 0ZM47 -100a11 11 0 1 0 22 0a11 11 0 1 0 -22 0ZM18 -49.8a11 11 0 1 0 22 0a11 11 0 1 0 -22 0ZM-40 -49.8a11 11 0 1 0 22 0a11 11 0 1 0 -22 0ZM-69 -100a11 11 0 1 0 22 0a11 11 0 1 0 -22 0ZM-40 -150.2a11 11 0 1 0 22 0a11 11 0 1 0 -22 0ZM18 -150.2a11 11 0 1 0 22 0a11 11 0 1 0 -22 0Z" fill="url(#rim)" fill-rule="evenodd"/><path d="M82 -100L99.8 -93.7L97.9 -79.5L79 -78.2L73.9 -64.4L87.2 -51L79.3 -39.1L61.8 -46L51.1 -35.9L57.3 -18.1L45 -10.7L32.2 -24.6L18.2 -20.1L16.1 -1.3L1.8 -0L-3.7 -18.1L-18.2 -20.1L-28.3 -4.1L-41.8 -9.1L-38.9 -27.8L-51.1 -35.9L-67.1 -25.9L-77.1 -36.3L-66.3 -51.8L-73.9 -64.4L-92.6 -62.4L-97.1 -76L-80.7 -85.4L-82 -100L-99.8 -106.3L-97.9 -120.5L-79 -121.8L-73.9 -135.6L-87.2 -149L-79.3 -160.9L-61.8 -154L-51.1 -164.1L-57.3 -181.9L-45 -189.3L-32.2 -175.4L-18.2 -179.9L-16.1 -198.7L-1.8 -200L3.7 -181.9L18.2 -179.9L28.3 -195.9L41.8 -190.9L38.9 -172.2L51.1 -164.1L67.1 -174.1L77.1 -163.7L66.3 -148.2L73.9 -135.6L92.6 -137.6L97.1 -124L80.7 -114.6ZM-30 -100a30 30 0 1 0 60 0a30 30 0 1 0 -60 0ZM47 -100a11 11 0 1 0 22 0a11 11 0 1 0 -22 0ZM18 -49.8a11 11 0 1 0 22 0a11 11 0 1 0 -22 0ZM-40 -49.8a11 11 0 1 0 22 0a11 11 0 1 0 -22 0ZM-69 -100a11 11 0 1 0 22 0a11 11 0 1 0 -22 0ZM-40 -150.2a11 11 0 1 0 22 0a11 11 0 1 0 -22 0ZM18 -150.2a11 11 0 1 0 22 0a11 11 0 1 0 -22 0Z" fill="url(#ln)" fill-rule="evenodd"/></g>
-  <g id="drone"><path d="M-64.3 -192.1L77.1 -50.7L64.3 -37.9L-77.1 -179.3ZM-77.1 -50.7L64.3 -192.1L77.1 -179.3L-64.3 -37.9ZM-26 -141L26 -141L26 -89L-26 -89Z" fill="url(#rim)"/><path d="M-64.3 -192.1L77.1 -50.7L64.3 -37.9L-77.1 -179.3ZM-77.1 -50.7L64.3 -192.1L77.1 -179.3L-64.3 -37.9ZM-26 -141L26 -141L26 -89L-26 -89Z" fill="url(#ln)"/><path d="M-105 -186a34 34 0 1 0 68 0a34 34 0 1 0 -68 0ZM-91 -186a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM-105 -44a34 34 0 1 0 68 0a34 34 0 1 0 -68 0ZM-91 -44a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM37 -186a34 34 0 1 0 68 0a34 34 0 1 0 -68 0ZM51 -186a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM37 -44a34 34 0 1 0 68 0a34 34 0 1 0 -68 0ZM51 -44a20 20 0 1 0 40 0a20 20 0 1 0 -40 0Z" fill="url(#rim)" fill-rule="evenodd"/><path d="M-105 -186a34 34 0 1 0 68 0a34 34 0 1 0 -68 0ZM-91 -186a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM-105 -44a34 34 0 1 0 68 0a34 34 0 1 0 -68 0ZM-91 -44a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM37 -186a34 34 0 1 0 68 0a34 34 0 1 0 -68 0ZM51 -186a20 20 0 1 0 40 0a20 20 0 1 0 -40 0ZM37 -44a34 34 0 1 0 68 0a34 34 0 1 0 -68 0ZM51 -44a20 20 0 1 0 40 0a20 20 0 1 0 -40 0Z" fill="url(#ln)" fill-rule="evenodd"/></g>
-  <g id="bellows"><path d="M-62 0L-62 -20L-36 -20L-56 -36.7L-36 -53.3L-56 -70L-36 -86.7L-56 -103.3L-36 -120L-56 -136.7L-36 -153.3L-56 -170L-36 -186.7L-56 -203.3L-36 -220L-62 -238L-62 -256L62 -256L62 -238L36 -220L56 -203.3L36 -186.7L56 -170L36 -153.3L56 -136.7L36 -120L56 -103.3L36 -86.7L56 -70L36 -53.3L56 -36.7L36 -20L62 -20L62 0Z" fill="url(#rim)"/><path d="M-62 0L-62 -20L-36 -20L-56 -36.7L-36 -53.3L-56 -70L-36 -86.7L-56 -103.3L-36 -120L-56 -136.7L-36 -153.3L-56 -170L-36 -186.7L-56 -203.3L-36 -220L-62 -238L-62 -256L62 -256L62 -238L36 -220L56 -203.3L36 -186.7L56 -170L36 -153.3L56 -136.7L36 -120L56 -103.3L36 -86.7L56 -70L36 -53.3L56 -36.7L36 -20L62 -20L62 0Z" fill="url(#ln)"/></g>
-  <g id="elbow"><path d="M-30 0V-120C-30-175-10-192 55-192H150V-128H62C42-128 30-112 30-84V0Z" fill="url(#rim)"/><path d="M-30 0V-120C-30-175-10-192 55-192H150V-128H62C42-128 30-112 30-84V0Z" fill="url(#ln)"/><path d="M-48 0V-16H48V0ZM-48-16V-30H48V-16Z" fill="url(#rim)"/><path d="M-48 0V-16H48V0ZM-48-16V-30H48V-16Z" fill="url(#ln)"/></g>
+  <linearGradient id="test" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1b1e28"/><stop offset="1" stop-color="#090a0d"/></linearGradient>
+  <filter id="perem" x="-8%" y="-4%" width="116%" height="108%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="17 .8" result="a"/><feComposite in="SourceAlpha" in2="a" operator="out" result="a1"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="5 .6" result="b"/><feComposite in="SourceAlpha" in2="b" operator="out" result="b1"/>
+    <feFlood flood-color="#5c76ff"/><feComposite in2="a1" operator="in"/><feComponentTransfer result="k"><feFuncA type="linear" slope="2.1" intercept="-.12"/></feComponentTransfer>
+    <feFlood flood-color="#f0f4ff"/><feComposite in2="b1" operator="in"/><feComponentTransfer result="v"><feFuncA type="linear" slope="2.2" intercept="-.1"/></feComponentTransfer>
+    <feMerge><feMergeNode in="k"/><feMergeNode in="v"/></feMerge>
+  </filter>
+  <linearGradient id="tukor" x1="0" x2="0" y1="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="perem2" x="-8%" y="-4%" width="116%" height="108%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="7 .6" result="a"/><feComposite in="SourceAlpha" in2="a" operator="out" result="a1"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="2 .5" result="b"/><feComposite in="SourceAlpha" in2="b" operator="out" result="b1"/>
+    <feFlood flood-color="#5c76ff"/><feComposite in2="a1" operator="in"/><feComponentTransfer result="k"><feFuncA type="linear" slope="2.1" intercept="-.12"/></feComponentTransfer>
+    <feFlood flood-color="#f0f4ff"/><feComposite in2="b1" operator="in"/><feComponentTransfer result="v"><feFuncA type="linear" slope="2.2" intercept="-.1"/></feComponentTransfer>
+    <feMerge><feMergeNode in="k"/><feMergeNode in="v"/></feMerge>
+  </filter>
+  <path id="s-vase" d="M-37 0C-37.2 -1.3 -38.3 -5.3 -38 -8C-37.7 -10.7 -34.5 -12 -35 -16C-35.5 -20 -37 -24.3 -41 -32C-45 -39.7 -53.8 -51 -59 -62C-64.2 -73 -69.8 -86 -72 -98C-74.2 -110 -74.7 -121.7 -72 -134C-69.3 -146.3 -61.7 -160.7 -56 -172C-50.3 -183.3 -41.8 -193.7 -38 -202C-34.2 -210.3 -33 -215.7 -33 -222C-33 -228.3 -35.5 -234.7 -38 -240C-40.5 -245.3 -46.3 -251.7 -48 -254L48 -254C46.3 -251.7 40.5 -245.3 38 -240C35.5 -234.7 33 -228.3 33 -222C33 -215.7 34.2 -210.3 38 -202C41.8 -193.7 50.3 -183.3 56 -172C61.7 -160.7 69.3 -146.3 72 -134C74.7 -121.7 74.2 -110 72 -98C69.8 -86 64.2 -73 59 -62C53.8 -51 45 -39.7 41 -32C37 -24.3 35.5 -20 35 -16C34.5 -12 37.7 -10.7 38 -8C38.3 -5.3 37.2 -1.3 37 0Z"/>
+  <g id="vase"><use href="#s-vase" fill="url(#test)"/><use href="#s-vase" filter="url(#perem)"/><path d="M0 -18 3.3 -28 7.5 -38 12.7 -48 18.9 -58 25 -68 31.5 -78 38.5 -88 44.6 -98 50 -108 54.6 -118 57.9 -128 59.8 -138 59.8 -148 58.2 -158 54.1 -168 51 -178 45.3 -188M20.5 -18 25.3 -28 31.6 -38 39 -48 46.8 -58 52.7 -68 58.5 -78 64.6 -88 68.5 -98 71.1 -108M33.1 -18 37.6 -28 43.6 -38M-32.5 -218 -32.5 -228 -35.2 -238 -39.6 -248M-66 -148 -60.8 -158 -53.5 -168 -47.7 -178 -40 -188 -33 -198 -27.4 -208 -23.8 -218 -22.1 -228 -22.1 -238 -22.6 -248M-62.5 -73 -64.9 -83 -66 -93 -65.9 -103 -64 -113 -60.8 -123 -55.9 -133 -49.9 -143 -43.1 -153 -36.2 -163 -29.6 -173 -22.7 -183 -16.4 -193 -11.5 -203 -7.6 -213 -4.6 -223 -2 -233 1.1 -243M-33.1 -18 -35.6 -28 -39 -38 -42.5 -48 -45.1 -58 -44.8 -68 -43.8 -78 -42.2 -88 -38.7 -98 -34.1 -108 -28.7 -118 -22.8 -128 -16.4 -138 -10.1 -148 -4.2 -158 1 -168 5.4 -178 8.5 -188 10.7 -198 12.3 -208 14 -218 16.8 -228 21.2 -238 27.4 -248M-20.5 -18 -20 -28 -19.5 -38 -18.4 -48 -16.1 -58 -12.3 -68 -7.6 -78 -2.3 -88 3.7 -98 9.8 -108 16 -118 21.7 -128 26.8 -138 30.7 -148 33.4 -158 34.1 -168 34.9 -178 33.2 -188 31.1 -198 29.3 -208 28.7 -218 30.4 -228 34.8 -238 41.4 -248" fill="none" stroke="#000" stroke-width="3" opacity=".55"/><path d="M0 -18 3.3 -28 7.5 -38 12.7 -48 18.9 -58 25 -68 31.5 -78 38.5 -88 44.6 -98 50 -108 54.6 -118 57.9 -128 59.8 -138 59.8 -148 58.2 -158 54.1 -168 51 -178 45.3 -188M20.5 -18 25.3 -28 31.6 -38 39 -48 46.8 -58 52.7 -68 58.5 -78 64.6 -88 68.5 -98 71.1 -108M33.1 -18 37.6 -28 43.6 -38M-32.5 -218 -32.5 -228 -35.2 -238 -39.6 -248M-66 -148 -60.8 -158 -53.5 -168 -47.7 -178 -40 -188 -33 -198 -27.4 -208 -23.8 -218 -22.1 -228 -22.1 -238 -22.6 -248M-62.5 -73 -64.9 -83 -66 -93 -65.9 -103 -64 -113 -60.8 -123 -55.9 -133 -49.9 -143 -43.1 -153 -36.2 -163 -29.6 -173 -22.7 -183 -16.4 -193 -11.5 -203 -7.6 -213 -4.6 -223 -2 -233 1.1 -243M-33.1 -18 -35.6 -28 -39 -38 -42.5 -48 -45.1 -58 -44.8 -68 -43.8 -78 -42.2 -88 -38.7 -98 -34.1 -108 -28.7 -118 -22.8 -128 -16.4 -138 -10.1 -148 -4.2 -158 1 -168 5.4 -178 8.5 -188 10.7 -198 12.3 -208 14 -218 16.8 -228 21.2 -238 27.4 -248M-20.5 -18 -20 -28 -19.5 -38 -18.4 -48 -16.1 -58 -12.3 -68 -7.6 -78 -2.3 -88 3.7 -98 9.8 -108 16 -118 21.7 -128 26.8 -138 30.7 -148 33.4 -158 34.1 -168 34.9 -178 33.2 -188 31.1 -198 29.3 -208 28.7 -218 30.4 -228 34.8 -238 41.4 -248" transform="translate(0 1.6)" fill="none" stroke="#9fb0ff" stroke-width="1" opacity=".5"/><use href="#s-vase" fill="url(#ln)"/></g>
+  <path id="s-drone" d="M-46 -62C-52 -62 -56 -68 -54 -76L-46 -98C-42 -108 -30 -112 -18 -113H18C30 -112 42 -108 46 -98L54 -76C56 -68 52 -62 46 -62ZM40 -100L112 -112L112 -96L44 -78ZM97 -92L97 -128Q97 -133 102 -133L120 -133Q125 -133 125 -128L125 -92Q125 -86 119 -86L103 -86Q97 -86 97 -92ZM107 -133L107 -146L115 -146L115 -133ZM111 -141C132 -140 158 -142 176 -147C158 -151 132 -151 111 -150C90 -151 64 -151 46 -147C64 -142 90 -140 111 -141ZM30 -64L44 -64L66 -9L84 -9Q89 -9 89 -4.5Q89 0 84 0L38 0Q33 0 33 -4.5Q33 -9 38 -9L53 -9ZM-40 -100L-112 -112L-112 -96L-44 -78ZM-97 -92L-97 -128Q-97 -133 -102 -133L-120 -133Q-125 -133 -125 -128L-125 -92Q-125 -86 -119 -86L-103 -86Q-97 -86 -97 -92ZM-107 -133L-107 -146L-115 -146L-115 -133ZM-111 -141C-132 -140 -158 -142 -176 -147C-158 -151 -132 -151 -111 -150C-90 -151 -64 -151 -46 -147C-64 -142 -90 -140 -111 -141ZM-30 -64L-44 -64L-66 -9L-84 -9Q-89 -9 -89 -4.5Q-89 0 -84 0L-38 0Q-33 0 -33 -4.5Q-33 -9 -38 -9L-53 -9ZM-17 -64V-50A20 20 0 1 0 17 -50V-64Z"/>
+  <g id="drone"><use href="#s-drone" fill="url(#test)"/><use href="#s-drone" filter="url(#perem2)"/><path d="M-40 -88H40M-46 -72H46M99 -102H123M-99 -102H-123M99 -120H123M-99 -120H-123M-12 -39a12 12 0 1 0 24 0a12 12 0 1 0 -24 0ZM-5.5 -39a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0Z" fill="none" stroke="#000" stroke-width="3" opacity=".55"/><path d="M-40 -88H40M-46 -72H46M99 -102H123M-99 -102H-123M99 -120H123M-99 -120H-123M-12 -39a12 12 0 1 0 24 0a12 12 0 1 0 -24 0ZM-5.5 -39a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0Z" transform="translate(0 1.6)" fill="none" stroke="#9fb0ff" stroke-width="1" opacity=".5"/><use href="#s-drone" fill="url(#ln)"/></g>
+  <path id="s-bellows" d="M-80 -4Q-80 0 -76 0H76Q80 0 80 -4V-14Q80 -18 76 -18H50V-32L44 -36C48 -39 69 -37 69 -48.5C69 -60 48 -58 44 -61C48 -64 69 -62 69 -73.5C69 -85 48 -83 44 -86C48 -89 69 -87 69 -98.5C69 -110 48 -108 44 -111C48 -114 69 -112 69 -123.5C69 -135 48 -133 44 -136C48 -139 69 -137 69 -148.5C69 -160 48 -158 44 -161C48 -164 69 -162 69 -173.5C69 -185 48 -183 44 -186C48 -189 69 -187 69 -198.5C69 -210 48 -208 44 -211L50 -215V-229H76Q80 -229 80 -233V-243Q80 -247 76 -247H-76Q-80 -247 -80 -243V-233Q-80 -229 -76 -229H-50V-215L-44 -211C-48 -208 -69 -210 -69 -198.5C-69 -187 -48 -189 -44 -186C-48 -183 -69 -185 -69 -173.5C-69 -162 -48 -164 -44 -161C-48 -158 -69 -160 -69 -148.5C-69 -137 -48 -139 -44 -136C-48 -133 -69 -135 -69 -123.5C-69 -112 -48 -114 -44 -111C-48 -108 -69 -110 -69 -98.5C-69 -87 -48 -89 -44 -86C-48 -83 -69 -85 -69 -73.5C-69 -62 -48 -64 -44 -61C-48 -58 -69 -60 -69 -48.5C-69 -37 -48 -39 -44 -36L-50 -32V-18H-76Q-80 -18 -80 -14Z"/>
+  <g id="bellows"><use href="#s-bellows" fill="url(#test)"/><use href="#s-bellows" filter="url(#perem)"/><path d="M-42 -36H42M-42 -61H42M-42 -86H42M-42 -111H42M-42 -136H42M-42 -161H42M-42 -186H42M-42 -211H42M-50 -18H50M-50 -229H50" fill="none" stroke="#000" stroke-width="3" opacity=".55"/><path d="M-42 -36H42M-42 -61H42M-42 -86H42M-42 -111H42M-42 -136H42M-42 -161H42M-42 -186H42M-42 -211H42M-50 -18H50M-50 -229H50" transform="translate(0 1.6)" fill="none" stroke="#9fb0ff" stroke-width="1" opacity=".5"/><use href="#s-bellows" fill="url(#ln)"/></g>
+  <path id="s-gear" fill-rule="evenodd" d="M-10.1 -23.9C-10 -23.1 -9.6 -21 -9.3 -18.8C-9 -16.6 -9 -13.6 -8.5 -10.7C-8.1 -7.9 -7.2 -3.6 -6.6 -1.6C-6.1 0.4 -5.6 1 -5.4 1.5A122 122 0 0 0 5.4 1.5C5.6 1 6.1 0.4 6.6 -1.6C7.2 -3.6 8.1 -7.9 8.5 -10.7C9 -13.6 9 -16.6 9.3 -18.8C9.6 -21 10 -23.1 10.1 -23.9A97 97 0 0 0 23.5 -26.3C23.9 -25.5 25 -23.7 26 -21.8C27 -19.8 28.1 -17 29.5 -14.4C30.9 -11.9 33.2 -8.2 34.4 -6.5C35.6 -4.7 36.2 -4.4 36.6 -4A122 122 0 0 0 46.8 -7.7C46.8 -8.3 47.1 -8.9 46.9 -11C46.7 -13.1 46.1 -17.4 45.5 -20.3C44.9 -23.1 44 -26 43.5 -28.1C43 -30.3 42.7 -32.4 42.5 -33.2A97 97 0 0 0 54.2 -40C54.9 -39.4 56.5 -38.1 58.2 -36.6C59.8 -35.1 61.8 -32.8 64 -30.9C66.2 -29 69.6 -26.3 71.3 -25.1C73 -23.9 73.7 -23.8 74.2 -23.5A122 122 0 0 0 82.5 -30.5C82.3 -31.1 82.4 -31.8 81.5 -33.7C80.5 -35.5 78.5 -39.4 77 -41.9C75.5 -44.3 73.6 -46.7 72.4 -48.6C71.2 -50.4 70.2 -52.3 69.8 -53A97 97 0 0 0 78.5 -63.4C79.3 -63.1 81.3 -62.4 83.3 -61.5C85.3 -60.7 88 -59.2 90.7 -58.2C93.4 -57.1 97.6 -55.8 99.6 -55.2C101.6 -54.7 102.3 -54.8 102.8 -54.7A122 122 0 0 0 108.3 -64.2C107.9 -64.6 107.7 -65.3 106.2 -66.7C104.7 -68.2 101.5 -71.1 99.2 -72.9C97 -74.8 94.4 -76.3 92.6 -77.7C90.9 -79 89.3 -80.4 88.6 -80.9A97 97 0 0 0 93.2 -93.7C94.1 -93.7 96.2 -93.7 98.4 -93.6C100.6 -93.5 103.6 -93 106.5 -93C109.4 -92.9 113.8 -93.1 115.9 -93.2C117.9 -93.4 118.5 -93.8 119.1 -93.9A122 122 0 0 0 121 -104.6C120.5 -104.9 120.1 -105.5 118.2 -106.3C116.2 -107.2 112.2 -108.8 109.5 -109.7C106.7 -110.7 103.8 -111.3 101.6 -111.9C99.5 -112.6 97.6 -113.4 96.8 -113.6A97 97 0 0 0 96.8 -127.2C97.6 -127.4 99.5 -128.2 101.6 -128.9C103.8 -129.5 106.7 -130.1 109.5 -131.1C112.2 -132 116.2 -133.6 118.2 -134.5C120.1 -135.3 120.5 -135.9 121 -136.2A122 122 0 0 0 119.1 -146.9C118.5 -147 117.9 -147.4 115.9 -147.6C113.8 -147.7 109.4 -147.9 106.5 -147.8C103.6 -147.8 100.6 -147.3 98.4 -147.2C96.2 -147.1 94.1 -147.1 93.2 -147.1A97 97 0 0 0 88.6 -159.9C89.3 -160.4 90.9 -161.8 92.6 -163.1C94.4 -164.5 97 -166 99.2 -167.9C101.5 -169.7 104.7 -172.6 106.2 -174.1C107.7 -175.5 107.9 -176.2 108.3 -176.6A122 122 0 0 0 102.8 -186.1C102.3 -186 101.6 -186.1 99.6 -185.6C97.6 -185 93.4 -183.7 90.7 -182.6C88 -181.6 85.3 -180.1 83.3 -179.3C81.3 -178.4 79.3 -177.7 78.5 -177.4A97 97 0 0 0 69.8 -187.8C70.2 -188.5 71.2 -190.4 72.4 -192.2C73.6 -194.1 75.5 -196.5 77 -198.9C78.5 -201.4 80.5 -205.3 81.5 -207.1C82.4 -209 82.3 -209.7 82.5 -210.3A122 122 0 0 0 74.2 -217.3C73.7 -217 73 -216.9 71.3 -215.7C69.6 -214.5 66.2 -211.8 64 -209.9C61.8 -208 59.8 -205.7 58.2 -204.2C56.5 -202.7 54.9 -201.4 54.2 -200.8A97 97 0 0 0 42.5 -207.6C42.7 -208.4 43 -210.5 43.5 -212.7C44 -214.8 44.9 -217.7 45.5 -220.5C46.1 -223.4 46.7 -227.7 46.9 -229.8C47.1 -231.9 46.8 -232.5 46.8 -233.1A122 122 0 0 0 36.6 -236.8C36.2 -236.4 35.6 -236.1 34.4 -234.3C33.2 -232.6 30.9 -228.9 29.5 -226.4C28.1 -223.8 27 -221 26 -219C25 -217.1 23.9 -215.3 23.5 -214.5A97 97 0 0 0 10.1 -216.9C10 -217.7 9.6 -219.8 9.3 -222C9 -224.2 9 -227.2 8.5 -230.1C8.1 -232.9 7.2 -237.2 6.6 -239.2C6.1 -241.2 5.6 -241.8 5.4 -242.3A122 122 0 0 0 -5.4 -242.3C-5.6 -241.8 -6.1 -241.2 -6.6 -239.2C-7.2 -237.2 -8.1 -232.9 -8.5 -230.1C-9 -227.2 -9 -224.2 -9.3 -222C-9.6 -219.8 -10 -217.7 -10.1 -216.9A97 97 0 0 0 -23.5 -214.5C-23.9 -215.3 -25 -217.1 -26 -219C-27 -221 -28.1 -223.8 -29.5 -226.4C-30.9 -228.9 -33.2 -232.6 -34.4 -234.3C-35.6 -236.1 -36.2 -236.4 -36.6 -236.8A122 122 0 0 0 -46.8 -233.1C-46.8 -232.5 -47.1 -231.9 -46.9 -229.8C-46.7 -227.7 -46.1 -223.4 -45.5 -220.5C-44.9 -217.7 -44 -214.8 -43.5 -212.7C-43 -210.5 -42.7 -208.4 -42.5 -207.6A97 97 0 0 0 -54.2 -200.8C-54.9 -201.4 -56.5 -202.7 -58.2 -204.2C-59.8 -205.7 -61.8 -208 -64 -209.9C-66.2 -211.8 -69.6 -214.5 -71.3 -215.7C-73 -216.9 -73.7 -217 -74.2 -217.3A122 122 0 0 0 -82.5 -210.3C-82.3 -209.7 -82.4 -209 -81.5 -207.1C-80.5 -205.3 -78.5 -201.4 -77 -198.9C-75.5 -196.5 -73.6 -194.1 -72.4 -192.2C-71.2 -190.4 -70.2 -188.5 -69.8 -187.8A97 97 0 0 0 -78.5 -177.4C-79.3 -177.7 -81.3 -178.4 -83.3 -179.3C-85.3 -180.1 -88 -181.6 -90.7 -182.6C-93.4 -183.7 -97.6 -185 -99.6 -185.6C-101.6 -186.1 -102.3 -186 -102.8 -186.1A122 122 0 0 0 -108.3 -176.6C-107.9 -176.2 -107.7 -175.5 -106.2 -174.1C-104.7 -172.6 -101.5 -169.7 -99.2 -167.9C-97 -166 -94.4 -164.5 -92.6 -163.1C-90.9 -161.8 -89.3 -160.4 -88.6 -159.9A97 97 0 0 0 -93.2 -147.1C-94.1 -147.1 -96.2 -147.1 -98.4 -147.2C-100.6 -147.3 -103.6 -147.8 -106.5 -147.8C-109.4 -147.9 -113.8 -147.7 -115.9 -147.6C-117.9 -147.4 -118.5 -147 -119.1 -146.9A122 122 0 0 0 -121 -136.2C-120.5 -135.9 -120.1 -135.3 -118.2 -134.5C-116.2 -133.6 -112.2 -132 -109.5 -131.1C-106.7 -130.1 -103.8 -129.5 -101.6 -128.9C-99.5 -128.2 -97.6 -127.4 -96.8 -127.2A97 97 0 0 0 -96.8 -113.6C-97.6 -113.4 -99.5 -112.6 -101.6 -111.9C-103.8 -111.3 -106.7 -110.7 -109.5 -109.7C-112.2 -108.8 -116.2 -107.2 -118.2 -106.3C-120.1 -105.5 -120.5 -104.9 -121 -104.6A122 122 0 0 0 -119.1 -93.9C-118.5 -93.8 -117.9 -93.4 -115.9 -93.2C-113.8 -93.1 -109.4 -92.9 -106.5 -93C-103.6 -93 -100.6 -93.5 -98.4 -93.6C-96.2 -93.7 -94.1 -93.7 -93.2 -93.7A97 97 0 0 0 -88.6 -80.9C-89.3 -80.4 -90.9 -79 -92.6 -77.7C-94.4 -76.3 -97 -74.8 -99.2 -72.9C-101.5 -71.1 -104.7 -68.2 -106.2 -66.7C-107.7 -65.3 -107.9 -64.6 -108.3 -64.2A122 122 0 0 0 -102.8 -54.7C-102.3 -54.8 -101.6 -54.7 -99.6 -55.2C-97.6 -55.8 -93.4 -57.1 -90.7 -58.2C-88 -59.2 -85.3 -60.7 -83.3 -61.5C-81.3 -62.4 -79.3 -63.1 -78.5 -63.4A97 97 0 0 0 -69.8 -53C-70.2 -52.3 -71.2 -50.4 -72.4 -48.6C-73.6 -46.7 -75.5 -44.3 -77 -41.9C-78.5 -39.4 -80.5 -35.5 -81.5 -33.7C-82.4 -31.8 -82.3 -31.1 -82.5 -30.5A122 122 0 0 0 -74.2 -23.5C-73.7 -23.8 -73 -23.9 -71.3 -25.1C-69.6 -26.3 -66.2 -29 -64 -30.9C-61.8 -32.8 -59.8 -35.1 -58.2 -36.6C-56.5 -38.1 -54.9 -39.4 -54.2 -40A97 97 0 0 0 -42.5 -33.2C-42.7 -32.4 -43 -30.3 -43.5 -28.1C-44 -26 -44.9 -23.1 -45.5 -20.3C-46.1 -17.4 -46.7 -13.1 -46.9 -11C-47.1 -8.9 -46.8 -8.3 -46.8 -7.7A122 122 0 0 0 -36.6 -4C-36.2 -4.4 -35.6 -4.7 -34.4 -6.5C-33.2 -8.2 -30.9 -11.9 -29.5 -14.4C-28.1 -17 -27 -19.8 -26 -21.8C-25 -23.7 -23.9 -25.5 -23.5 -26.3A97 97 0 0 0 -10.1 -23.9ZM16.9 -46.3A76 76 0 0 0 55.7 -68.7Q60.3 -74.1 54.7 -78.4L33.6 -87.6Q28.6 -92.5 23.3 -87.9A40 40 0 0 1 16.5 -84Q9.9 -81.6 11.6 -74.9L9.1 -52Q10 -45.1 16.9 -46.3ZM72.6 -97.9A76 76 0 0 0 72.6 -142.9Q70.2 -149.4 63.8 -146.8L45.3 -133.1Q38.5 -131.2 39.8 -124.3A40 40 0 0 1 39.8 -116.5Q38.5 -109.6 45.3 -107.7L63.8 -94Q70.2 -91.4 72.6 -97.9ZM55.7 -172.1A76 76 0 0 0 16.9 -194.5Q10 -195.7 9.1 -188.8L11.6 -165.9Q9.9 -159.2 16.5 -156.8A40 40 0 0 1 23.3 -152.9Q28.6 -148.3 33.6 -153.2L54.7 -162.4Q60.3 -166.7 55.7 -172.1ZM-16.9 -194.5A76 76 0 0 0 -55.7 -172.1Q-60.3 -166.7 -54.7 -162.4L-33.6 -153.2Q-28.6 -148.3 -23.3 -152.9A40 40 0 0 1 -16.5 -156.8Q-9.9 -159.2 -11.6 -165.9L-9.1 -188.8Q-10 -195.7 -16.9 -194.5ZM-72.6 -142.9A76 76 0 0 0 -72.6 -97.9Q-70.2 -91.4 -63.8 -94L-45.3 -107.7Q-38.5 -109.6 -39.8 -116.5A40 40 0 0 1 -39.8 -124.3Q-38.5 -131.2 -45.3 -133.1L-63.8 -146.8Q-70.2 -149.4 -72.6 -142.9ZM-55.7 -68.7A76 76 0 0 0 -16.9 -46.3Q-10 -45.1 -9.1 -52L-11.6 -74.9Q-9.9 -81.6 -16.5 -84A40 40 0 0 1 -23.3 -87.9Q-28.6 -92.5 -33.6 -87.6L-54.7 -78.4Q-60.3 -74.1 -55.7 -68.7ZM-5 -134.5V-141.4H5V-134.5A15 15 0 1 1 -5 -134.5Z"/>
+  <g id="gear"><use href="#s-gear" fill="url(#test)"/><use href="#s-gear" filter="url(#perem2)"/><path d="M-29 -120.4a29 29 0 1 0 58 0a29 29 0 1 0 -58 0ZM-86 -120.4a86 86 0 1 0 172 0a86 86 0 1 0 -172 0Z" fill="none" stroke="#000" stroke-width="3" opacity=".55"/><path d="M-29 -120.4a29 29 0 1 0 58 0a29 29 0 1 0 -58 0ZM-86 -120.4a86 86 0 1 0 172 0a86 86 0 1 0 -172 0Z" transform="translate(0 1.6)" fill="none" stroke="#9fb0ff" stroke-width="1" opacity=".5"/><use href="#s-gear" fill="url(#ln)"/></g>
+  <path id="s-elbow" d="M-108 -4Q-108 0 -104 0H12Q16 0 16 -4V-14Q16 -18 12 -18H-12V-124A32 32 0 0 1 20 -156H88V-132Q88 -128 92 -128H102Q106 -128 106 -132V-248Q106 -252 102 -252H92Q88 -252 88 -248V-224H20A100 100 0 0 0 -80 -124V-18H-104Q-108 -18 -108 -14ZM-101 -18V-26H-85V-18ZM-7 -18V-26H9V-18ZM88 -245H80V-229H88ZM88 -151H80V-135H88Z"/>
+  <g id="elbow"><use href="#s-elbow" fill="url(#test)"/><use href="#s-elbow" filter="url(#perem)"/><path d="M-80 -18H-12M-80 -124H-12M20 -224V-156M88 -224V-156M-46 -130A60 60 0 0 1 14 -190" fill="none" stroke="#000" stroke-width="3" opacity=".55"/><path d="M-80 -18H-12M-80 -124H-12M20 -224V-156M88 -224V-156M-46 -130A60 60 0 0 1 14 -190" transform="translate(0 1.6)" fill="none" stroke="#9fb0ff" stroke-width="1" opacity=".5"/><use href="#s-elbow" fill="url(#ln)"/></g>
 </defs></svg>
 
 <div class="modal" id="modal" hidden><div class="mbox" role="alertdialog" aria-modal="true" aria-labelledby="mT"><h3 id="mT">A modell nem fér be a nyomtatótérbe</h3><div id="mBody"></div><div class="mbtn"><button type="button" class="btn" id="mGo">Folytatás, feldarabolást kérek</button><button type="button" class="btn alt" id="mCancel">Mégse, fájl cseréje</button></div></div></div>
@@ -277,7 +296,7 @@ footer{background:var(--ink);color:var(--grey);padding:2rem 0;font:.85rem var(--
     <li><a href="#menet">Rendelés menete</a></li>
     <li><a href="#gyik">Kérdések</a></li>
   </ul>
-  <div class="two"><a class="btn gd" href="utmutato.html">Útmutató</a><a class="btn" href="#arajanlat">Ajánlat</a></div>
+  <div class="two"><a class="btn gd" href="utmutato.html">Útmutató</a><a class="btn" href="#arajanlat">Ajánlat</a><details class="menu"><summary><span class="vh">Menü</span></summary><ul><li><a href="utmutato.html">Útmutató kezdőknek</a></li><li><a href="#arajanlat">Kalkulátor</a></li><li><a href="#arak">Árak</a></li><li><a href="#menet">Rendelés menete</a></li><li><a href="#gyik">Kérdések</a></li><li class="kp"><a href="mailto:3delab.xyz@gmail.com">3delab.xyz@gmail.com</a></li><li class="kp"><a href="tel:+36304203097">+36 30 420 3097</a></li></ul></details></div>
 </div></nav>
 
 <header>
@@ -290,19 +309,7 @@ footer{background:var(--ink);color:var(--grey);padding:2rem 0;font:.85rem var(--
       </div>
     </div>
     <div class="hero-r layers-dark" role="img" aria-label="Hátulról megvilágított, rétegvonalas 3D nyomtatott tárgyak stúdiófotója">
-      <svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice">
-        <rect width="600" height="560" fill="#0b0b0c"/>
-        <rect x="40" y="30" width="520" height="410" fill="url(#glowB)"/>
-        <rect x="40" y="30" width="520" height="410" fill="url(#ln)" opacity=".35"/>
-        <rect x="40" y="440" width="520" height="90" fill="url(#floor)"/>
-        <ellipse cx="300" cy="446" rx="250" ry="10" fill="#8fa2ff" opacity=".55"/>
-        <use href="#vase" transform="translate(170 440) scale(1.1)"/>
-        <use href="#tower" transform="translate(335 440) scale(1.15)"/>
-        <use href="#bowl" transform="translate(470 440) scale(.7)"/>
-        <g opacity=".22" transform="translate(0 892) scale(1 -1)"><use href="#vase" transform="translate(170 440) scale(1.1)"/><use href="#tower" transform="translate(335 440) scale(1.15)"/></g>
-        <rect x="40" y="30" width="520" height="500" fill="none" stroke="#0b0b0c" stroke-width="2"/>
-      </svg>
-      <span class="tag">--------------</span>
+      <svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice"><rect width="600" height="560" fill="#0b0b0c"/><rect width="600" height="440" fill="url(#glowB)"/><rect width="600" height="440" fill="url(#ln)" opacity=".35"/><rect y="440" width="600" height="120" fill="url(#floor)"/><ellipse cx="300" cy="443" rx="270" ry="8" fill="#8fa2ff" opacity=".5"/><g opacity=".2" transform="translate(0 664.0) scale(1 -.5)"><use href="#gear" transform="translate(330 440) scale(1.12)"/><use href="#vase" transform="translate(188 440) scale(1.24)"/><use href="#bellows" transform="translate(446 440) scale(0.62)"/></g><use href="#gear" transform="translate(330 440) scale(1.12)"/><use href="#vase" transform="translate(188 440) scale(1.24)"/><use href="#bellows" transform="translate(446 440) scale(0.62)"/></svg>
     </div>
   </div>
   <div class="facts layers-dark">
@@ -312,6 +319,7 @@ footer{background:var(--ink);color:var(--grey);padding:2rem 0;font:.85rem var(--
     <div><strong>Gyors</strong>ajánlatküldés</div>
   </div>
 </header>
+<main id="tartalom">
 
 <section class="layers"><div class="wrap">
   <h2>Hol tartasz most?</h2>
@@ -323,11 +331,11 @@ footer{background:var(--ink);color:var(--grey);padding:2rem 0;font:.85rem var(--
     <div class="route"><h3>Több darab kell</h3><p>Ismétlődő vagy nagyobb sorozatnál egyedi ajánlatot adunk darabszámra és határidőre.</p><a href="#arajanlat" onclick="sel('design')">Ajánlatot kérek</a></div>
   </div>
   <div class="studio" role="group" aria-label="Anyagok felhasználási területei">
-    <figure><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><rect width="400" height="500" fill="url(#glowW)"/><rect width="400" height="500" fill="url(#ln)" opacity=".18"/><rect y="345" width="400" height="155" fill="url(#floor)"/><use href="#vase" transform="translate(200 345) scale(.95)"/></svg><figcaption><span>PLA / PETG</span><span>1 450 Ft/100g</span><em>Díszek, makettek, prototípusok</em></figcaption></figure>
-    <figure><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><rect width="400" height="500" fill="url(#glowG)"/><rect width="400" height="500" fill="url(#ln)" opacity=".18"/><rect y="345" width="400" height="155" fill="url(#floor)"/><use href="#drone" transform="translate(200 345) scale(1.12)"/></svg><figcaption><span>PLA-CF / PETG-CF</span><span>1 650–1 900 Ft/100g</span><em>Merev vázak, drón- és kameraalkatrészek</em></figcaption></figure>
-    <figure><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><rect width="400" height="500" fill="url(#glowB)"/><rect width="400" height="500" fill="url(#ln)" opacity=".18"/><rect y="345" width="400" height="155" fill="url(#floor)"/><use href="#bellows" transform="translate(200 345) scale(1.12)"/></svg><figcaption><span>TPU</span><span>2 000–2 400 Ft/100g</span><em>Tömítések, harmonikák, ütközővédők</em></figcaption></figure>
-    <figure><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><rect width="400" height="500" fill="url(#glowW)"/><rect width="400" height="500" fill="url(#ln)" opacity=".18"/><rect y="345" width="400" height="155" fill="url(#floor)"/><use href="#gear" transform="translate(200 345) scale(1.2)"/></svg><figcaption><span>PA Nylon</span><span>4 850 Ft/100g</span><em>Fogaskerekek, csuklók, kopó alkatrészek</em></figcaption></figure>
-    <figure><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><rect width="400" height="500" fill="url(#glowB)"/><rect width="400" height="500" fill="url(#ln)" opacity=".18"/><rect y="345" width="400" height="155" fill="url(#floor)"/><use href="#elbow" transform="translate(135 345) scale(1.1)"/></svg><figcaption><span>PAHT-CF</span><span>5 650 Ft/100g</span><em>Hőálló csövek, motortér-alkatrészek</em></figcaption></figure>
+    <figure><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><rect width="400" height="500" fill="url(#glowW)"/><rect width="400" height="500" fill="url(#ln)" opacity=".18"/><rect y="372" width="400" height="128" fill="url(#floor)"/><ellipse cx="200" cy="374" rx="172" ry="5" fill="#d8d8d4" opacity=".32"/><g transform="translate(200 376) scale(1.1 -0.55)" opacity=".2"><use href="#vase"/></g><use href="#vase" transform="translate(200 372) scale(1.1)"/></svg><figcaption><span>PLA / PETG</span><span>1 450 Ft/100g</span><em>Díszek, makettek, prototípusok</em></figcaption></figure>
+    <figure><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><rect width="400" height="500" fill="url(#glowB)"/><rect width="400" height="500" fill="url(#ln)" opacity=".18"/><rect y="372" width="400" height="128" fill="url(#floor)"/><ellipse cx="200" cy="374" rx="172" ry="5" fill="#8fa2ff" opacity=".32"/><g transform="translate(200 376) scale(1.02 -0.51)" opacity=".2"><use href="#drone"/></g><use href="#drone" transform="translate(200 372) scale(1.02)"/></svg><figcaption><span>PLA-CF / PETG-CF</span><span>1 650–1 900 Ft/100g</span><em>Merev vázak, drón- és kameraalkatrészek</em></figcaption></figure>
+    <figure><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><rect width="400" height="500" fill="url(#glowW)"/><rect width="400" height="500" fill="url(#ln)" opacity=".18"/><rect y="372" width="400" height="128" fill="url(#floor)"/><ellipse cx="200" cy="374" rx="172" ry="5" fill="#d8d8d4" opacity=".32"/><g transform="translate(200 376) scale(1.1 -0.55)" opacity=".2"><use href="#bellows"/></g><use href="#bellows" transform="translate(200 372) scale(1.1)"/></svg><figcaption><span>TPU</span><span>2 000–2 400 Ft/100g</span><em>Tömítések, harmonikák, ütközővédők</em></figcaption></figure>
+    <figure><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><rect width="400" height="500" fill="url(#glowB)"/><rect width="400" height="500" fill="url(#ln)" opacity=".18"/><rect y="372" width="400" height="128" fill="url(#floor)"/><ellipse cx="200" cy="374" rx="172" ry="5" fill="#8fa2ff" opacity=".32"/><g transform="translate(200 376) scale(1.12 -0.56)" opacity=".2"><use href="#gear"/></g><use href="#gear" transform="translate(200 372) scale(1.12)"/></svg><figcaption><span>PA Nylon</span><span>4 850 Ft/100g</span><em>Fogaskerekek, csuklók, kopó alkatrészek</em></figcaption></figure>
+    <figure><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><rect width="400" height="500" fill="url(#glowW)"/><rect width="400" height="500" fill="url(#ln)" opacity=".18"/><rect y="372" width="400" height="128" fill="url(#floor)"/><ellipse cx="200" cy="374" rx="172" ry="5" fill="#d8d8d4" opacity=".32"/><g transform="translate(203 376) scale(1.04 -0.52)" opacity=".2"><use href="#elbow"/></g><use href="#elbow" transform="translate(203 372) scale(1.04)"/></svg><figcaption><span>PAHT-CF</span><span>5 650 Ft/100g</span><em>Hőálló csövek, motortér-alkatrészek</em></figcaption></figure>
   </div>
 </div></section>
 
@@ -355,12 +363,12 @@ footer{background:var(--ink);color:var(--grey);padding:2rem 0;font:.85rem var(--
 
     <div id="sPrint">
       <div class="drop" id="drop" tabindex="0" role="button" aria-label="3D modell kiválasztása">
-        <p><strong>Húzd ide a 3D modellt</strong></p>
-        <small>STL, 3MF, OBJ, STEP, IGES, AMF, PLY, G-code vagy ZIP, max. 100 MB. Több fájlt is feltölthetsz egyszerre. Kattints a tallózáshoz.</small>
+        <p class="hz"><strong>Húzd ide a 3D modellt, vagy</strong></p><span class="val">Válaszd ki a fájlt</span>
+        <small>STL, 3MF vagy OBJ fájlnál azonnal látod az árat. Jöhet STEP, IGES, AMF, PLY, G-code vagy ZIP is. Egyszerre több fájl is mehet, darabonként legfeljebb 95 MB.</small>
         <div class="fi" id="fi">Nincs fájl kiválasztva</div>
         <input type="file" id="file" name="stl_file" multiple accept=".stl,.3mf,.obj,.step,.stp,.iges,.igs,.amf,.ply,.gcode,.3ds,.f3d,.scad,.zip" hidden>
       </div>
-      <div class="flist" id="pList"></div><div class="fmsg" id="pMsg"></div><div class="stl-preview-wrap" id="stlPreviewWrap">
+      <div class="flist" id="pList"></div><div class="fmsg" id="pMsg" role="alert"></div><div class="stl-preview-wrap" id="stlPreviewWrap">
         <div class="stl-preview-tag" id="pTag">3D előnézet</div>
         <div id="stlCanvasContainer"></div>
       </div>
@@ -388,7 +396,7 @@ footer{background:var(--ink);color:var(--grey);padding:2rem 0;font:.85rem var(--
         <button type="button" data-k="strong"><b>Erős</b><small>1,6 mm fal · 30% kitöltés</small></button>
         <button type="button" data-k="max"><b>Extra erős</b><small>2,0 mm fal · 50% kitöltés</small></button>
       </div>
-      <p class="pre-n">Kézzel módosítottál egy beállítást, ezért az alapbeállítás szilárdsága már nem biztos. Kattints egy opcióra a visszaállításhoz.</p></div><div class="fg"><label for="mat">Filament anyag</label>
+      <p class="pre-n">Kézzel módosítottál egy beállítást, ezért az alapbeállítás szilárdsága már nem biztos. Kattints egy opcióra a visszaállításhoz.</p></div><div class="fg"><label for="mat">3. Anyag</label>
         <select id="mat" name="alapanyag">
           <optgroup label="Alapanyagok (Dísz / Prototípus)">
             <option value="1450" data-d="1.24">PLA: 1 450 Ft/100g</option>
@@ -414,7 +422,8 @@ footer{background:var(--ink);color:var(--grey);padding:2rem 0;font:.85rem var(--
           </optgroup>
         </select></div>
       <p class="pre-h" id="matNote" hidden></p>
-      <div class="adv"><div class="pre-t">Finomhangolás (haladó)</div><div class="adv2">
+      <p class="kot">Nem tudod, melyik kell? <a href="melyik-filamentet-valasszam.html" target="_blank" rel="noopener">Anyagválasztó új lapon</a></p>
+      <details class="adv" id="adv"><summary><span>Finomhangolás, ha értesz hozzá<small id="advV"></small></span></summary><div class="bel"><div class="adv2">
       <div class="fg"><label for="noz">Fúvóka</label><select id="noz" name="fuvoka_mm"><option value="0.2">0,2 mm</option><option value="0.4">0,4 mm</option><option value="0.6">0,6 mm</option><option value="0.8">0,8 mm</option></select></div>
       <div class="fg"><label for="lay">Rétegmagasság</label><select id="lay" name="retegmagassag_mm"><option value="0.06">0,06 mm</option><option value="0.1">0,10 mm</option><option value="0.2">0,20 mm</option><option value="0.28">0,28 mm</option><option value="0.4">0,40 mm</option><option value="0.56">0,56 mm</option></select></div></div>
       <div class="fg"><label for="wall">Külső falvastagság</label>
@@ -425,14 +434,16 @@ footer{background:var(--ink);color:var(--grey);padding:2rem 0;font:.85rem var(--
         </select></div>
       <div class="fg"><label for="inf">Belső kitöltés (infill)</label>
         <div class="rng"><input type="range" id="inf" name="kitoltes" min="10" max="100" step="5" value="15"><b id="infV">15%</b></div></div>
-      </div><input type="hidden" id="hPre" name="beallitasok" value="-"><input type="hidden" id="hQ" name="fajlok_darabszama" value="-">
+      </div></details><input type="hidden" id="hPre" name="beallitasok" value="-"><input type="hidden" id="hQ" name="fajlok_darabszama" value="-">
 
-      <div class="fg"><label for="notes">Egyéni megjegyzés / Speciális kérések</label>
-        <textarea id="notes" name="egyeni_megjegyzés" rows="3" placeholder="Pl. színpreferencia, felületi követelmények, utómunkálatok vagy egyéb egyedi igénysoraid..."></textarea></div>
+      <div class="fg"><label for="notes">Megjegyzés, külön kérés</label>
+        <textarea id="notes" name="egyeni_megjegyzés" rows="3" placeholder="Például szín, határidő, vagy hogy mihez kell illeszkednie"></textarea></div>
 
-      <div class="price">
-        <div class="t">Becsült végösszeg</div>
+      <div class="price price-h" id="priceH" aria-live="polite">
+        <div class="t">Becsült végösszeg<small id="totM"></small></div>
         <div class="a" id="tot">Tölts fel egy fájlt</div>
+      </div>
+      <div class="price price-b">
         <div class="bd">
           <div><span>Gépidő (450 Ft/óra)</span><span id="bM">0 Ft</span></div>
           <div><span>Filament</span><span id="bF">0 Ft</span></div>
@@ -446,26 +457,26 @@ footer{background:var(--ink);color:var(--grey);padding:2rem 0;font:.85rem var(--
     <div id="sDesign" hidden>
       <div class="fg"><label for="dfile">Rajz, vázlat vagy skicc</label>
         <div class="drop" id="ddrop" tabindex="0" role="button" aria-label="Rajz kiválasztása">
-          <p><strong>Húzd ide a képet, PDF-et vagy CAD fájlt</strong></p>
-          <small>JPG, PNG, PDF, DWG, DXF, STEP, STL, max. 100 MB</small>
+          <p class="hz"><strong>Húzd ide a képet, PDF-et vagy CAD fájlt, vagy</strong></p><span class="val">Válaszd ki a fájlt</span>
+          <small>JPG, PNG, PDF, DWG, DXF, STEP vagy STL, darabonként legfeljebb 95 MB</small>
           <div class="fi" id="dfi">Nincs fájl kiválasztva</div>
           <input type="file" id="dfile" name="terv_skicc_file" multiple accept="image/*,.pdf,.dwg,.dxf,.step,.stp,.iges,.igs,.stl,.3mf,.obj,.f3d,.zip" hidden>
         </div></div>
-      <div class="flist" id="dList"></div><div class="fmsg" id="dMsg"></div>
+      <div class="flist" id="dList"></div><div class="fmsg" id="dMsg" role="alert"></div>
       <div class="stl-preview-wrap" id="dPrev"><div class="stl-preview-tag" id="dTag"></div><div id="dCanvas"></div><img id="dImg" alt="Feltöltött rajz"></div>
       <div class="fg"><label for="det">A terv leírása és a követelmények</label>
         <textarea id="det" name="tervezesi_reszletek" rows="5" placeholder="Mit kell tudnia az alkatrésznek? Mekkora terhelést vagy hőt bír ki? Mik a fő méretek? Van preferált anyag vagy szín?"></textarea></div>
-      <div class="fg"><label for="dq">Darabszám a tervezés után</label><input type="number" id="dq" name="tervezett_darabszam" value="1" min="1"></div>
+      <div class="fg"><label for="dq">Darabszám a tervezés után</label><input type="number" id="dq" name="tervezett_darabszam" value="1" min="1" inputmode="numeric"></div>
       <div class="offer"><b>Egyedi árat adunk</b><p>A skicc és a leírás alapján elkészítjük a CAD tervezési és gyártási ajánlatot, és e-mailben elküldjük.</p></div>
     </div>
 
     <hr>
-    <div class="fg"><label for="nm">Név *</label><input type="text" id="nm" name="ugyfel_neve" required placeholder="Kovács János"></div>
-    <div class="fg"><label for="em">E-mail cím *</label><input type="email" id="em" name="ugyfel_email" required placeholder="nev@domain.hu"></div>
-    <div class="fg"><label for="ph">Telefonszám</label><input type="tel" id="ph" name="ugyfel_telefon" placeholder="+36 30 123 4567"></div>
+    <div class="fg"><label for="nm">Név *</label><input type="text" id="nm" name="ugyfel_neve" autocomplete="name" required placeholder="Kovács János"></div>
+    <div class="fg"><label for="em">E-mail cím *</label><input type="email" id="em" name="ugyfel_email" autocomplete="email" required placeholder="nev@domain.hu"></div>
+    <div class="fg"><label for="ph">Telefonszám (nem kötelező)</label><input type="tel" id="ph" name="ugyfel_telefon" autocomplete="tel" placeholder="+36 30 123 4567"></div>
     <div class="fg"><label class="ck"><input type="checkbox" name="hozzajarulas" value="igen" required><span>Hozzájárulok, hogy a megadott adataimat és a feltöltött fájlt az ajánlat elkészítéséhez kezeljétek.</span></label></div>
     <button type="submit" id="btnSend" class="btn send">Ajánlatkérés elküldése</button>
-    <div id="formStatus" class="form-status" role="status"></div>
+    <div id="formStatus" class="form-status" role="status" tabindex="-1"></div>
   </form>
   </div>
 
@@ -494,22 +505,7 @@ footer{background:var(--ink);color:var(--grey);padding:2rem 0;font:.85rem var(--
 <section id="arak" class="layers"><div class="wrap">
   <h2>Anyagok és árak</h2>
   <p class="lead">A filament ára 100 grammra vonatkozik. A kalkulátor a modell becsült súlyából számol.</p>
-  <div class="scroll"><table>
-    <tr><th>Anyag</th><th>Jellemző</th><th>Ár</th></tr>
-    <tr><td>PLA / PETG</td><td>Dísz, prototípus</td><td>1 450 Ft/100g</td></tr>
-    <tr><td>PLA-CF / PETG-CF</td><td>Erős és esztétikus</td><td>1 650–1 900 Ft/100g</td></tr>
-    <tr><td>TPU 96A</td><td>Rugalmas</td><td>2 000 Ft/100g</td></tr>
-    <tr><td>TPU 85A</td><td>Extra rugalmas</td><td>2 400 Ft/100g</td></tr>
-    <tr><td>PA Nylon</td><td>Mérnöki, kopásálló</td><td>4 850 Ft/100g</td></tr>
-    <tr><td>PAHT-CF</td><td>Mérnöki, hőálló, extra erős</td><td>5 650 Ft/100g</td></tr>
-    <tr><td>PLA Wood</td><td>Fa hatású (min. 0,6 mm fúvóka)</td><td>1 700 Ft/100g</td></tr>
-    <tr><td>PLA Glow</td><td>Sötétben világító (min. 0,4 mm fúvóka)</td><td>1 700 Ft/100g</td></tr>
-    <tr><td>PLA Aero</td><td>Habkönnyű, repülőgép modellekhez</td><td>2 550 Ft/100g</td></tr>
-    <tr><td>PVA</td><td>Vízben oldódó</td><td>4 600 Ft/100g</td></tr>
-    <tr><td>Gépidő</td><td>Minden anyagnál</td><td>450 Ft/óra</td></tr>
-    <tr><td>Előkészítés</td><td>Tálcánként</td><td>1 000 Ft</td></tr>
-    <tr><td>Legkisebb rendelés</td><td>Az egész ajánlatkérésre, több darabra együtt</td><td>2 500 Ft</td></tr>
-  </table></div>
+  <div class="scroll"><table class="t-ar"><tr><th>Anyag</th><th>Jellemző</th><th>Ár</th></tr><tr><td>PLA / PETG</td><td>Dísz, prototípus</td><td>1 450 Ft/100g</td></tr><tr><td>PLA-CF / PETG-CF</td><td>Erős és esztétikus</td><td>1 650–1 900 Ft/100g</td></tr><tr><td>TPU 96A</td><td>Rugalmas</td><td>2 000 Ft/100g</td></tr><tr><td>TPU 85A</td><td>Extra rugalmas</td><td>2 400 Ft/100g</td></tr><tr><td>PA Nylon</td><td>Mérnöki, kopásálló</td><td>4 850 Ft/100g</td></tr><tr><td>PAHT-CF</td><td>Mérnöki, hőálló, extra erős</td><td>5 650 Ft/100g</td></tr><tr><td>PLA Wood</td><td>Fa hatású (min. 0,6 mm fúvóka)</td><td>1 700 Ft/100g</td></tr><tr><td>PLA Glow</td><td>Sötétben világító (min. 0,4 mm fúvóka)</td><td>1 700 Ft/100g</td></tr><tr><td>PLA Aero</td><td>Habkönnyű, repülőgép modellekhez</td><td>2 550 Ft/100g</td></tr><tr><td>PVA</td><td>Vízben oldódó</td><td>4 600 Ft/100g</td></tr><tr><td>Gépidő</td><td>Minden anyagnál</td><td>450 Ft/óra</td></tr><tr><td>Előkészítés</td><td>Tálcánként</td><td>1 000 Ft</td></tr><tr><td>Legkisebb rendelés</td><td>Az egész ajánlatkérésre, több darabra együtt</td><td>2 500 Ft</td></tr></table></div>
 </div></section>
 
 <section id="menet" class="layers-dark dark-sec"><div class="wrap">
@@ -564,7 +560,8 @@ footer{background:var(--ink);color:var(--grey);padding:2rem 0;font:.85rem var(--
   <details><summary>Egyetlen kis darabot is kinyomtattok?</summary><p>Igen. A legkisebb rendelés 2 500 Ft, mert a fájl átnézése, a gép előkészítése és az átadás egy apró darabnál is ugyanannyi munka. Ebbe a legtöbbször több kis darab is belefér, a kalkulátor pedig kiírja, hogy ugyanennyi pénzből hányat kérhetsz. <a href="mennyibe-kerul-a-3d-nyomtatas.html#kis-darab"><b>Példák kis darabokra.</b></a></p></details>
 </div></section>
 
-<footer><div class="wrap">© 2026 3Dlab.xyz · 3D nyomtatás Budapest · <a href="utmutato.html">Útmutató</a> · <a href="mennyibe-kerul-a-3d-nyomtatas.html">Árak</a> · <a href="melyik-filamentet-valasszam.html">Filamentek</a> · <a href="torott-alkatresz-potlasa-3d-nyomtatassal.html">Alkatrészpótlás</a> · <a href="3d-bernyomtatas-stl-fajlbol.html">Bérnyomtatás</a> · <a href="prototipus-es-kis-szeria-3d-nyomtatas.html">Kis széria</a> · <a href="dron-rc-makett-alkatresz-3d-nyomtatas.html">Drón, makett</a> · <a href="egyedi-ajandek-kulcstarto-3d-nyomtatas.html">Ajándék</a> · 3delab.xyz@gmail.com - +36 30 420 3097</div></footer>
+</main>
+<footer class="lab"><div class="wrap ft"><div class="kap"><h2>3Dlab.xyz</h2><p>3D nyomtatás Budapesten. Átvétel hétfőn és pénteken.</p><ul><li><a class="fo" href="mailto:3delab.xyz@gmail.com" data-goatcounter-click="lablec-email">3delab.xyz@gmail.com</a></li><li><a class="fo" href="tel:+36304203097" data-goatcounter-click="lablec-telefon">+36 30 420 3097</a></li></ul></div><div><h2>Rendelés</h2><ul><li><a href="#arajanlat">Árkalkulátor</a></li><li><a href="#tervezes">Tervezés rajz alapján</a></li><li><a href="mennyibe-kerul-a-3d-nyomtatas.html">Így számolunk árat</a></li><li><a href="melyik-filamentet-valasszam.html">Anyagok</a></li><li><a href="utmutato.html">Útmutató kezdőknek</a></li></ul></div><div><h2>Mire jó?</h2><ul class="ket"><li><a href="torott-alkatresz-potlasa-3d-nyomtatassal.html">Törött alkatrész pótlása</a></li><li><a href="3d-bernyomtatas-stl-fajlbol.html">Bérnyomtatás</a></li><li><a href="prototipus-es-kis-szeria-3d-nyomtatas.html">Prototípus, kis széria</a></li><li><a href="dron-rc-makett-alkatresz-3d-nyomtatas.html">Drón, RC, makett</a></li><li><a href="egyedi-ajandek-kulcstarto-3d-nyomtatas.html">Egyedi ajándék</a></li><li><a href="cad-tervezes-3d-nyomtatas-rajz-alapjan.html">CAD tervezés</a></li><li><a href="nylon-fogaskerek-3d-nyomtatas.html">Nylon fogaskerék</a></li><li><a href="tpu-alkatresz-nyomtatas.html">TPU alkatrész</a></li></ul></div><p class="jog">© 2026 3Dlab.xyz</p></div></footer>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -587,6 +584,8 @@ const STR={deco:{w:1.2,i:10},std:{w:1.2,i:15},strong:{w:1.6,i:30},max:{w:2.0,i:5
 const ST={ok:'Belefér',big:'Túl nagy',manual:'Kézi árazás'};
 let surf='mid',stre='std',chain=Promise.resolve();
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fhr=h=>{const t=Math.round(h*60),o=Math.floor(t/60);return(o?o+' ó ':'')+(t%60||!o?(t%60)+' p':'')};   // kijelzéshez, fölösleges nullák nélkül
+const tv=(n,k)=>n.toFixed(k).replace('.',',');
 const fh=h=>{const t=Math.round(h*60);return Math.floor(t/60)+' ó '+(t%60)+' p'};
 function wire(drop,inp,cb){
   drop.onclick=e=>{if(e.target!==inp)inp.click()};
@@ -669,7 +668,13 @@ function measure(tris){
 }
 
 /* ---- 3D előnézet (Three.js) ---- */
-let scene,camera,renderer,controls,currentMesh,host;
+let scene,camera,renderer,controls,currentMesh,host,k3,pvN=0;
+/* a 3D könyvtár csak akkor töltődik le, amikor tényleg van mit mutatni */
+function need3D(){
+  const s=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>no(new Error('nem töltődött be: '+u));document.head.appendChild(e)});
+  if(!k3)k3=(window.THREE?Promise.resolve():s('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js')).then(()=>THREE.OrbitControls||s('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js')).catch(e=>{k3=null;throw e});
+  return k3;
+}
 function sizeViewer(){
   if(!renderer||!host)return;
   const w=host.clientWidth;if(!w)return;
@@ -682,7 +687,8 @@ function initViewer(c){
     camera=new THREE.PerspectiveCamera(45,1,.1,5000);
     renderer=new THREE.WebGLRenderer({antialias:true});
     renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-    controls=new THREE.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;
+    controls=new THREE.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.enableZoom=false;   // a görgetés az oldalé marad
+   
     scene.add(new THREE.AmbientLight(0x666666));
     const back=new THREE.DirectionalLight(0x1c3bff,1.6);back.position.set(-1,1,-1.2);scene.add(back);
     const front=new THREE.DirectionalLight(0xffffff,.85);front.position.set(1,.8,1);scene.add(front);
@@ -709,10 +715,10 @@ function showPreview(tris,c,wrap){
 }
 function preview(kind){
   const p=kind==='print',it=S[kind][p?S.selP:S.selD],wrap=$(p?'stlPreviewWrap':'dPrev'),c=$(p?'stlCanvasContainer':'dCanvas');
-  if(!it||!(it.tris||it.img)){wrap.style.display='none';return}
-  $(p?'pTag':'dTag').textContent=it.name+(it.tris?' · egérrel forgatható':'');
+  const my=++pvN;if(!it||!(it.tris||it.img)){wrap.style.display='none';return}
+  $(p?'pTag':'dTag').textContent=it.name+(it.tris?' · húzással forgatható':'');
   if(!p){$('dImg').style.display=it.img?'block':'none';c.style.display=it.img?'none':'block';if(it.img)$('dImg').src=it.img}
-  if(it.tris)showPreview(it.tris,c,wrap);else wrap.style.display='block';
+  if(it.tris)need3D().then(()=>{if(my===pvN)showPreview(it.tris,c,wrap)}).catch(e=>{console.warn(e);wrap.style.display='none'});else wrap.style.display='block';
 }
 function refreshPrev(){preview(!$('sPrint').hidden?'print':'design')}
 
@@ -745,11 +751,11 @@ function fitCheck(tris,dim){
 }
 function ask(it,fit){
   return new Promise(res=>{
-    const d=it.geo.dim.map(x=>x.toFixed(1)).join(' × ');
+    const d=it.geo.dim.map(x=>tv(x,1)).join(' × '),elo=document.activeElement;
     $('mBody').innerHTML='<p><b>'+esc(it.name)+'</b> mérete <b>'+d+' mm</b>. Ez semmilyen elforgatással nem fér be a '+TRAY+' × '+TRAY+' × '+TRAY+' mm-es nyomtatótérbe.</p><p>Gyakori ok, hogy exportáláskor nem milliméter volt a mértékegység (pl. cm, m vagy inch), vagy a modell skálázása nem stimmel.'+(fit.hint||'')+' Érdemes újraexportálni a fájlt milliméterben.</p><p>Ha a méret szándékos, a modellt több részre vágva is kinyomtathatjuk. Ilyenkor egyedi árat adunk.</p>';
     const m=$('modal');m.hidden=false;$('mCancel').focus();
-    const done=v=>{m.hidden=true;document.removeEventListener('keydown',kd);res(v)};
-    const kd=e=>{if(e.key==='Escape')done(false)};
+    const done=v=>{m.hidden=true;document.removeEventListener('keydown',kd);if(elo&&elo.focus)elo.focus();res(v)};
+    const kd=e=>{if(e.key==='Escape')done(false);if(e.key==='Tab'){e.preventDefault();(document.activeElement===$('mGo')?$('mCancel'):$('mGo')).focus()}};
     document.addEventListener('keydown',kd);
     $('mGo').onclick=()=>done(true);$('mCancel').onclick=()=>done(false);
   });
@@ -776,7 +782,7 @@ async function addFiles(kind,files){
 }
 function renderList(kind){
   const p=kind==='print',L=S[kind],sel=p?S.selP:S.selD;
-  $(p?'pList':'dList').innerHTML=L.map((it,i)=>'<div class="frow'+(i===sel?' sel':'')+(it.state==='big'?' bad':'')+'" data-i="'+i+'"><button type="button" class="fn" data-a="s">'+esc(it.name)+'</button>'+(p?'<span class="fs">'+(it.state==='ok'?'Darabszám':ST[it.state]+' · darabszám')+'</span><input type="number" class="fq" min="1" value="'+it.qty+'" aria-label="Darabszám">':'')+'<button type="button" class="fx" data-a="x" aria-label="Eltávolítás">×</button></div>').join('');
+  $(p?'pList':'dList').innerHTML=L.map((it,i)=>'<div class="frow'+(i===sel?' sel':'')+(it.state==='big'?' bad':'')+'" data-i="'+i+'"><button type="button" class="fn" data-a="s">'+esc(it.name)+'</button>'+(p?'<span class="fs">'+(it.state==='ok'?'Darabszám':ST[it.state]+' · darabszám')+'</span><input type="number" class="fq" inputmode="numeric" min="1" value="'+it.qty+'" aria-label="Darabszám">':'')+'<button type="button" class="fx" data-a="x" aria-label="Eltávolítás">×</button></div>').join('');
   $(p?'fi':'dfi').textContent=L.length?L.length+' fájl kiválasztva':'Nincs fájl kiválasztva';
 }
 function setSel(k,i){if(k==='print')S.selP=i;else S.selD=i;renderList(k);preview(k);if(k==='print')renderInfo()}
@@ -827,8 +833,8 @@ function renderInfo(){
   an.style.display='block';
   if(!it.geo){an.innerHTML='<div class="note">A(z) .'+esc(it.ext||'?')+' fájlból nem tudunk azonnali árat számolni. Küldd el az űrlapot, és kézzel árazzuk.</div>';return}
   const row=(a,b)=>'<div><span>'+a+'</span><strong>'+b+'</strong></div>';
-  let h=row('Fájlnév',esc(it.name))+row('Befoglaló méret (X×Y×Z)',it.geo.dim.map(x=>x.toFixed(1)).join(' × ')+' mm')+row('Térfogat',it.geo.vol.toFixed(1)+' cm³');
-  h+=it.r?row('Darab / tálca',it.r.per+' db')+row('Becsült súly (összesen)',Math.round(it.r.w)+' g')+row('Becsült nyomtatási idő',fh(it.r.h)):'<div class="note">Túl nagy a nyomtatótérhez: feldarabolással, egyedi árral készül.</div>';
+  let h=row('Fájlnév',esc(it.name))+row('Befoglaló méret (X×Y×Z)',it.geo.dim.map(x=>tv(x,1)).join(' × ')+' mm')+row('Térfogat',tv(it.geo.vol,1)+' cm³');
+  h+=it.r?row('Darab / tálca',it.r.per+' db')+row('Becsült súly (összesen)',Math.round(it.r.w)+' g')+row('Becsült nyomtatási idő',fhr(it.r.h)):'<div class="note">Túl nagy a nyomtatótérhez: feldarabolással, egyedi árral készül.</div>';
   an.innerHTML=h;
 }
 /* Az összes fájl példányait közös tálcákra rakja (azonos anyag és beállítás mellett), polcos csomagolással. */
@@ -869,6 +875,8 @@ function calc(){
   }
   $('bM').textContent=ft(cM);$('bF').textContent=ft(cF);$('bT').textContent=ft(cT);
   $('tot').textContent=!n?'Tölts fel egy fájlt':!ok?'Egyedi ajánlat':ft(tot)+(odd?' + egyedi':'');
+  $('priceH').classList.toggle('on',n>0);$('totM').textContent=ok?Math.max(1,Math.round(wT))+' g · '+fhr(hT):'';
+  $('advV').textContent=tv(nz,1)+' mm fúvóka · '+tv(ly,2)+' mm réteg · '+tv(wall*10,1)+' mm fal · '+$('inf').value+'% kitöltés';
   $('hVol').value=ok?vT.toFixed(1)+' cm³':none;
   $('hDim').value=S.print.filter(i=>i.geo).map(i=>i.name+': '+i.geo.dim.map(d=>d.toFixed(1)).join('×')).join(' | ')||none;
   $('hW').value=ok?Math.round(wT)+' g':none;$('hT').value=ok?fh(hT):none;
@@ -907,6 +915,9 @@ async function post(fd){
 }
 $('quoteForm').addEventListener('submit',async function(e){
   e.preventDefault();
+  if(!$('sPrint').hidden&&!S.print.length&&!$('notes').value.trim()){   // üres kérés ne menjen el
+    $('pMsg').textContent='Tölts fel egy fájlt, vagy írd le a megjegyzésnél, mit szeretnél.';$('drop').scrollIntoView({block:'center'});$('drop').focus({preventScroll:true});return;
+  }
   const btn=$('btnSend'),st=$('formStatus');
   btn.disabled=true;btn.textContent='Küldés folyamatban...';st.className='form-status';
   const fd=new FormData(this);
@@ -936,17 +947,19 @@ $('quoteForm').addEventListener('submit',async function(e){
       res=await post(fd);
     }
     if(res.ok){
-      st.className='form-status success';st.textContent='Köszönjük! Az ajánlatkérést sikeresen elküldtük.'+(orderId?' Azonosító: '+orderId:'');if(window.Rendelesszam)Rendelesszam.reset();
+      st.className='form-status success';st.textContent='Köszönjük, megkaptuk az ajánlatkérést. A végleges árat e-mailben küldjük.'+(orderId?' Azonosító: '+orderId:'');if(window.Rendelesszam)Rendelesszam.reset();
       this.reset();S.print=[];S.design=[];S.selP=S.selD=0;renderList('print');renderList('design');pickSurf('mid');pickStr('std');matCh();
       $('fi').textContent='Nincs fájl kiválasztva';$('dfi').textContent='Nincs fájl kiválasztva';
       $('an').style.display='none';$('stlPreviewWrap').style.display='none';
       $('tot').textContent='Tölts fel egy fájlt';$('infV').textContent=$('inf').value+'%';calc();
-    }else{st.className='form-status error';st.textContent=res.msg||'Hiba történt a küldés során.'}
-  }catch(err){st.className='form-status error';st.textContent='Hálózati hiba történt. Kérjük próbáld újra!'}
-  btn.disabled=false;btn.textContent='Ajánlatkérés elküldése';
+    }else{st.className='form-status error';st.textContent='Nem sikerült elküldeni'+(res.msg?' ('+res.msg+')':'')+'. Próbáld újra, vagy írj a 3delab.xyz@gmail.com címre.'}
+  }catch(err){st.className='form-status error';st.textContent='Megszakadt a kapcsolat, ezért nem ment el. Próbáld újra, vagy írj a 3delab.xyz@gmail.com címre.'}
+  btn.disabled=false;btn.textContent='Ajánlatkérés elküldése';st.scrollIntoView({block:'center'});st.focus({preventScroll:true});
 });
 
 document.addEventListener('DOMContentLoaded',()=>{$('an').dataset.t=$('an').innerHTML;sel('print');if(location.hash==='#tervezes'){sel('design');$('arajanlat').scrollIntoView()}});
+window.addEventListener('hashchange',()=>{if(location.hash==='#tervezes'){sel('design');$('arajanlat').scrollIntoView()}});
+{const m=document.querySelector('.menu');m.addEventListener('click',e=>{if(e.target.closest('a'))m.open=false});document.addEventListener('click',e=>{if(m.open&&!m.contains(e.target))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.firstElementChild.focus()}})}
 $('mat').onchange=matCh;
 $('noz').onchange=()=>{layOpts();syncDim();calc()};
 $('lay').onchange=$('wall').onchange=()=>{syncDim();calc()};
@@ -1032,7 +1045,7 @@ pickSurf('mid');pickStr('std');matCh();
     if(tp)tp.setAttribute('aria-pressed','true');if(td)td.setAttribute('aria-pressed','false');
     const det=c.querySelector('#det');if(det)det.removeAttribute('required');
     const cc=c.querySelector('#stlCanvasContainer');if(cc)cc.innerHTML='';const pw=c.querySelector('#stlPreviewWrap');if(pw)pw.removeAttribute('style');const fs=c.querySelector('#formStatus');if(fs){fs.className='form-status';fs.textContent=''}
-    const tot=c.querySelector('#tot');if(tot)tot.textContent='Tölts fel egy fájlt';
+    const tot=c.querySelector('#tot');if(tot)tot.textContent='Tölts fel egy fájlt';const ph=c.querySelector('#priceH');if(ph)ph.classList.remove('on');
     const html='<!DOCTYPE html>\n'+c.outerHTML;
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='index.html';
     document.body.appendChild(a);a.click();a.remove();dirty=false;
@@ -1114,6 +1127,8 @@ pickSurf('mid');pickStr('std');matCh();
       var href = (el.getAttribute('href') || '').replace(/\.html$/, '');
       track('click-utmutato-' + href);
     }
+    else if (el.matches('.menu summary')) track('click-telefonos-menu');
+    else if (el.matches('.adv summary')) track('click-finomhangolas');
     else if (el.matches('summary')) {
       var details = el.closest('details');
       var index = details ? Array.prototype.indexOf.call(document.querySelectorAll('#gyik details'), details) + 1 : 0;
